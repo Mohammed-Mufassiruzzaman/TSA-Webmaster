@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write prompts that get useful answers · Unboxed</title>
+  <meta name="description" content="Six ingredients of a strong prompt, how to refine an answer, and a prompt lab that shows the difference each ingredient makes.">
+  <meta name="theme-color" content="#fec920">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unboxed">
+  <meta property="og:title" content="Write prompts that get useful answers · Unboxed">
+  <meta property="og:description" content="Six ingredients of a strong prompt, how to refine an answer, and a prompt lab that shows the difference each ingredient makes.">
+  <meta property="og:image" content="/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__in">
+      <a class="brand" href="/" aria-label="Unboxed home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10.5" rx="1" fill="currentColor"/><rect x="3" y="4.6" width="18" height="3.6" rx=".8" fill="currentColor" transform="rotate(-14 12 6.4)"/></svg><span>Unboxed</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+        <ul class="nav__list" id="nav-list">
+            <li><a href="/learn/" aria-current="page">Lessons</a></li>
+            <li><a href="/progress/">Progress</a></li>
+            <li><a href="/glossary/">Glossary</a></li>
+            <li><a href="/sources/">Sources</a></li>
+        </ul>
+      </nav>
+      <a class="xp-chip" href="/progress/" data-xp-chip aria-label="Your progress: level 1, 0 experience points. Open the progress page.">
+        <span><span class="xp-chip__lvl"><span data-xp-level>Level 1</span> · </span><span data-xp-total>0 XP</span></span>
+        <span class="xp-chip__bar" aria-hidden="true"><i data-xp-bar></i></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="band band--red">
+      <div class="wrap band__in">
+        <div class="band__copy">
+          <nav aria-label="Breadcrumb">
+            <ol class="band__crumbs">
+              <li><a href="/learn/">Lessons</a></li>
+              <li><a href="/learn/#toolkit">Module 2: Toolkit</a></li>
+              <li aria-current="page">Lesson 2 of 3</li>
+            </ol>
+          </nav>
+          <h1>Write prompts that get useful answers</h1>
+          <p class="band__meta"><span>10 minutes</span><span>Up to 80 XP</span></p>
+        </div>
+        <div class="band__art"><img src="/assets/img/cover-toolkit-640.webp" srcset="/assets/img/cover-toolkit-640.webp 640w, /assets/img/cover-toolkit-1024.webp 1024w" sizes="(max-width: 52rem) 100vw, 24rem" width="1024" height="688" alt="" decoding="async"></div>
+      </div>
+    </div>
+
+    <div class="wrap lesson">
+      <nav class="rail" aria-label="Toolkit lessons">
+        <h2>Module 2: Toolkit</h2>
+        <ol>
+            <li data-step="toolkit/ai-tools"><a href="/learn/toolkit/ai-tools/"><span class="dot" aria-hidden="true"></span><span>Pick the right tool for the job<span class="vh" data-step-sr></span></span></a></li>
+            <li data-step="toolkit/prompting"><a href="/learn/toolkit/prompting/" aria-current="page"><span class="dot" aria-hidden="true"></span><span>Write prompts that get useful answers<span class="vh" data-step-sr></span></span></a></li>
+            <li data-step="toolkit/study-smarter"><a href="/learn/toolkit/study-smarter/"><span class="dot" aria-hidden="true"></span><span>Study with AI, then check its work<span class="vh" data-step-sr></span></span></a></li>
+            <li data-step="toolkit/checkpoint"><a href="/learn/toolkit/checkpoint/"><span class="dot" aria-hidden="true"></span><span>Toolkit checkpoint<span class="vh" data-step-sr></span></span></a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <p class="big">A <a class="term" href="/glossary/#prompt">prompt</a> is the instruction you give an AI tool. A vague prompt gets a vague answer. The fix is to describe what a good answer looks like before the tool starts writing.</p>
+
+        <h2>Six ingredients of a strong prompt</h2>
+        <ol>
+          <li><strong>Role.</strong> Who the AI should act as: a patient tutor, a debate coach, a tough editor.</li>
+          <li><strong>Context.</strong> Your grade, your class, what you already know and where you are stuck.</li>
+          <li><strong>Task.</strong> The one specific thing you want done.</li>
+          <li><strong>Format.</strong> The shape of the answer: a list, a table, three sentences, one question at a time.</li>
+          <li><strong>Limits.</strong> What to avoid, such as “do not give me the answer until I try”.</li>
+          <li><strong>Example.</strong> A sample of the style or level you want.</li>
+        </ol>
+        <p>You will rarely need all six. Context and task do most of the work, and the others sharpen the result.</p>
+
+      <section class="panel" data-activity="prompt-lab" data-lesson="toolkit/prompting" aria-labelledby="act-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="act-title">Prompt lab</h2>
+          <span class="panel__xp">+30 XP</span>
+        </div>
+        <p class="panel__hint">Start with a weak prompt, then switch ingredients on one at a time. Watch the prompt and the sample reply change. Switch on all six to finish.</p>
+        <div data-mount></div>
+        <script type="application/json">{"base":"Help me study biology.","parts":[{"name":"Role","hint":"Who should the AI act as?","text":"Act as a patient biology tutor."},{"name":"Context","hint":"What should it know about you?","text":"I am in 10th grade. I have a test on Friday about cell division. I understand mitosis, but I keep mixing up the phases of meiosis."},{"name":"Task","hint":"What exactly should it do?","text":"Quiz me with five questions about meiosis, one at a time."},{"name":"Format","hint":"What should the answer look like?","text":"After each answer, say whether I was right and explain why in two sentences."},{"name":"Limits","hint":"What should it avoid?","text":"Do not show the answer until I have tried. Keep the wording simple."},{"name":"Example","hint":"Show the style you want.","text":"Write questions like this one: “What happens to chromosomes during prophase I?”"}],"replies":["Sure. Biology is the study of living things. Good ways to study include reviewing your notes, making flashcards and getting enough sleep. What topic would you like to start with?","Let’s get you ready for Friday. Meiosis is the part that trips people up, so we will focus there. It has two rounds of division and ends with four cells that each have half the usual number of chromosomes. Want me to quiz you?","Question 1 of 5: In which phase of meiosis do matching chromosomes pair up and trade segments? Take your time. I will wait for your answer, then tell you if you were right and explain why in two sentences."]}</script>
+        <noscript><p>This activity needs JavaScript. The rest of the lesson works without it.</p></noscript>
+      </section>
+
+        <h2>Prompting is a conversation</h2>
+        <p>The first answer is a draft. Reply to it the way you would reply to a person who half understood you.</p>
+        <ul>
+          <li><strong>Say what missed.</strong> “That was too advanced. Explain it for a 9th grader.”</li>
+          <li><strong>Ask for the steps.</strong> “Show how you got that, one line at a time.”</li>
+          <li><strong>Turn it around.</strong> “Now quiz me on this.”</li>
+          <li><strong>Ask where it is unsure.</strong> “Which parts of that answer should I double-check?”</li>
+        </ul>
+
+        <h2>Before and after</h2>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead>
+              <tr><th scope="col">Weak prompt</th><th scope="col">Stronger prompt</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Explain photosynthesis.</td><td>I am in 9th grade biology. Explain photosynthesis in under 150 words, then ask me three questions to check that I understood. Wait for my answers before you correct me.</td></tr>
+              <tr><td>Fix my essay.</td><td>Here is my paragraph on the Dust Bowl. Point out the two weakest sentences and say why. Do not rewrite anything.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <p class="note__title">Leave personal details out</p>
+          <p>A prompt never needs your full name, address, passwords or anyone else’s private information. The <a href="/learn/ethics/privacy-and-truth/">privacy lesson</a> explains why.</p>
+        </div>
+
+      <section class="panel" data-quiz="lesson" data-lesson="toolkit/prompting" data-next-url="/learn/toolkit/study-smarter/" data-next-title="Next lesson" aria-labelledby="qc-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="qc-title">Quick check</h2>
+          <span class="panel__xp">+10 XP each, +20 XP to finish</span>
+        </div>
+        <p class="panel__hint">Three questions on this lesson. A wrong answer costs nothing, so try again until each one is right.</p>
+        <fieldset class="q" data-answer="a">
+          <legend><span class="num">1.</span> Which ingredient tells the AI who the answer is for and what you already know?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q34" value="a"><span class="opt__key" aria-hidden="true">a</span><span>Context.</span><span class="opt__mark"></span></label>
+            <label class="opt"><input type="radio" name="q34" value="b"><span class="opt__key" aria-hidden="true">b</span><span>Format.</span><span class="opt__mark"></span></label>
+            <label class="opt"><input type="radio" name="q34" value="c"><span class="opt__key" aria-hidden="true">c</span><span>Example.</span><span class="opt__mark"></span></label>
+            <label class="opt"><input type="radio" name="q34" value="d"><span class="opt__key" aria-hidden="true">d</span><span>Limits.</span><span class="opt__mark"></span></label>
+          </div>
+          <p class="q__fb" role="status" hidden>Context covers your level, your class and where you are stuck.</p>
+        </fieldset>
+        <fieldset class="q" data-answer="c">
+          <legend><span class="num">2.</span> Which prompt is most likely to produce a useful study session?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q35" value="a"><span class="opt__key" aria-hidden="true">a</span><span>Explain cells.</span><span class="opt__mark"></span></label>
+            <label class="opt"><input type="radio" name="q35" value="b"><span class="opt__key" aria-hidden="true">b</span><span>Cells. Go.</span><span class="opt__mark"></span></label>
+            <label class="opt"><input type="radio" name="q35" value="c"><span class="opt__key" aria-hidden="true">c</span><span>I am in 9th grade. Quiz me on the parts of a cell, one question at a time, and wait for my answer.</span><span class="opt__mark"></span></label>
+            <label class="opt"><input type="radio" name="q35" value="d"><span class="opt__key" aria-hidden="true">d</span><span>Tell me everything about biology.</span><span class="opt__mark"></span></label>
+          </div>
+          <p class="q__fb" role="status" hidden>It gives context, a specific task, a format and a limit.</p>
+        </fieldset>
+        <fieldset class="q" data-answer="c">
+          <legend><span class="num">3.</span> The first answer misses the point. What is the best next move?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q36" value="a"><span class="opt__key" aria-hidden="true">a</span><span>Give up on the tool.</span><span class="opt__mark"></span></label>
+            <label class="opt"><input type="radio" name="q36" value="b"><span class="opt__key" aria-hidden="true">b</span><span>Copy the answer anyway.</span><span class="opt__mark"></span></label>
+            <label class="opt"><input type="radio" name="q36" value="c"><span class="opt__key" aria-hidden="true">c</span><span>Say what was wrong with it and ask again.</span><span class="opt__mark"></span></label>
+            <label class="opt"><input type="radio" name="q36" value="d"><span class="opt__key" aria-hidden="true">d</span><span>Type the same prompt in capital letters.</span><span class="opt__mark"></span></label>
+          </div>
+          <p class="q__fb" role="status" hidden>Refining in a follow-up message usually beats starting over.</p>
+        </fieldset>
+        <div class="panel__foot" data-quiz-foot></div>
+        <noscript><p>Turn on JavaScript to check your answers and earn XP.</p></noscript>
+      </section>
+
+        <h2>Sources for this lesson</h2>
+        <ul>
+          <li><a href="/sources/#ref-openai-prompting">OpenAI, Prompt engineering guide</a></li>
+          <li><a href="/sources/#ref-anthropic-prompting">Anthropic, Prompt engineering overview</a></li>
+          <li><a href="/sources/#ref-unesco">UNESCO, 2023, Guidance for generative AI in education and research</a></li>
+        </ul>
+
+        <nav class="pager" aria-label="Previous and next">
+          <a class="prev" href="/learn/toolkit/ai-tools/"><small>Previous</small><b>Pick the right tool for the job</b></a>
+          <a class="next" href="/learn/toolkit/study-smarter/"><small>Next</small><b>Study with AI, then check its work</b></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__in">
+      <div>
+        <a class="brand" href="/" aria-label="Unboxed home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10.5" rx="1" fill="currentColor"/><rect x="3" y="4.6" width="18" height="3.6" rx=".8" fill="currentColor" transform="rotate(-14 12 6.4)"/></svg><span>Unboxed</span></a>
+        <p>A student-built AI course for grades 9 to 12, made for the 2026-27 TSA High School Webmaster event.</p>
+      </div>
+      <nav aria-label="Course">
+        <h2>Course</h2>
+        <ul>
+          <li><a href="/learn/">All lessons</a></li>
+          <li><a href="/learn/#foundations">1 Foundations</a></li>
+          <li><a href="/learn/#toolkit">2 Toolkit</a></li>
+          <li><a href="/learn/#ethics">3 Ethics</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/progress/">Your progress</a></li>
+          <li><a href="/glossary/">Glossary</a></li>
+          <li><a href="/sources/">Sources and AI disclosure</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your progress · Unboxed</title>
+  <meta name="description" content="Your Unboxed dashboard: level, experience points, module progress, pins earned and recent activity, saved privately in your browser.">
+  <meta name="theme-color" content="#fec920">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unboxed">
+  <meta property="og:title" content="Your progress · Unboxed">
+  <meta property="og:description" content="Your Unboxed dashboard: level, experience points, module progress, pins earned and recent activity, saved privately in your browser.">
+  <meta property="og:image" content="/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__in">
+      <a class="brand" href="/" aria-label="Unboxed home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10.5" rx="1" fill="currentColor"/><rect x="3" y="4.6" width="18" height="3.6" rx=".8" fill="currentColor" transform="rotate(-14 12 6.4)"/></svg><span>Unboxed</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+        <ul class="nav__list" id="nav-list">
+            <li><a href="/learn/">Lessons</a></li>
+            <li><a href="/progress/" aria-current="page">Progress</a></li>
+            <li><a href="/glossary/">Glossary</a></li>
+            <li><a href="/sources/">Sources</a></li>
+        </ul>
+      </nav>
+      <a class="xp-chip" href="/progress/" data-xp-chip aria-label="Your progress: level 1, 0 experience points. Open the progress page.">
+        <span><span class="xp-chip__lvl"><span data-xp-level>Level 1</span> · </span><span data-xp-total>0 XP</span></span>
+        <span class="xp-chip__bar" aria-hidden="true"><i data-xp-bar></i></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap" data-progress-page style="padding-bottom:clamp(3rem,7vw,5rem)">
+      <header class="page-head">
+        <h1>Your progress</h1>
+        <p class="lede"><span data-overall>0 of 12 steps done</span>. <span data-days>0 days active</span>. Everything here is saved in this browser only, so it stays private and needs no account.</p>
+      </header>
+
+      <div class="dash">
+        <div class="level on-yellow" data-level-panel>
+            <p class="level__rank"><span class="level__n" data-level-n>Level 1</span><span class="level__name" data-level-name>Newcomer</span></p>
+            <p class="level__xp"><span data-level-xp>0</span> XP</p>
+            <div class="meter" role="progressbar" aria-label="Progress to the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+            <p class="level__next" data-level-next>100 XP to Level 2, Tinkerer</p>
+          </div>
+        <div class="modprog">
+            <div class="modprog__row" data-modprog="foundations">
+              <img class="modprog__thumb" src="/assets/img/cover-foundations-640.webp" width="640" height="430" alt="" loading="lazy" decoding="async">
+              <div>
+                <div class="modprog__top">
+                  <h2>Foundations</h2>
+                  <span data-modprog-count>0 of 4 done</span>
+                </div>
+                <div class="meter meter--yellow" role="progressbar" aria-label="Foundations progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i></i></div>
+                <ul class="ticks">
+                  <li><span class="dot" data-tick="foundations/what-is-ai" aria-hidden="true"></span><a href="/learn/foundations/what-is-ai/">What AI is, and what it is not</a></li>
+                  <li><span class="dot" data-tick="foundations/how-machines-learn" aria-hidden="true"></span><a href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></li>
+                  <li><span class="dot" data-tick="foundations/language-models" aria-hidden="true"></span><a href="/learn/foundations/language-models/">How a chatbot picks the next word</a></li>
+                  <li><span class="dot" data-tick="foundations/checkpoint" aria-hidden="true"></span><a href="/learn/foundations/checkpoint/">Checkpoint</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="modprog__row" data-modprog="toolkit">
+              <img class="modprog__thumb" src="/assets/img/cover-toolkit-640.webp" width="640" height="430" alt="" loading="lazy" decoding="async">
+              <div>
+                <div class="modprog__top">
+                  <h2>Toolkit</h2>
+                  <span data-modprog-count>0 of 4 done</span>
+                </div>
+                <div class="meter meter--yellow" role="progressbar" aria-label="Toolkit progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i></i></div>
+                <ul class="ticks">
+                  <li><span class="dot" data-tick="toolkit/ai-tools" aria-hidden="true"></span><a href="/learn/toolkit/ai-tools/">Pick the right tool for the job</a></li>
+                  <li><span class="dot" data-tick="toolkit/prompting" aria-hidden="true"></span><a href="/learn/toolkit/prompting/">Write prompts that get useful answers</a></li>
+                  <li><span class="dot" data-tick="toolkit/study-smarter" aria-hidden="true"></span><a href="/learn/toolkit/study-smarter/">Study with AI, then check its work</a></li>
+                  <li><span class="dot" data-tick="toolkit/checkpoint" aria-hidden="true"></span><a href="/learn/toolkit/checkpoint/">Checkpoint</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="modprog__row" data-modprog="ethics">
+              <img class="modprog__thumb" src="/assets/img/cover-ethics-640.webp" width="640" height="430" alt="" loading="lazy" decoding="async">
+              <div>
+                <div class="modprog__top">
+                  <h2>Ethics</h2>
+                  <span data-modprog-count>0 of 4 done</span>
+                </div>
+                <div class="meter meter--yellow" role="progressbar" aria-label="Ethics progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i></i></div>
+                <ul class="ticks">
+                  <li><span class="dot" data-tick="ethics/academic-integrity" aria-hidden="true"></span><a href="/learn/ethics/academic-integrity/">Your work, your name</a></li>
+                  <li><span class="dot" data-tick="ethics/bias-and-fairness" aria-hidden="true"></span><a href="/learn/ethics/bias-and-fairness/">When AI is unfair</a></li>
+                  <li><span class="dot" data-tick="ethics/privacy-and-truth" aria-hidden="true"></span><a href="/learn/ethics/privacy-and-truth/">Privacy, deepfakes and the power bill</a></li>
+                  <li><span class="dot" data-tick="ethics/checkpoint" aria-hidden="true"></span><a href="/learn/ethics/checkpoint/">Checkpoint</a></li>
+                </ul>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div class="dash2">
+        <section class="tray" aria-labelledby="pins-title">
+          <div class="tray__head">
+            <h2 id="pins-title" style="font-size:var(--step-2)">Pins</h2>
+            <span class="tray__count" data-pin-count>0 of 12 earned</span>
+          </div>
+          <ul class="pins" data-pins="state">
+            <li class="pin" data-pin="lid-lifted">
+              <span class="pin__img"><img src="/assets/img/pins/lid-lifted-160.webp" srcset="/assets/img/pins/lid-lifted-160.webp 1x, /assets/img/pins/lid-lifted-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Lid Lifted<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Finish your first lesson</span>
+            </li>
+            <li class="pin" data-pin="pattern-spotter">
+              <span class="pin__img"><img src="/assets/img/pins/pattern-spotter-160.webp" srcset="/assets/img/pins/pattern-spotter-160.webp 1x, /assets/img/pins/pattern-spotter-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Pattern Spotter<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Complete Foundations</span>
+            </li>
+            <li class="pin" data-pin="tool-belt">
+              <span class="pin__img"><img src="/assets/img/pins/tool-belt-160.webp" srcset="/assets/img/pins/tool-belt-160.webp 1x, /assets/img/pins/tool-belt-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Tool Belt<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Complete Toolkit</span>
+            </li>
+            <li class="pin" data-pin="fair-player">
+              <span class="pin__img"><img src="/assets/img/pins/fair-player-160.webp" srcset="/assets/img/pins/fair-player-160.webp 1x, /assets/img/pins/fair-player-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Fair Player<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Complete Ethics</span>
+            </li>
+            <li class="pin" data-pin="sharp-eye">
+              <span class="pin__img"><img src="/assets/img/pins/sharp-eye-160.webp" srcset="/assets/img/pins/sharp-eye-160.webp 1x, /assets/img/pins/sharp-eye-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Sharp Eye<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Catch every made-up claim</span>
+            </li>
+            <li class="pin" data-pin="prompt-smith">
+              <span class="pin__img"><img src="/assets/img/pins/prompt-smith-160.webp" srcset="/assets/img/pins/prompt-smith-160.webp 1x, /assets/img/pins/prompt-smith-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Prompt Smith<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Build a full-strength prompt</span>
+            </li>
+            <li class="pin" data-pin="perfect-score">
+              <span class="pin__img"><img src="/assets/img/pins/perfect-score-160.webp" srcset="/assets/img/pins/perfect-score-160.webp 1x, /assets/img/pins/perfect-score-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Perfect Score<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Ace any checkpoint</span>
+            </li>
+            <li class="pin" data-pin="on-a-roll">
+              <span class="pin__img"><img src="/assets/img/pins/on-a-roll-160.webp" srcset="/assets/img/pins/on-a-roll-160.webp 1x, /assets/img/pins/on-a-roll-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">On a Roll<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Finish three lessons in one day</span>
+            </li>
+            <li class="pin" data-pin="word-nerd">
+              <span class="pin__img"><img src="/assets/img/pins/word-nerd-160.webp" srcset="/assets/img/pins/word-nerd-160.webp 1x, /assets/img/pins/word-nerd-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Word Nerd<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Open ten glossary terms</span>
+            </li>
+            <li class="pin" data-pin="good-call">
+              <span class="pin__img"><img src="/assets/img/pins/good-call-160.webp" srcset="/assets/img/pins/good-call-160.webp 1x, /assets/img/pins/good-call-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Good Call<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Sort the integrity cases</span>
+            </li>
+            <li class="pin" data-pin="lockbox">
+              <span class="pin__img"><img src="/assets/img/pins/lockbox-160.webp" srcset="/assets/img/pins/lockbox-160.webp 1x, /assets/img/pins/lockbox-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Lockbox<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Ace the privacy sort</span>
+            </li>
+            <li class="pin" data-pin="graduate">
+              <span class="pin__img"><img src="/assets/img/pins/graduate-160.webp" srcset="/assets/img/pins/graduate-160.webp 1x, /assets/img/pins/graduate-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__name">Graduate<span class="vh" data-pin-sr></span></span>
+              <span class="pin__how">Finish all nine lessons and three checkpoints</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="log" aria-labelledby="log-title">
+          <h2 id="log-title">Recent activity</h2>
+          <ol data-log>
+            <li class="log__empty">Nothing here yet. Finish an activity and it will show up.</li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="dash-actions">
+        <a class="btn" href="/learn/foundations/what-is-ai/" data-continue><span data-continue-text>Start lesson one</span></a>
+        <a class="btn btn--yellow" href="/certificate/" data-cert-link hidden>Get your certificate</a>
+        <span data-cert-hint>Finish all 12 steps to open your certificate.</span>
+      </div>
+      <div class="dash-actions">
+        <button class="btn btn--ghost btn--sm" type="button" data-reset>Reset my progress</button>
+        <span class="confirm" data-reset-confirm hidden>
+          This clears your XP, pins and history on this device.
+          <button class="btn btn--sm" type="button" data-reset-yes>Yes, clear it</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-reset-no>Keep it</button>
+        </span>
+      </div>
+      <noscript><p>Progress tracking needs JavaScript. The lessons can still be read without it.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__in">
+      <div>
+        <a class="brand" href="/" aria-label="Unboxed home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10.5" rx="1" fill="currentColor"/><rect x="3" y="4.6" width="18" height="3.6" rx=".8" fill="currentColor" transform="rotate(-14 12 6.4)"/></svg><span>Unboxed</span></a>
+        <p>A student-built AI course for grades 9 to 12, made for the 2026-27 TSA High School Webmaster event.</p>
+      </div>
+      <nav aria-label="Course">
+        <h2>Course</h2>
+        <ul>
+          <li><a href="/learn/">All lessons</a></li>
+          <li><a href="/learn/#foundations">1 Foundations</a></li>
+          <li><a href="/learn/#toolkit">2 Toolkit</a></li>
+          <li><a href="/learn/#ethics">3 Ethics</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/progress/">Your progress</a></li>
+          <li><a href="/glossary/">Glossary</a></li>
+          <li><a href="/sources/">Sources and AI disclosure</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

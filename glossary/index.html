@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary · Unboxed</title>
+  <meta name="description" content="Plain definitions of 34 AI terms, from algorithm to unsupervised learning, each with an example and a link to its lesson.">
+  <meta name="theme-color" content="#fec920">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unboxed">
+  <meta property="og:title" content="Glossary · Unboxed">
+  <meta property="og:description" content="Plain definitions of 34 AI terms, from algorithm to unsupervised learning, each with an example and a link to its lesson.">
+  <meta property="og:image" content="/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__in">
+      <a class="brand" href="/" aria-label="Unboxed home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10.5" rx="1" fill="currentColor"/><rect x="3" y="4.6" width="18" height="3.6" rx=".8" fill="currentColor" transform="rotate(-14 12 6.4)"/></svg><span>Unboxed</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+        <ul class="nav__list" id="nav-list">
+            <li><a href="/learn/">Lessons</a></li>
+            <li><a href="/progress/">Progress</a></li>
+            <li><a href="/glossary/" aria-current="page">Glossary</a></li>
+            <li><a href="/sources/">Sources</a></li>
+        </ul>
+      </nav>
+      <a class="xp-chip" href="/progress/" data-xp-chip aria-label="Your progress: level 1, 0 experience points. Open the progress page.">
+        <span><span class="xp-chip__lvl"><span data-xp-level>Level 1</span> · </span><span data-xp-total>0 XP</span></span>
+        <span class="xp-chip__bar" aria-hidden="true"><i data-xp-bar></i></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap" data-glossary style="padding-bottom:clamp(3rem,7vw,5rem)">
+      <header class="page-head">
+        <h1>Glossary</h1>
+        <p class="lede">34 terms from the course, each in one or two plain sentences with an example and a link to the lesson that explains it. Open ten to earn the Word Nerd pin.</p>
+      </header>
+
+      <div class="search">
+        <label for="gloss-search">Search the glossary</label>
+        <input id="gloss-search" type="search" autocomplete="off" data-glossary-search>
+        <p class="search__count" data-glossary-count role="status">34 terms.</p>
+      </div>
+
+      <div class="gloss">
+        <details id="algorithm">
+          <summary>Algorithm</summary>
+          <div class="gloss__body">
+            <p>A step-by-step set of instructions for solving a problem or finishing a task.</p>
+            <p class="eg">Example: A recipe is an algorithm for making dinner.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/what-is-ai/">What AI is, and what it is not</a></p>
+          </div>
+        </details>
+        <details id="artificial-general-intelligence">
+          <summary>Artificial general intelligence (AGI)</summary>
+          <div class="gloss__body">
+            <p>A hypothetical AI that could learn any task a person can. No system today meets that bar.</p>
+            <p class="eg">Example: A single system that could write a novel, fix a car and learn a new job on its own.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/what-is-ai/">What AI is, and what it is not</a></p>
+          </div>
+        </details>
+        <details id="artificial-intelligence">
+          <summary>Artificial intelligence (AI)</summary>
+          <div class="gloss__body">
+            <p>Software that does tasks we usually connect with human thinking, such as recognizing images, understanding language or making predictions.</p>
+            <p class="eg">Example: A phone that opens when it recognizes your face.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/what-is-ai/">What AI is, and what it is not</a></p>
+          </div>
+        </details>
+        <details id="attention">
+          <summary>Attention</summary>
+          <div class="gloss__body">
+            <p>The part of a transformer that lets a model weigh every earlier word when it chooses the next one.</p>
+            <p class="eg">Example: In “the trophy did not fit in the bag because it was too big”, attention helps link “it” to the trophy.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/language-models/">How a chatbot picks the next word</a></p>
+          </div>
+        </details>
+        <details id="bias">
+          <summary>Bias</summary>
+          <div class="gloss__body">
+            <p>A pattern where an AI system works worse for some groups of people, or treats them worse. It usually comes from the training data.</p>
+            <p class="eg">Example: A face system that makes far more errors on darker-skinned women than on lighter-skinned men.</p>
+            <p><a class="link link--arrow" href="/learn/ethics/bias-and-fairness/">When AI is unfair</a></p>
+          </div>
+        </details>
+        <details id="chatbot">
+          <summary>Chatbot</summary>
+          <div class="gloss__body">
+            <p>A program you talk to in everyday language. Modern chatbots are built on large language models.</p>
+            <p class="eg">Example: ChatGPT, Claude and Gemini are chatbots.</p>
+            <p><a class="link link--arrow" href="/learn/toolkit/ai-tools/">Pick the right tool for the job</a></p>
+          </div>
+        </details>
+        <details id="context-window">
+          <summary>Context window</summary>
+          <div class="gloss__body">
+            <p>The amount of text a language model can take in at once, including your prompt and the earlier conversation.</p>
+            <p class="eg">Example: In a very long chat, the model may lose track of what you said at the start.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/language-models/">How a chatbot picks the next word</a></p>
+          </div>
+        </details>
+        <details id="data-center">
+          <summary>Data center</summary>
+          <div class="gloss__body">
+            <p>A building full of computers that store data and run services such as AI models.</p>
+            <p class="eg">Example: When you send a prompt, a data center somewhere does the computing.</p>
+            <p><a class="link link--arrow" href="/learn/ethics/privacy-and-truth/">Privacy, deepfakes and the power bill</a></p>
+          </div>
+        </details>
+        <details id="deep-learning">
+          <summary>Deep learning</summary>
+          <div class="gloss__body">
+            <p>Machine learning that uses neural networks with many layers. It is behind most recent progress in AI.</p>
+            <p class="eg">Example: Speech recognition and image generation both use deep learning.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/what-is-ai/">What AI is, and what it is not</a></p>
+          </div>
+        </details>
+        <details id="deepfake">
+          <summary>Deepfake</summary>
+          <div class="gloss__body">
+            <p>An image, video or audio clip made or changed by AI to show a real person doing or saying something they did not.</p>
+            <p class="eg">Example: A fake video of a politician giving a speech that never happened.</p>
+            <p><a class="link link--arrow" href="/learn/ethics/privacy-and-truth/">Privacy, deepfakes and the power bill</a></p>
+          </div>
+        </details>
+        <details id="disclosure">
+          <summary>Disclosure</summary>
+          <div class="gloss__body">
+            <p>Telling your teacher or reader that you used AI, and how.</p>
+            <p class="eg">Example: A note under your essay that says which tool gave feedback on your draft.</p>
+            <p><a class="link link--arrow" href="/learn/ethics/academic-integrity/">Your work, your name</a></p>
+          </div>
+        </details>
+        <details id="generative-ai">
+          <summary>Generative AI</summary>
+          <div class="gloss__body">
+            <p>AI that produces new content, such as text, images, audio, video or code.</p>
+            <p class="eg">Example: An image generator that draws a picture from a description.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/what-is-ai/">What AI is, and what it is not</a></p>
+          </div>
+        </details>
+        <details id="hallucination">
+          <summary>Hallucination</summary>
+          <div class="gloss__body">
+            <p>A statement from an AI model that sounds confident and is false or invented.</p>
+            <p class="eg">Example: A chatbot citing a book that does not exist.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/language-models/">How a chatbot picks the next word</a></p>
+          </div>
+        </details>
+        <details id="human-in-the-loop">
+          <summary>Human in the loop</summary>
+          <div class="gloss__body">
+            <p>A setup where a person reviews what AI produces and stays responsible for the decision.</p>
+            <p class="eg">Example: A doctor who checks an AI’s reading of a scan before telling the patient.</p>
+            <p><a class="link link--arrow" href="/learn/ethics/privacy-and-truth/">Privacy, deepfakes and the power bill</a></p>
+          </div>
+        </details>
+        <details id="knowledge-cutoff">
+          <summary>Knowledge cutoff</summary>
+          <div class="gloss__body">
+            <p>The date when a model’s training data ends. It knows nothing later unless it can search.</p>
+            <p class="eg">Example: A model with a cutoff last year cannot tell you this week’s news.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/language-models/">How a chatbot picks the next word</a></p>
+          </div>
+        </details>
+        <details id="label">
+          <summary>Label</summary>
+          <div class="gloss__body">
+            <p>The correct answer attached to a training example.</p>
+            <p class="eg">Example: A photo tagged “dog” in a set used to train an image model.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></p>
+          </div>
+        </details>
+        <details id="large-language-model">
+          <summary>Large language model (LLM)</summary>
+          <div class="gloss__body">
+            <p>A neural network trained on a very large amount of text to predict the next token. Chatbots are built on LLMs.</p>
+            <p class="eg">Example: The model behind a chat assistant.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/language-models/">How a chatbot picks the next word</a></p>
+          </div>
+        </details>
+        <details id="lateral-reading">
+          <summary>Lateral reading</summary>
+          <div class="gloss__body">
+            <p>Checking a claim by leaving the page and seeing what other reliable sources say about it.</p>
+            <p class="eg">Example: Opening a new tab to look up the author of an article before trusting it.</p>
+            <p><a class="link link--arrow" href="/learn/toolkit/study-smarter/">Study with AI, then check its work</a></p>
+          </div>
+        </details>
+        <details id="machine-learning">
+          <summary>Machine learning</summary>
+          <div class="gloss__body">
+            <p>A kind of AI where the program finds patterns in examples, so nobody has to write every rule by hand.</p>
+            <p class="eg">Example: A spam filter that learns from emails people mark as junk.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/what-is-ai/">What AI is, and what it is not</a></p>
+          </div>
+        </details>
+        <details id="model">
+          <summary>Model</summary>
+          <div class="gloss__body">
+            <p>The trained program that turns an input into an output. Inside, it is a large set of adjustable numbers.</p>
+            <p class="eg">Example: A model takes in a photo and returns the word “cat”.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></p>
+          </div>
+        </details>
+        <details id="narrow-ai">
+          <summary>Narrow AI</summary>
+          <div class="gloss__body">
+            <p>AI built for one kind of task. Every AI system in use today is narrow.</p>
+            <p class="eg">Example: A translation app cannot also drive a car.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/what-is-ai/">What AI is, and what it is not</a></p>
+          </div>
+        </details>
+        <details id="neural-network">
+          <summary>Neural network</summary>
+          <div class="gloss__body">
+            <p>A model made of layers of simple connected units, loosely inspired by the brain. The strength of each connection is learned from data.</p>
+            <p class="eg">Example: The network that recognizes handwriting on a tablet.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/what-is-ai/">What AI is, and what it is not</a></p>
+          </div>
+        </details>
+        <details id="overfitting">
+          <summary>Overfitting</summary>
+          <div class="gloss__body">
+            <p>When a model memorizes its training examples and then does badly on new ones.</p>
+            <p class="eg">Example: Scoring 99% on practice data and 60% on the real test.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></p>
+          </div>
+        </details>
+        <details id="parameter">
+          <summary>Parameter</summary>
+          <div class="gloss__body">
+            <p>One of the adjustable numbers inside a model. Training sets their values. Large models have billions.</p>
+            <p class="eg">Example: Also called a weight.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></p>
+          </div>
+        </details>
+        <details id="prompt">
+          <summary>Prompt</summary>
+          <div class="gloss__body">
+            <p>The instruction or question you give an AI tool.</p>
+            <p class="eg">Example: “Quiz me on chapter 4, one question at a time.”</p>
+            <p><a class="link link--arrow" href="/learn/toolkit/prompting/">Write prompts that get useful answers</a></p>
+          </div>
+        </details>
+        <details id="reinforcement-learning">
+          <summary>Reinforcement learning</summary>
+          <div class="gloss__body">
+            <p>Learning by trial and error, where good moves earn a reward.</p>
+            <p class="eg">Example: A program that learns a board game by playing against itself.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></p>
+          </div>
+        </details>
+        <details id="supervised-learning">
+          <summary>Supervised learning</summary>
+          <div class="gloss__body">
+            <p>Learning from examples that come with the right answers.</p>
+            <p class="eg">Example: Training on thousands of emails already marked spam or not spam.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></p>
+          </div>
+        </details>
+        <details id="temperature">
+          <summary>Temperature</summary>
+          <div class="gloss__body">
+            <p>A setting that controls how predictable or surprising a language model’s word choices are.</p>
+            <p class="eg">Example: Low temperature for a summary, higher for brainstorming.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/language-models/">How a chatbot picks the next word</a></p>
+          </div>
+        </details>
+        <details id="test-set">
+          <summary>Test set</summary>
+          <div class="gloss__body">
+            <p>Examples held back from training and used to check how a model does on data it has never seen.</p>
+            <p class="eg">Example: Keeping 20% of your labelled photos aside to grade the model.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></p>
+          </div>
+        </details>
+        <details id="token">
+          <summary>Token</summary>
+          <div class="gloss__body">
+            <p>A piece of text that a language model reads or writes: a word, or part of one.</p>
+            <p class="eg">Example: “Unboxed” might be split into “Un”, “box” and “ed”.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/language-models/">How a chatbot picks the next word</a></p>
+          </div>
+        </details>
+        <details id="training">
+          <summary>Training</summary>
+          <div class="gloss__body">
+            <p>The process of adjusting a model’s numbers, example by example, until its guesses improve.</p>
+            <p class="eg">Example: Showing a model millions of sentences so it can predict the next word.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></p>
+          </div>
+        </details>
+        <details id="training-data">
+          <summary>Training data</summary>
+          <div class="gloss__body">
+            <p>The examples a model learns from.</p>
+            <p class="eg">Example: The photos, text or recordings used to build a model.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></p>
+          </div>
+        </details>
+        <details id="transformer">
+          <summary>Transformer</summary>
+          <div class="gloss__body">
+            <p>The neural network design behind most current language models, introduced in 2017.</p>
+            <p class="eg">Example: The “T” in GPT stands for transformer.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/language-models/">How a chatbot picks the next word</a></p>
+          </div>
+        </details>
+        <details id="unsupervised-learning">
+          <summary>Unsupervised learning</summary>
+          <div class="gloss__body">
+            <p>Finding groups or patterns in data that has no labels.</p>
+            <p class="eg">Example: Sorting songs into clusters that sound alike.</p>
+            <p><a class="link link--arrow" href="/learn/foundations/how-machines-learn/">How machines learn from examples</a></p>
+          </div>
+        </details>
+        <p class="gloss__none" data-glossary-none hidden>No term matches that search. Try a shorter word.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__in">
+      <div>
+        <a class="brand" href="/" aria-label="Unboxed home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10.5" rx="1" fill="currentColor"/><rect x="3" y="4.6" width="18" height="3.6" rx=".8" fill="currentColor" transform="rotate(-14 12 6.4)"/></svg><span>Unboxed</span></a>
+        <p>A student-built AI course for grades 9 to 12, made for the 2026-27 TSA High School Webmaster event.</p>
+      </div>
+      <nav aria-label="Course">
+        <h2>Course</h2>
+        <ul>
+          <li><a href="/learn/">All lessons</a></li>
+          <li><a href="/learn/#foundations">1 Foundations</a></li>
+          <li><a href="/learn/#toolkit">2 Toolkit</a></li>
+          <li><a href="/learn/#ethics">3 Ethics</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/progress/">Your progress</a></li>
+          <li><a href="/glossary/">Glossary</a></li>
+          <li><a href="/sources/">Sources and AI disclosure</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

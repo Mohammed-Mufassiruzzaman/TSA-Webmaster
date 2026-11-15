@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificate · Unboxed</title>
+  <meta name="description" content="Print a certificate of completion after finishing all nine Unboxed lessons and three checkpoints.">
+  <meta name="theme-color" content="#fec920">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unboxed">
+  <meta property="og:title" content="Certificate · Unboxed">
+  <meta property="og:description" content="Print a certificate of completion after finishing all nine Unboxed lessons and three checkpoints.">
+  <meta property="og:image" content="/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__in">
+      <a class="brand" href="/" aria-label="Unboxed home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10.5" rx="1" fill="currentColor"/><rect x="3" y="4.6" width="18" height="3.6" rx=".8" fill="currentColor" transform="rotate(-14 12 6.4)"/></svg><span>Unboxed</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+        <ul class="nav__list" id="nav-list">
+            <li><a href="/learn/">Lessons</a></li>
+            <li><a href="/progress/" aria-current="page">Progress</a></li>
+            <li><a href="/glossary/">Glossary</a></li>
+            <li><a href="/sources/">Sources</a></li>
+        </ul>
+      </nav>
+      <a class="xp-chip" href="/progress/" data-xp-chip aria-label="Your progress: level 1, 0 experience points. Open the progress page.">
+        <span><span class="xp-chip__lvl"><span data-xp-level>Level 1</span> · </span><span data-xp-total>0 XP</span></span>
+        <span class="xp-chip__bar" aria-hidden="true"><i data-xp-bar></i></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap" data-certificate style="padding-block:clamp(2rem,5vw,3.5rem) clamp(3rem,7vw,5rem)">
+      <header class="page-head no-print" style="padding-top:0">
+        <h1>Certificate</h1>
+        <div data-cert-locked>
+          <p class="lede">The certificate opens when all nine lessons and three checkpoints are done. <span data-cert-left>0 of 12 steps done so far.</span></p>
+          <p style="margin-top:1.75rem"><a class="btn" href="/learn/foundations/what-is-ai/" data-continue><span data-continue-text>Start lesson one</span></a></p>
+        </div>
+      </header>
+
+      <div class="namefield no-print" data-cert-controls hidden>
+        <div class="field">
+          <label for="cert-name">Name to print on the certificate</label>
+          <input id="cert-name" type="text" maxlength="60" autocomplete="name" data-cert-input>
+          <small>Saved on this device only.</small>
+        </div>
+        <button class="btn" type="button" data-cert-print>Print or save as PDF</button>
+      </div>
+
+      <article class="cert" data-cert-sheet hidden style="margin-top:2rem">
+        <div class="cert__band"><span class="brand">Unboxed</span></div>
+        <h2 class="cert__title">Certificate of completion</h2>
+        <p style="margin-top:1.5rem">This certifies that</p>
+        <p class="cert__name" data-cert-name>Your name here</p>
+        <p data-cert-line></p>
+        <ul class="cert__pins" data-cert-pins aria-label="Pins earned"></ul>
+        <p class="cert__foot">Completed on <span data-cert-date></span>. Unboxed is a student project for the TSA High School Webmaster event.</p>
+      </article>
+      <noscript><p>The certificate needs JavaScript, because progress is stored in your browser.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__in">
+      <div>
+        <a class="brand" href="/" aria-label="Unboxed home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10.5" rx="1" fill="currentColor"/><rect x="3" y="4.6" width="18" height="3.6" rx=".8" fill="currentColor" transform="rotate(-14 12 6.4)"/></svg><span>Unboxed</span></a>
+        <p>A student-built AI course for grades 9 to 12, made for the 2026-27 TSA High School Webmaster event.</p>
+      </div>
+      <nav aria-label="Course">
+        <h2>Course</h2>
+        <ul>
+          <li><a href="/learn/">All lessons</a></li>
+          <li><a href="/learn/#foundations">1 Foundations</a></li>
+          <li><a href="/learn/#toolkit">2 Toolkit</a></li>
+          <li><a href="/learn/#ethics">3 Ethics</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/progress/">Your progress</a></li>
+          <li><a href="/glossary/">Glossary</a></li>
+          <li><a href="/sources/">Sources and AI disclosure</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
