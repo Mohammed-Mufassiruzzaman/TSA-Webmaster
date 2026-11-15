@@ -11,7 +11,7 @@ const rows = MODULES.map(
                   <h2>${m.title}</h2>
                   <span data-modprog-count>0 of 4 done</span>
                 </div>
-                <div class="meter meter--yellow" role="progressbar" aria-label="${m.title} progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i></i></div>
+                <div class="meter meter--accent" role="progressbar" aria-label="${m.title} progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i></i></div>
                 <ul class="ticks">
 ${m.lessons
   .map((l) => `                  <li><span class="dot" data-tick="${m.id}/${l.id}" aria-hidden="true"></span><a href="/learn/${m.id}/${l.id}/">${l.title}</a></li>`)
@@ -54,7 +54,7 @@ ${rows}
 
       <div class="dash-actions">
         <a class="btn" href="${firstUrl}" data-continue><span data-continue-text>Start lesson one</span></a>
-        <a class="btn btn--yellow" href="/certificate/" data-cert-link hidden>Get your certificate</a>
+        <a class="btn btn--accent" href="/certificate/" data-cert-link hidden>Get your certificate</a>
         <span data-cert-hint>Finish all 12 steps to open your certificate.</span>
       </div>
       <div class="dash-actions">

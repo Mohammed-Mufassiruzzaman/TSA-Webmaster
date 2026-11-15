@@ -4,7 +4,7 @@
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/assets/fonts/atkinson-next-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; }
 @page { size: Letter; margin: 0.7in 0.75in; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 10.5pt/1.45 "Atkinson Hyperlegible Next", system-ui, sans-serif; color: #15171c; }
+body { margin: 0; font: 10.5pt/1.45 "Atkinson Hyperlegible Next", system-ui, sans-serif; color: #12152e; }
 h1 { font: 800 22pt/1.05 "Bricolage Grotesque", sans-serif; font-stretch: 85%; letter-spacing: -0.02em; margin: 0; }
 h2 { font: 800 13pt/1.15 "Bricolage Grotesque", sans-serif; font-stretch: 88%; letter-spacing: -0.01em; margin: 14pt 0 4pt; break-after: avoid; }
 p { margin: 0 0 6pt; }
@@ -12,13 +12,13 @@ ul { margin: 0 0 6pt; padding-left: 14pt; }
 li { margin-bottom: 2.5pt; }
 .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12pt; border-bottom: 1.5pt solid #15171c; padding-bottom: 8pt; margin-bottom: 10pt; }
 .head small { font-size: 9pt; text-align: right; line-height: 1.35; }
-.bar { height: 7pt; background: #fec920; margin-bottom: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bar { height: 7pt; background: #161c5e; margin-bottom: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9.5pt; }
 th, td { text-align: left; vertical-align: top; padding: 4pt 6pt 4pt 0; border-bottom: 0.5pt solid #b9b9b0; }
 thead th { border-bottom: 1pt solid #15171c; }
 .q { border: 1pt solid #15171c; border-radius: 6pt; padding: 8pt 10pt; margin-bottom: 7pt; break-inside: avoid; }
 .q h2 { margin-top: 0; }
-.ans { display: inline-block; font-weight: 800; background: #fec920; padding: 0 5pt; border-radius: 3pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ans { display: inline-block; font-weight: 800; background: #ffb59b; padding: 0 5pt; border-radius: 3pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 16pt 22pt; margin-top: 14pt; }
 .sign div { border-top: 0.75pt solid #15171c; padding-top: 3pt; font-size: 9pt; height: 30pt; }
 .note { font-size: 8.5pt; color: #3a3d45; border-top: 0.5pt solid #b9b9b0; padding-top: 5pt; margin-top: 10pt; }

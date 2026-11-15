@@ -3,6 +3,7 @@
 // the privacy sort. The cards and bins come from a JSON block in the page.
 
 import * as store from "../store.js";
+import { enabled as motion } from "../motion.js";
 
 const el = (tag, cls, text) => {
   const node = document.createElement(tag);
@@ -44,6 +45,13 @@ export default function init(root) {
     card.replaceChildren(document.createTextNode(item.text));
     if (item.note) card.append(el("small", "", item.note));
     binButtons.forEach((b) => (b.disabled = false));
+    // Each new card slides in from the right, like the next one off a stack.
+    if (motion && index > 0) {
+      card.animate(
+        [{ opacity: 0, transform: "translateX(24px)" }, { opacity: 1, transform: "none" }],
+        { duration: 280, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+      );
+    }
     bins.hidden = false;
     fb.hidden = true;
     foot.replaceChildren();

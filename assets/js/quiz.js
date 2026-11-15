@@ -4,6 +4,7 @@
 
 import * as store from "./store.js";
 import { XP, CHECKPOINT_PASS } from "./course.js";
+import { burst } from "./motion.js";
 
 const $ = (sel, root) => root.querySelector(sel);
 const $$ = (sel, root) => [...root.querySelectorAll(sel)];
@@ -56,7 +57,11 @@ function lessonQuiz(root) {
     foot.replaceChildren(doneFlag("Lesson complete"));
     const link = nextLink(root);
     if (link) foot.append(link);
-    if (fresh) store.completeLesson(key);
+    if (fresh) {
+      store.completeLesson(key);
+      const box = foot.getBoundingClientRect();
+      burst(box.left + 60, box.top, 18);
+    }
   };
 
   const allRight = () => questions.every((q) => q.classList.contains("is-locked"));

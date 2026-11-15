@@ -15,13 +15,12 @@ const blurb = {
 const slices = MODULES.map(
   (m) => `        <a class="slice slice--${m.color}" href="/learn/#${m.id}">
           <span class="slice__text">
-            <span class="slice__n" aria-hidden="true">${m.n}</span>
-            <span class="slice__title"><span class="vh">Module ${m.n}: </span>${m.title}</span>
-            <span class="slice__more">
+            <span class="slice__head"><span class="slice__n" aria-hidden="true">${m.n}</span><span class="slice__title"><span class="vh">Module ${m.n}: </span>${m.title}</span></span>
+            <span class="slice__more"><span class="slice__more-in">
               <b>${m.tagline}</b>
               ${blurb[m.id]}
               <br><u>3 lessons and a checkpoint</u>
-            </span>
+            </span></span>
           </span>
           <span class="slice__art">${cover(m.id, { sizes: "(max-width: 52rem) 100vw, 60vw", alt: COVER_ALT[m.id] })}</span>
         </a>`
@@ -38,14 +37,14 @@ ${BADGES.map(
 ).join("\n")}
           </ul>`;
 
-export const levelPanel = `<div class="level on-yellow" data-level-panel>
+export const levelPanel = `<div class="level on-brand" data-level-panel>
             <p class="level__rank"><span class="level__n" data-level-n>Level 1</span><span class="level__name" data-level-name>Newcomer</span></p>
             <p class="level__xp"><span data-level-xp>0</span> XP</p>
             <div class="meter" role="progressbar" aria-label="Progress to the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
             <p class="level__next" data-level-next>100 XP to Level 2, Tinkerer</p>
           </div>`;
 
-const main = `    <section class="hero on-yellow">
+const main = `    <section class="hero on-brand">
       <div class="hero__copy">
         <h1 class="hero__title"><span>AI isn’t magic.</span> <span>Lift the lid.</span></h1>
         <p class="hero__sub">Unboxed is a free AI course for grades 9 to 12. Nine short lessons, hands-on demos, and pins you earn as you go.</p>
@@ -55,7 +54,7 @@ const main = `    <section class="hero on-yellow">
         </div>
       </div>
       <div class="hero__art">
-        <img src="/assets/img/hero-1200.webp" srcset="/assets/img/hero-760.webp 760w, /assets/img/hero-1200.webp 1200w, /assets/img/hero-1720.webp 1720w" sizes="(max-width: 62rem) 100vw, 55vw" width="1720" height="1520" alt="An open black box seen from above on yellow paper, with its contents laid out in neat rows: marbles sorted by color, three dice, five dial knobs, a coil of red wire, a brass key, a magnifying glass, wooden blocks, two gears and a pencil." fetchpriority="high" decoding="async">
+        <img src="/assets/img/hero-1200.webp" srcset="/assets/img/hero-760.webp 760w, /assets/img/hero-1200.webp 1200w, /assets/img/hero-1720.webp 1720w" sizes="(max-width: 62rem) 100vw, 55vw" width="1720" height="1520" alt="A black box with its lid lifting. A glowing miniature landscape rises out of it: snow-capped mountains at sunrise, a pine forest, a lighthouse, small wooden houses and a river made of glass marbles." fetchpriority="high" decoding="async">
       </div>
     </section>
 
@@ -135,7 +134,7 @@ ${activity({
       </div>
     </section>
 
-    <section class="close on-yellow" aria-labelledby="close-title">
+    <section class="close on-brand" aria-labelledby="close-title">
       <div class="wrap close__in">
         <div class="close__copy">
           <h2 id="close-title">Lesson one takes eight minutes</h2>
@@ -143,7 +142,7 @@ ${activity({
           <a class="btn btn--lg" href="${firstUrl}" data-continue><span data-continue-text>Start lesson one</span>${ARROW}</a>
         </div>
         <div class="close__art">
-          <img src="/assets/img/empty-box-640.webp" srcset="/assets/img/empty-box-640.webp 640w, /assets/img/empty-box-1024.webp 1024w" sizes="(max-width: 62rem) 100vw, 45vw" width="1024" height="688" alt="An empty black box with its lid beside it on yellow paper. One white marble has rolled away to the corner." loading="lazy" decoding="async">
+          <img src="/assets/img/empty-box-640.webp" srcset="/assets/img/empty-box-640.webp 640w, /assets/img/empty-box-1024.webp 1024w" sizes="(max-width: 62rem) 100vw, 45vw" width="1024" height="688" alt="An empty black box with its lid leaning on it. One small glowing marble has rolled far away across the floor." loading="lazy" decoding="async">
         </div>
       </div>
     </section>`;
@@ -154,6 +153,7 @@ export default {
     title: "Unboxed: a free AI course for high school students",
     description: "Unboxed teaches grades 9 to 12 how AI works, how to use it well and how to use it fairly. Nine short lessons, hands-on demos, XP and twelve pins to earn.",
     bodyClass: "page-home",
+    intro: true,
     main,
   }),
 };

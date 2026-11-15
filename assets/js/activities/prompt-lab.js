@@ -40,7 +40,7 @@ export default function init(root) {
   const out = el("div", "plab__out");
   const strength = el("div", "strength");
   const strengthText = el("span", "", "Vague");
-  const meter = el("div", "meter meter--yellow");
+  const meter = el("div", "meter meter--accent");
   meter.setAttribute("role", "progressbar");
   meter.setAttribute("aria-label", "Prompt strength");
   meter.setAttribute("aria-valuemin", "0");

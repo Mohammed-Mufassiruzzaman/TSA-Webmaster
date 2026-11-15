@@ -19,7 +19,7 @@
   <thead><tr><th style="width:27%">Tool or resource</th><th style="width:13%">Kind</th><th>What it was used for</th></tr></thead>
   <tbody>
     <tr><td>Claude Code (Anthropic)</td><td>AI</td><td>Wrote the HTML, CSS and JavaScript and drafted the lesson text, working from the TSA rules, the rating form, the team’s direction and the listed sources.</td></tr>
-    <tr><td>Higgsfield with GPT Image 2.6 (OpenAI)</td><td>AI</td><td>Four design boards before coding, then five photographs and a sheet of twelve achievement pins. Ten images in total.</td></tr>
+    <tr><td>Higgsfield with GPT Image 2.6 (OpenAI)</td><td>AI</td><td>Four design boards before coding, a first set of five photographs, a sheet of twelve achievement pins, and five replacement scenes after a redesign. Fifteen images in total.</td></tr>
     <tr><td>Design guidance sets: Higgsfield website method, Emil Kowalski’s skills, Impeccable, Taste Skill</td><td>Written rules for AI</td><td>Rules on layout, type, motion and plain wording that the AI followed and was checked against.</td></tr>
     <tr><td>29 published sources</td><td>Non-AI</td><td>All facts in the lessons: Pew, Common Sense Media, UNESCO, NIST, the IEA, NASA, peer-reviewed papers, MLA and APA style guidance.</td></tr>
     <tr><td>MDN Web Docs, WCAG 2.2</td><td>Non-AI</td><td>Reference for web standards, color contrast, keyboard access and touch target sizes.</td></tr>
@@ -30,14 +30,15 @@
 <p>No web framework, website builder or content management system was used. No AI model runs on the published site.</p>
 
 <h2>2. How AI shaped decisions and outcomes</h2>
-<p><strong>Where it helped.</strong> AI made it possible to build nine lessons, six kinds of interactive activity and a progress system as original code, with no template. Image generation gave the site one consistent photographic style, objects laid out on colored paper, which a stock library could not have matched across ten pictures.</p>
+<p><strong>Where it helped.</strong> AI made it possible to build nine lessons, six kinds of interactive activity and a progress system as original code, with no template. Image generation gave the site one consistent photographic style, small worlds rising out of an open box, which a stock library could not have matched from picture to picture.</p>
 <p><strong>Where it fell short, and what was done.</strong></p>
 <ul>
   <li><strong>First drafts had bugs that only testing found.</strong> The pins rendered as stretched ovals. Text styles meant for articles leaked into the quiz panels and made one button unreadable. Two module photos failed to appear in an automated screenshot. Each was found by loading the page in a browser and was fixed.</li>
-  <li><strong>The images needed correcting.</strong> Two photographs came back with slightly different yellows (#FEC920 and #FDCD10), which showed as a visible edge on the page, so one was re-toned in code. The module photos arrived smaller than requested, so the layout shows them at sizes where they stay sharp. Image models cannot be trusted to draw text, so every word on the site is real HTML.</li>
+  <li><strong>The first design was replaced.</strong> Version one used a yellow field and flat photographs of objects. On review it looked too young for the judges it also has to convince, so the palette moved to deep indigo with one coral accent and all five photographs were generated again as scenes. The first set was discarded, which is a real cost of working this way.</li>
+  <li><strong>The images needed correcting.</strong> Each scene’s backdrop came back a slightly different indigo, which showed as a visible edge on the page, so the edges are blended into the page color in code. The module scenes arrived smaller than requested, so the layout shows them at sizes where they stay sharp. Image models cannot be trusted to draw text, so every word on the site is real HTML.</li>
   <li><strong>The demo proved the lesson.</strong> The next-word predictor is a real bigram model. In testing, always picking its top word produced “The teacher gave the teacher gave the teacher”. That is the exact weakness Lesson 3 describes: a model follows probability, not meaning. The practice sentences were rewritten until the top path made a sentence.</li>
   <li><strong>Facts could not be taken on trust.</strong> A language model can state a wrong number confidently. Every statistic is tied to a source, and the key figures were compared with the originals: Pew (26% and 13%), the IEA (415 TWh, 1.5%), Gender Shades (34.7% and 0.8%), Common Sense Media (seven in ten), NASA’s Apollo 11 record and OpenAI’s note withdrawing its detector. Two reference links first appeared broken and were confirmed by a separate search.</li>
-  <li><strong>AI design habits were avoided on purpose.</strong> AI-themed sites tend toward dark screens, purple gradients and glowing brains. The written design rules banned those. The site uses one accent color, real photographs and an idea of its own: AI is called a black box, so open the box.</li>
+  <li><strong>AI design habits were avoided on purpose.</strong> AI-themed sites tend toward dark screens, purple gradients and glowing brains. The written design rules banned those. The site uses one accent color, photographic scenes and an idea of its own: AI is called a black box, so open the box.</li>
 </ul>
 
 <h2>3. How non-AI resources shaped the work</h2>
@@ -49,7 +50,7 @@
   <li><strong>Privacy.</strong> Progress is saved in the visitor’s own browser. There are no accounts, cookies, analytics or third-party scripts, and nothing a student types leaves the device.</li>
   <li><strong>Honest demos.</strong> The sample chatbot replies are labelled as written in advance. The bias lab is labelled as a simplified simulation. Invented claims in the claim-check game are revealed and explained.</li>
   <li><strong>People and ownership.</strong> No real person appears in any image. No copyrighted work is reproduced. Product names are used only to identify tools, without logos or endorsement.</li>
-  <li><strong>Fairness and access.</strong> Text and controls meet WCAG 2.2 AA contrast. Every activity works by keyboard. Motion is reduced for visitors who ask their device for less. The body typeface was designed by the Braille Institute for legibility.</li>
+  <li><strong>Fairness and access.</strong> Text and controls meet WCAG 2.2 AA contrast. Every activity works by keyboard. Animation is switched off or reduced for visitors who ask their device for less motion. The body typeface was designed by the Braille Institute for legibility.</li>
   <li><strong>Energy.</strong> The site is static files with no AI calls at runtime, so a visit uses very little computing. The lesson on energy reports the IEA’s figures.</li>
   <li><strong>Responsibility.</strong> AI drafted much of this site. The team directed it, reviews it and answers for everything published.</li>
 </ul>

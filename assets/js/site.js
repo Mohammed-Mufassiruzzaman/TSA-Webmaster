@@ -3,6 +3,7 @@
 
 import { MODULES, STEPS, BADGES } from "./course.js";
 import * as store from "./store.js";
+import { initMotion, countTo } from "./motion.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -16,7 +17,7 @@ function paintChip(state) {
   if (!chip) return;
   const lvl = store.levelFor(state.xp);
   $("[data-xp-level]", chip).textContent = `Level ${lvl.level}`;
-  $("[data-xp-total]", chip).textContent = `${state.xp} XP`;
+  countTo($("[data-xp-total]", chip), state.xp, (n) => `${n} XP`);
   $("[data-xp-bar]", chip).style.setProperty("--p", lvl.progress.toFixed(3));
   chip.setAttribute(
     "aria-label",
@@ -172,7 +173,7 @@ function paintLevel(state) {
     const lvl = store.levelFor(state.xp);
     $("[data-level-n]", panel).textContent = `Level ${lvl.level}`;
     $("[data-level-name]", panel).textContent = lvl.name;
-    $("[data-level-xp]", panel).textContent = state.xp;
+    countTo($("[data-level-xp]", panel), state.xp);
     const meter = $(".meter", panel);
     meter.firstElementChild.style.setProperty("--p", lvl.progress.toFixed(3));
     meter.setAttribute("aria-valuenow", String(Math.round(lvl.progress * 100)));
@@ -225,6 +226,7 @@ const loaders = [
 function boot() {
   document.documentElement.classList.add("js");
   setupMenu();
+  initMotion();
   paint();
   store.on("change", paint);
   // Another tab changed progress: repaint this one.

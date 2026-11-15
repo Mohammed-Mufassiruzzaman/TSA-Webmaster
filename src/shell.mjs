@@ -16,7 +16,7 @@ const NAV = [
   ["sources", "/sources/", "Sources"],
 ];
 
-export function page({ title, description, bodyClass = "", nav = null, main, noindex = false }) {
+export function page({ title, description, bodyClass = "", nav = null, main, noindex = false, intro = false }) {
   const links = NAV.map(
     ([id, href, label]) => `<li><a href="${href}"${id === nav ? ' aria-current="page"' : ""}>${label}</a></li>`
   ).join("\n            ");
@@ -27,7 +27,7 @@ export function page({ title, description, bodyClass = "", nav = null, main, noi
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">${noindex ? '\n  <meta name="robots" content="noindex">' : ""}
-  <meta name="theme-color" content="#fec920">
+  <meta name="theme-color" content="#161c5e">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Unboxed">
   <meta property="og:title" content="${esc(title)}">
@@ -41,11 +41,21 @@ export function page({ title, description, bodyClass = "", nav = null, main, noi
   <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
-  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/site.js"></script>${intro ? `
+  <script>
+    // Play the lid intro once per browser session, on the home page only.
+    try {
+      if (!sessionStorage.getItem("unboxed:intro")) {
+        document.documentElement.dataset.intro = "1";
+        sessionStorage.setItem("unboxed:intro", "1");
+      }
+    } catch (err) {}
+  </script>` : ""}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header${bodyClass.includes("page-home") ? " on-yellow" : ""}">
+${intro ? `  <div class="lid" aria-hidden="true"><span class="brand">${BOX}<span>Unboxed</span></span></div>
+` : ""}  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header on-brand">
     <div class="wrap site-header__in">
       <a class="brand" href="/" aria-label="Unboxed home">${BOX}<span>Unboxed</span></a>
       <nav class="nav" aria-label="Main">
@@ -104,9 +114,9 @@ export const pinImg = (id, alt = "") =>
   `<img src="/assets/img/pins/${id}-160.webp" srcset="/assets/img/pins/${id}-160.webp 1x, /assets/img/pins/${id}-320.webp 2x" width="160" height="160" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 
 export const COVER_ALT = {
-  foundations: "Marbles sorted by color, three dice, an abacus, a magnifying glass and wooden blocks rising like a bar chart, laid out on blue paper.",
-  toolkit: "A pencil, eraser, highlighter, blank index cards, sticky notes, a wrench, a screwdriver and a flashlight laid out on red paper.",
-  ethics: "A balance scale, a compass, a padlock with its key, a whistle, a hand mirror and red, yellow and green discs laid out on green paper.",
+  foundations: "A tiny landscape rising out of an open black box: hills of glass marbles sorted by color, an abacus bridge, dice for boulders and wooden blocks stacked like a rising bar chart.",
+  toolkit: "A tiny workshop town rising out of an open black box: pencils as towers, a wrench as a bridge, index-card rooftops and a flashlight lighthouse casting a warm beam.",
+  ethics: "A tiny garden rising out of an open black box: a brass balance scale as the monument, a compass set into the plaza, a padlocked gate, lanterns and a small traffic light.",
 };
 
 // ---- Quiz helpers -----------------------------------------------------------
@@ -216,7 +226,7 @@ export function lessonPage({ key, description, body, sources = [] }) {
           ${next ? `<a class="next" href="${next.url}"><small>Next</small><b>${esc(next.title)}</b></a>` : `<a class="next" href="/progress/"><small>Next</small><b>Your progress</b></a>`}
         </nav>`;
 
-  const main = `    <div class="band band--${mod.color}">
+  const main = `    <div class="band band--${mod.color} on-brand">
       <div class="wrap band__in">
         <div class="band__copy">
           <nav aria-label="Breadcrumb">

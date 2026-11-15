@@ -108,6 +108,7 @@ ${BUILD_REFS.map(refItem).join("\n")}
               <tr><th scope="row">Interactivity</th><td>Plain JavaScript modules. No libraries. The activities, quizzes and XP engine are original code.</td></tr>
               <tr><th scope="row">Progress</th><td>The browser’s localStorage. Nothing is sent to a server, and the site sets no cookies and does no tracking.</td></tr>
               <tr><th scope="row">Page assembly</th><td>A short Node.js script of our own (<code>tools/build.mjs</code>) stamps the shared header and footer onto each page before upload. It has no dependencies.</td></tr>
+              <tr><th scope="row">Animation</th><td>CSS transitions and keyframes, plus the browser’s Web Animations API for the pin burst. No animation library. All motion is reduced or switched off for visitors whose device asks for less.</td></tr>
               <tr><th scope="row">Images</th><td>WebP files, resized with the open-source sharp library before upload.</td></tr>
               <tr><th scope="row">Type</th><td>Bricolage Grotesque for headings. Atkinson Hyperlegible Next and Mono for text, chosen because the Braille Institute designed them to be easy to tell apart letter by letter. All self-hosted.</td></tr>
               <tr><th scope="row">Hosting</th><td>Cloudflare, deployed from a GitHub repository.</td></tr>
@@ -138,7 +139,7 @@ ${BUILD_REFS.map(refItem).join("\n")}
             <thead><tr><th scope="col">Tool</th><th scope="col">What it did</th></tr></thead>
             <tbody>
               <tr><th scope="row">Claude Code<br><small>Anthropic</small></th><td>Wrote the site’s HTML, CSS and JavaScript and drafted the lesson text, working from the TSA event rules and rating form, the team’s direction, and the sources listed above.</td></tr>
-              <tr><th scope="row">Higgsfield, GPT Image 2.6<br><small>Higgsfield, OpenAI</small></th><td>Generated four design boards before any code was written, then the five photographs and the sheet of twelve pins.</td></tr>
+              <tr><th scope="row">Higgsfield, GPT Image 2.6<br><small>Higgsfield, OpenAI</small></th><td>Generated four design boards before any code was written, a first set of five photographs, the sheet of twelve pins, and the five scenes now on the site.</td></tr>
               <tr><th scope="row">Design guidance sets<br><small>Higgsfield, Emil Kowalski, Impeccable, Taste Skill</small></th><td>Written rules for AI tools about layout, type, motion and plain wording. They shaped the look and the editing.</td></tr>
             </tbody>
           </table>
@@ -156,7 +157,7 @@ ${BUILD_REFS.map(refItem).join("\n")}
 
       <section class="section--tight prose wide" id="design" aria-labelledby="design-title" style="padding-bottom:0">
         <h2 id="design-title">Design process</h2>
-        <p style="max-width:38rem">The idea behind the name: people call AI a black box, so the site opens the box and lays the parts out. Before any code existed, the design was drawn as four boards. The finished pages follow them closely.</p>
+        <p style="max-width:38rem">The idea behind the name: people call AI a black box, so the site opens the box and lays the parts out. Before any code existed, the design was drawn as four boards. The first build followed them closely, with a yellow field and objects laid out flat. After review the team wanted a more professional look, so the palette moved to deep indigo with one coral accent, the photographs became small worlds rising out of the box, and motion was added throughout. The layouts on the boards stayed.</p>
         <ul class="boards">
           <li><img src="/docs/design/board-hero.webp" width="1344" height="752" alt="Design board for the home page: a yellow field, the headline “AI isn’t magic. Lift the lid.” and an open black box with its contents laid out." loading="lazy" decoding="async"><span>Board 1: home page</span></li>
           <li><img src="/docs/design/board-modules.webp" width="1344" height="752" alt="Design board for the module section: three tall panels in blue, red and green, numbered 1 to 3." loading="lazy" decoding="async"><span>Board 2: the three modules</span></li>
@@ -166,14 +167,14 @@ ${BUILD_REFS.map(refItem).join("\n")}
       </section>
     </div>`;
 
-const lost = `    <section class="lost on-yellow">
+const lost = `    <section class="lost on-brand">
       <div class="lost__copy">
         <h1>Nothing in this box</h1>
         <p>That page does not exist, or it has moved. The lessons are all still where you left them.</p>
         <a class="btn btn--lg" href="/learn/">See all lessons</a>
       </div>
       <div class="lost__art">
-        <img src="/assets/img/empty-box-640.webp" srcset="/assets/img/empty-box-640.webp 640w, /assets/img/empty-box-1024.webp 1024w" sizes="(max-width: 62rem) 100vw, 50vw" width="1024" height="688" alt="An empty black box with its lid beside it on yellow paper. One white marble has rolled away to the corner." decoding="async">
+        <img src="/assets/img/empty-box-640.webp" srcset="/assets/img/empty-box-640.webp 640w, /assets/img/empty-box-1024.webp 1024w" sizes="(max-width: 62rem) 100vw, 50vw" width="1024" height="688" alt="An empty black box with its lid leaning on it. One small glowing marble has rolled far away across the floor." decoding="async">
       </div>
     </section>`;
 
