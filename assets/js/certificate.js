@@ -2,6 +2,7 @@
 
 import { BADGES } from "./course.js";
 import * as store from "./store.js";
+import { pinSvg } from "./pins.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -32,12 +33,8 @@ export default function init(root) {
     pins.replaceChildren();
     BADGES.filter((b) => state.badges[b.id]).forEach((badge) => {
       const li = document.createElement("li");
-      const img = document.createElement("img");
-      img.src = `/assets/img/pins/${badge.id}-160.webp`;
-      img.alt = `${badge.name} pin`;
-      img.width = 160;
-      img.height = 160;
-      li.append(img);
+      li.innerHTML = pinSvg(badge.id);
+      li.title = `${badge.name} pin`;
       pins.append(li);
     });
   }

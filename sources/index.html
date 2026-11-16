@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sources and AI disclosure · Unboxed</title>
   <meta name="description" content="The Unboxed reference page: every source behind the lessons, the technology used, copyright and permissions, the required TSA forms and a full AI disclosure.">
-  <meta name="theme-color" content="#161c5e">
+  <meta name="theme-color" content="#0a0b0d">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Unboxed">
   <meta property="og:title" content="Sources and AI disclosure · Unboxed">
@@ -16,14 +16,14 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script type="module" src="/assets/js/site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header on-brand">
+  <header class="site-header">
     <div class="wrap site-header__in">
       <a class="brand" href="/" aria-label="Unboxed home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10.5" rx="1" fill="currentColor"/><rect x="3" y="4.6" width="18" height="3.6" rx=".8" fill="currentColor" transform="rotate(-14 12 6.4)"/></svg><span>Unboxed</span></a>
       <nav class="nav" aria-label="Main">
@@ -53,7 +53,6 @@
           <li><a class="link" href="#technology">Technology</a></li>
           <li><a class="link" href="#copyright">Copyright and permissions</a></li>
           <li><a class="link" href="#ai-disclosure">AI disclosure</a></li>
-          <li><a class="link" href="#design">Design process</a></li>
         </ul>
       </header>
 
@@ -105,12 +104,12 @@
           <li id="ref-mdn"><span>Mozilla. (n.d.). <i>MDN Web Docs</i>. Reference for HTML, CSS, JavaScript and Web Storage. <a href="https://developer.mozilla.org/en-US/" rel="noopener">developer.mozilla.org/en-US/</a><span class="used">Used in: site code</span></span></li>
           <li id="ref-wcag"><span>World Wide Web Consortium. (2023). <i>Web content accessibility guidelines (WCAG) 2.2</i>. <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">www.w3.org/TR/WCAG22/</a><span class="used">Used in: color contrast, keyboard access, target sizes</span></span></li>
           <li id="ref-atkinson"><span>Braille Institute of America. (n.d.). <i>Atkinson Hyperlegible font</i>. <a href="https://www.brailleinstitute.org/freefont/" rel="noopener">www.brailleinstitute.org/freefont/</a><span class="used">Used in: body and code typefaces</span></span></li>
-          <li id="ref-bricolage"><span>Triay, M. (2023). <i>Bricolage Grotesque</i> [Typeface]. Google Fonts. <a href="https://fonts.google.com/specimen/Bricolage+Grotesque" rel="noopener">fonts.google.com/specimen/Bricolage+Grotesque</a><span class="used">Used in: heading typeface</span></span></li>
+          <li id="ref-geist"><span>Vercel. (2024). <i>Geist</i> [Typeface]. <a href="https://vercel.com/font" rel="noopener">vercel.com/font</a><span class="used">Used in: heading and interface typeface</span></span></li>
           <li id="ref-ofl"><span>SIL International. (2007). <i>SIL Open Font License, version 1.1</i>. <a href="https://openfontlicense.org/" rel="noopener">openfontlicense.org/</a><span class="used">Used in: font licensing</span></span></li>
           <li id="ref-emil"><span>Kowalski, E. (n.d.). <i>Design engineering skills</i> [Guidance for interface animation]. <a href="https://emilkowal.ski/" rel="noopener">emilkowal.ski/</a><span class="used">Used in: motion timing and easing</span></span></li>
           <li id="ref-impeccable"><span>Bakaus, P. (n.d.). <i>Impeccable</i> [Design guidance for AI coding tools]. <a href="https://impeccable.style/" rel="noopener">impeccable.style/</a><span class="used">Used in: layout, type and contrast checks</span></span></li>
           <li id="ref-easing"><span><i>Easing.dev</i>. (n.d.). Easing curve reference. <a href="https://www.easing.dev/" rel="noopener">www.easing.dev/</a><span class="used">Used in: animation curves</span></span></li>
-          <li id="ref-higgsfield"><span>Higgsfield. (n.d.). <i>Higgsfield</i> [Image generation platform and website design method]. <a href="https://higgsfield.ai/" rel="noopener">higgsfield.ai/</a><span class="used">Used in: all images, design boards</span></span></li>
+          <li id="ref-higgsfield"><span>Higgsfield. (n.d.). <i>Higgsfield</i> [Image generation platform and website design method]. <a href="https://higgsfield.ai/" rel="noopener">higgsfield.ai/</a><span class="used">Used in: early design drafts, not used on the final site</span></span></li>
         </ol>
       </section>
 
@@ -126,8 +125,8 @@
               <tr><th scope="row">Progress</th><td>The browser’s localStorage. Nothing is sent to a server, and the site sets no cookies and does no tracking.</td></tr>
               <tr><th scope="row">Page assembly</th><td>A short Node.js script of our own (<code>tools/build.mjs</code>) stamps the shared header and footer onto each page before upload. It has no dependencies.</td></tr>
               <tr><th scope="row">Animation</th><td>CSS transitions and keyframes, plus the browser’s Web Animations API for the pin burst. No animation library. All motion is reduced or switched off for visitors whose device asks for less.</td></tr>
-              <tr><th scope="row">Images</th><td>WebP files, resized with the open-source sharp library before upload.</td></tr>
-              <tr><th scope="row">Type</th><td>Bricolage Grotesque for headings. Atkinson Hyperlegible Next and Mono for text, chosen because the Braille Institute designed them to be easy to tell apart letter by letter. All self-hosted.</td></tr>
+              <tr><th scope="row">Graphics</th><td>Drawn in code: an HTML canvas for the hero network and inline SVG for the pins, icons, module drawings and charts. There are no image files in the pages.</td></tr>
+              <tr><th scope="row">Type</th><td>Geist for headings and interface text. Atkinson Hyperlegible Next and Mono for reading text, chosen because the Braille Institute designed them to be easy to tell apart letter by letter. All self-hosted.</td></tr>
               <tr><th scope="row">Hosting</th><td>Cloudflare, deployed from a GitHub repository.</td></tr>
               <tr><th scope="row">Testing</th><td>Chromium driven by Playwright for link, layout and interaction checks at desktop, tablet and phone widths.</td></tr>
             </tbody>
@@ -140,9 +139,9 @@
         <p>No copyrighted material from other sources is reproduced on this site, so no written permissions were needed. Here is what the site contains and who owns it.</p>
         <ul>
           <li><strong>Text.</strong> Written for this site. Facts, figures and study results are stated in our own words and credited in the reference list.</li>
-          <li><strong>Photographs and pins.</strong> Every image was generated for this site with Higgsfield, using the GPT Image 2.6 model. No stock photos, no images from other websites and no pictures of real people are used.</li>
+          <li><strong>Graphics.</strong> The site contains no photographs and no AI-generated images. The hero network, the module drawings, the pins and the charts are all drawn in code for this site.</li>
           <li><strong>Logo and icons.</strong> Drawn for this site as SVG.</li>
-          <li><strong>Fonts.</strong> Bricolage Grotesque, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono are licensed under the SIL Open Font License 1.1, which allows free use and self-hosting. The license files are in <a href="/assets/fonts/OFL-Bricolage-Grotesque.txt">the fonts folder</a>.</li>
+          <li><strong>Fonts.</strong> Geist, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono are licensed under the SIL Open Font License 1.1, which allows free use and self-hosting. The license files are in <a href="/assets/fonts/OFL-Geist.txt">the fonts folder</a>.</li>
           <li><strong>Product names.</strong> ChatGPT, Claude, Gemini, Copilot and the other tools named in the lessons are trademarks of their owners. They are named only to identify them. No logos are shown, and no company sponsors or endorses this site.</li>
           <li><strong>Code.</strong> Original to this project. No third-party scripts run on the site.</li>
         </ul>
@@ -156,7 +155,7 @@
             <thead><tr><th scope="col">Tool</th><th scope="col">What it did</th></tr></thead>
             <tbody>
               <tr><th scope="row">Claude Code<br><small>Anthropic</small></th><td>Wrote the site’s HTML, CSS and JavaScript and drafted the lesson text, working from the TSA event rules and rating form, the team’s direction, and the sources listed above.</td></tr>
-              <tr><th scope="row">Higgsfield, GPT Image 2.6<br><small>Higgsfield, OpenAI</small></th><td>Generated four design boards before any code was written, a first set of five photographs, the sheet of twelve pins, and the five scenes now on the site.</td></tr>
+              <tr><th scope="row">Higgsfield, GPT Image 2.6<br><small>Higgsfield, OpenAI</small></th><td>Generated design boards and photographs for two earlier versions of the site. All of them were removed. No AI-generated image appears on the site now.</td></tr>
               <tr><th scope="row">Design guidance sets<br><small>Higgsfield, Emil Kowalski, Impeccable, Taste Skill</small></th><td>Written rules for AI tools about layout, type, motion and plain wording. They shaped the look and the editing.</td></tr>
             </tbody>
           </table>
@@ -172,16 +171,6 @@
         <p>The team is responsible for everything published here, including the parts that AI drafted.</p>
       </section>
 
-      <section class="section--tight prose wide" id="design" aria-labelledby="design-title" style="padding-bottom:0">
-        <h2 id="design-title">Design process</h2>
-        <p style="max-width:38rem">The idea behind the name: people call AI a black box, so the site opens the box and lays the parts out. Before any code existed, the design was drawn as four boards. The first build followed them closely, with a yellow field and objects laid out flat. After review the team wanted a more professional look, so the palette moved to deep indigo with one coral accent, the photographs became small worlds rising out of the box, and motion was added throughout. The layouts on the boards stayed.</p>
-        <ul class="boards">
-          <li><img src="/docs/design/board-hero.webp" width="1344" height="752" alt="Design board for the home page: a yellow field, the headline “AI isn’t magic. Lift the lid.” and an open black box with its contents laid out." loading="lazy" decoding="async"><span>Board 1: home page</span></li>
-          <li><img src="/docs/design/board-modules.webp" width="1344" height="752" alt="Design board for the module section: three tall panels in blue, red and green, numbered 1 to 3." loading="lazy" decoding="async"><span>Board 2: the three modules</span></li>
-          <li><img src="/docs/design/board-lesson.webp" width="1344" height="752" alt="Design board for a lesson page: a lesson list on the left, an article with a next-word demo and a quiz question." loading="lazy" decoding="async"><span>Board 3: lesson page</span></li>
-          <li><img src="/docs/design/board-progress.webp" width="1344" height="752" alt="Design board for the progress page: a yellow level panel, module progress bars and a tray of round pins." loading="lazy" decoding="async"><span>Board 4: progress page</span></li>
-        </ul>
-      </section>
     </div>
   </main>
 

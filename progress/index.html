@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your progress · Unboxed</title>
   <meta name="description" content="Your Unboxed dashboard: level, experience points, module progress, pins earned and recent activity, saved privately in your browser.">
-  <meta name="theme-color" content="#161c5e">
+  <meta name="theme-color" content="#0a0b0d">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Unboxed">
   <meta property="og:title" content="Your progress · Unboxed">
@@ -16,14 +16,14 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script type="module" src="/assets/js/site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header on-brand">
+  <header class="site-header">
     <div class="wrap site-header__in">
       <a class="brand" href="/" aria-label="Unboxed home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10.5" rx="1" fill="currentColor"/><rect x="3" y="4.6" width="18" height="3.6" rx=".8" fill="currentColor" transform="rotate(-14 12 6.4)"/></svg><span>Unboxed</span></a>
       <nav class="nav" aria-label="Main">
@@ -50,7 +50,7 @@
       </header>
 
       <div class="dash">
-        <div class="level on-brand" data-level-panel>
+        <div class="level" data-level-panel>
             <p class="level__rank"><span class="level__n" data-level-n>Level 1</span><span class="level__name" data-level-name>Newcomer</span></p>
             <p class="level__xp"><span data-level-xp>0</span> XP</p>
             <div class="meter" role="progressbar" aria-label="Progress to the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
@@ -58,7 +58,7 @@
           </div>
         <div class="modprog">
             <div class="modprog__row" data-modprog="foundations">
-              <img class="modprog__thumb" src="/assets/img/cover-foundations-640.webp" width="640" height="430" alt="" loading="lazy" decoding="async">
+              <span class="modprog__thumb modprog__thumb--blue" aria-hidden="true">01</span>
               <div>
                 <div class="modprog__top">
                   <h2>Foundations</h2>
@@ -74,7 +74,7 @@
               </div>
             </div>
             <div class="modprog__row" data-modprog="toolkit">
-              <img class="modprog__thumb" src="/assets/img/cover-toolkit-640.webp" width="640" height="430" alt="" loading="lazy" decoding="async">
+              <span class="modprog__thumb modprog__thumb--red" aria-hidden="true">02</span>
               <div>
                 <div class="modprog__top">
                   <h2>Toolkit</h2>
@@ -90,7 +90,7 @@
               </div>
             </div>
             <div class="modprog__row" data-modprog="ethics">
-              <img class="modprog__thumb" src="/assets/img/cover-ethics-640.webp" width="640" height="430" alt="" loading="lazy" decoding="async">
+              <span class="modprog__thumb modprog__thumb--green" aria-hidden="true">03</span>
               <div>
                 <div class="modprog__top">
                   <h2>Ethics</h2>
@@ -116,62 +116,62 @@
           </div>
           <ul class="pins" data-pins="state">
             <li class="pin" data-pin="lid-lifted">
-              <span class="pin__img"><img src="/assets/img/pins/lid-lifted-160.webp" srcset="/assets/img/pins/lid-lifted-160.webp 1x, /assets/img/pins/lid-lifted-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--a" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v8H5z"/><path d="M4 8l15-3"/></g></svg></span>
               <span class="pin__name">Lid Lifted<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Finish your first lesson</span>
             </li>
             <li class="pin" data-pin="pattern-spotter">
-              <span class="pin__img"><img src="/assets/img/pins/pattern-spotter-160.webp" srcset="/assets/img/pins/pattern-spotter-160.webp 1x, /assets/img/pins/pattern-spotter-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--b" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="7" r="1.6"/><circle cx="17" cy="7" r="1.6" fill="currentColor"/><circle cx="7" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="17" cy="12" r="1.6"/><circle cx="7" cy="17" r="1.6" fill="currentColor"/><circle cx="12" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6" fill="currentColor"/></g></svg></span>
               <span class="pin__name">Pattern Spotter<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Complete Foundations</span>
             </li>
             <li class="pin" data-pin="tool-belt">
-              <span class="pin__img"><img src="/assets/img/pins/tool-belt-160.webp" srcset="/assets/img/pins/tool-belt-160.webp 1x, /assets/img/pins/tool-belt-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--c" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="8.5" r="3.5"/><path d="M13 11l-8 8"/><path d="M15.5 8.5l3.5-3.5"/></g></svg></span>
               <span class="pin__name">Tool Belt<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Complete Toolkit</span>
             </li>
             <li class="pin" data-pin="fair-player">
-              <span class="pin__img"><img src="/assets/img/pins/fair-player-160.webp" srcset="/assets/img/pins/fair-player-160.webp 1x, /assets/img/pins/fair-player-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--d" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></g></svg></span>
               <span class="pin__name">Fair Player<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Complete Ethics</span>
             </li>
             <li class="pin" data-pin="sharp-eye">
-              <span class="pin__img"><img src="/assets/img/pins/sharp-eye-160.webp" srcset="/assets/img/pins/sharp-eye-160.webp 1x, /assets/img/pins/sharp-eye-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--c" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l5 5"/></g></svg></span>
               <span class="pin__name">Sharp Eye<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Catch every made-up claim</span>
             </li>
             <li class="pin" data-pin="prompt-smith">
-              <span class="pin__img"><img src="/assets/img/pins/prompt-smith-160.webp" srcset="/assets/img/pins/prompt-smith-160.webp 1x, /assets/img/pins/prompt-smith-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--c" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/></g></svg></span>
               <span class="pin__name">Prompt Smith<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Build a full-strength prompt</span>
             </li>
             <li class="pin" data-pin="perfect-score">
-              <span class="pin__img"><img src="/assets/img/pins/perfect-score-160.webp" srcset="/assets/img/pins/perfect-score-160.webp 1x, /assets/img/pins/perfect-score-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--a" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></g></svg></span>
               <span class="pin__name">Perfect Score<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Ace any checkpoint</span>
             </li>
             <li class="pin" data-pin="on-a-roll">
-              <span class="pin__img"><img src="/assets/img/pins/on-a-roll-160.webp" srcset="/assets/img/pins/on-a-roll-160.webp 1x, /assets/img/pins/on-a-roll-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--a" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></g></svg></span>
               <span class="pin__name">On a Roll<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Finish three lessons in one day</span>
             </li>
             <li class="pin" data-pin="word-nerd">
-              <span class="pin__img"><img src="/assets/img/pins/word-nerd-160.webp" srcset="/assets/img/pins/word-nerd-160.webp 1x, /assets/img/pins/word-nerd-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--b" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.3-5-1.5-8-1v13c3-.5 6-.3 8 1 2-1.3 5-1.5 8-1V5c-3-.5-6-.3-8 1z"/><path d="M12 6v13"/></g></svg></span>
               <span class="pin__name">Word Nerd<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Open ten glossary terms</span>
             </li>
             <li class="pin" data-pin="good-call">
-              <span class="pin__img"><img src="/assets/img/pins/good-call-160.webp" srcset="/assets/img/pins/good-call-160.webp 1x, /assets/img/pins/good-call-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--d" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></g></svg></span>
               <span class="pin__name">Good Call<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Sort the integrity cases</span>
             </li>
             <li class="pin" data-pin="lockbox">
-              <span class="pin__img"><img src="/assets/img/pins/lockbox-160.webp" srcset="/assets/img/pins/lockbox-160.webp 1x, /assets/img/pins/lockbox-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--d" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6z"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></g></svg></span>
               <span class="pin__name">Lockbox<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Ace the privacy sort</span>
             </li>
             <li class="pin" data-pin="graduate">
-              <span class="pin__img"><img src="/assets/img/pins/graduate-160.webp" srcset="/assets/img/pins/graduate-160.webp 1x, /assets/img/pins/graduate-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="pin__img"><svg class="badge badge--a" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="badge__ring" cx="24" cy="24" r="22"/><g transform="translate(12 12)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c3 2 8 2 11 0v-4.5"/></g></svg></span>
               <span class="pin__name">Graduate<span class="vh" data-pin-sr></span></span>
               <span class="pin__how">Finish all nine lessons and three checkpoints</span>
             </li>

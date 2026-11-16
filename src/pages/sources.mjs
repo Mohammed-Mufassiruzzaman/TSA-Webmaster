@@ -51,12 +51,12 @@ const BUILD_REFS = [
   ["ref-mdn", "Mozilla. (n.d.). <i>MDN Web Docs</i>. Reference for HTML, CSS, JavaScript and Web Storage.", "https://developer.mozilla.org/en-US/", ["site code"]],
   ["ref-wcag", "World Wide Web Consortium. (2023). <i>Web content accessibility guidelines (WCAG) 2.2</i>.", "https://www.w3.org/TR/WCAG22/", ["color contrast, keyboard access, target sizes"]],
   ["ref-atkinson", "Braille Institute of America. (n.d.). <i>Atkinson Hyperlegible font</i>.", "https://www.brailleinstitute.org/freefont/", ["body and code typefaces"]],
-  ["ref-bricolage", "Triay, M. (2023). <i>Bricolage Grotesque</i> [Typeface]. Google Fonts.", "https://fonts.google.com/specimen/Bricolage+Grotesque", ["heading typeface"]],
+  ["ref-geist", "Vercel. (2024). <i>Geist</i> [Typeface].", "https://vercel.com/font", ["heading and interface typeface"]],
   ["ref-ofl", "SIL International. (2007). <i>SIL Open Font License, version 1.1</i>.", "https://openfontlicense.org/", ["font licensing"]],
   ["ref-emil", "Kowalski, E. (n.d.). <i>Design engineering skills</i> [Guidance for interface animation].", "https://emilkowal.ski/", ["motion timing and easing"]],
   ["ref-impeccable", "Bakaus, P. (n.d.). <i>Impeccable</i> [Design guidance for AI coding tools].", "https://impeccable.style/", ["layout, type and contrast checks"]],
   ["ref-easing", "<i>Easing.dev</i>. (n.d.). Easing curve reference.", "https://www.easing.dev/", ["animation curves"]],
-  ["ref-higgsfield", "Higgsfield. (n.d.). <i>Higgsfield</i> [Image generation platform and website design method].", "https://higgsfield.ai/", ["all images, design boards"]],
+  ["ref-higgsfield", "Higgsfield. (n.d.). <i>Higgsfield</i> [Image generation platform and website design method].", "https://higgsfield.ai/", ["early design drafts, not used on the final site"]],
 ];
 
 const refItem = ([id, cite, url, used]) =>
@@ -72,7 +72,6 @@ const main = `    <div class="wrap" style="padding-bottom:clamp(3rem,7vw,5rem)">
           <li><a class="link" href="#technology">Technology</a></li>
           <li><a class="link" href="#copyright">Copyright and permissions</a></li>
           <li><a class="link" href="#ai-disclosure">AI disclosure</a></li>
-          <li><a class="link" href="#design">Design process</a></li>
         </ul>
       </header>
 
@@ -109,8 +108,8 @@ ${BUILD_REFS.map(refItem).join("\n")}
               <tr><th scope="row">Progress</th><td>The browser’s localStorage. Nothing is sent to a server, and the site sets no cookies and does no tracking.</td></tr>
               <tr><th scope="row">Page assembly</th><td>A short Node.js script of our own (<code>tools/build.mjs</code>) stamps the shared header and footer onto each page before upload. It has no dependencies.</td></tr>
               <tr><th scope="row">Animation</th><td>CSS transitions and keyframes, plus the browser’s Web Animations API for the pin burst. No animation library. All motion is reduced or switched off for visitors whose device asks for less.</td></tr>
-              <tr><th scope="row">Images</th><td>WebP files, resized with the open-source sharp library before upload.</td></tr>
-              <tr><th scope="row">Type</th><td>Bricolage Grotesque for headings. Atkinson Hyperlegible Next and Mono for text, chosen because the Braille Institute designed them to be easy to tell apart letter by letter. All self-hosted.</td></tr>
+              <tr><th scope="row">Graphics</th><td>Drawn in code: an HTML canvas for the hero network and inline SVG for the pins, icons, module drawings and charts. There are no image files in the pages.</td></tr>
+              <tr><th scope="row">Type</th><td>Geist for headings and interface text. Atkinson Hyperlegible Next and Mono for reading text, chosen because the Braille Institute designed them to be easy to tell apart letter by letter. All self-hosted.</td></tr>
               <tr><th scope="row">Hosting</th><td>Cloudflare, deployed from a GitHub repository.</td></tr>
               <tr><th scope="row">Testing</th><td>Chromium driven by Playwright for link, layout and interaction checks at desktop, tablet and phone widths.</td></tr>
             </tbody>
@@ -123,9 +122,9 @@ ${BUILD_REFS.map(refItem).join("\n")}
         <p>No copyrighted material from other sources is reproduced on this site, so no written permissions were needed. Here is what the site contains and who owns it.</p>
         <ul>
           <li><strong>Text.</strong> Written for this site. Facts, figures and study results are stated in our own words and credited in the reference list.</li>
-          <li><strong>Photographs and pins.</strong> Every image was generated for this site with Higgsfield, using the GPT Image 2.6 model. No stock photos, no images from other websites and no pictures of real people are used.</li>
+          <li><strong>Graphics.</strong> The site contains no photographs and no AI-generated images. The hero network, the module drawings, the pins and the charts are all drawn in code for this site.</li>
           <li><strong>Logo and icons.</strong> Drawn for this site as SVG.</li>
-          <li><strong>Fonts.</strong> Bricolage Grotesque, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono are licensed under the SIL Open Font License 1.1, which allows free use and self-hosting. The license files are in <a href="/assets/fonts/OFL-Bricolage-Grotesque.txt">the fonts folder</a>.</li>
+          <li><strong>Fonts.</strong> Geist, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono are licensed under the SIL Open Font License 1.1, which allows free use and self-hosting. The license files are in <a href="/assets/fonts/OFL-Geist.txt">the fonts folder</a>.</li>
           <li><strong>Product names.</strong> ChatGPT, Claude, Gemini, Copilot and the other tools named in the lessons are trademarks of their owners. They are named only to identify them. No logos are shown, and no company sponsors or endorses this site.</li>
           <li><strong>Code.</strong> Original to this project. No third-party scripts run on the site.</li>
         </ul>
@@ -139,7 +138,7 @@ ${BUILD_REFS.map(refItem).join("\n")}
             <thead><tr><th scope="col">Tool</th><th scope="col">What it did</th></tr></thead>
             <tbody>
               <tr><th scope="row">Claude Code<br><small>Anthropic</small></th><td>Wrote the site’s HTML, CSS and JavaScript and drafted the lesson text, working from the TSA event rules and rating form, the team’s direction, and the sources listed above.</td></tr>
-              <tr><th scope="row">Higgsfield, GPT Image 2.6<br><small>Higgsfield, OpenAI</small></th><td>Generated four design boards before any code was written, a first set of five photographs, the sheet of twelve pins, and the five scenes now on the site.</td></tr>
+              <tr><th scope="row">Higgsfield, GPT Image 2.6<br><small>Higgsfield, OpenAI</small></th><td>Generated design boards and photographs for two earlier versions of the site. All of them were removed. No AI-generated image appears on the site now.</td></tr>
               <tr><th scope="row">Design guidance sets<br><small>Higgsfield, Emil Kowalski, Impeccable, Taste Skill</small></th><td>Written rules for AI tools about layout, type, motion and plain wording. They shaped the look and the editing.</td></tr>
             </tbody>
           </table>
@@ -155,26 +154,13 @@ ${BUILD_REFS.map(refItem).join("\n")}
         <p>The team is responsible for everything published here, including the parts that AI drafted.</p>
       </section>
 
-      <section class="section--tight prose wide" id="design" aria-labelledby="design-title" style="padding-bottom:0">
-        <h2 id="design-title">Design process</h2>
-        <p style="max-width:38rem">The idea behind the name: people call AI a black box, so the site opens the box and lays the parts out. Before any code existed, the design was drawn as four boards. The first build followed them closely, with a yellow field and objects laid out flat. After review the team wanted a more professional look, so the palette moved to deep indigo with one coral accent, the photographs became small worlds rising out of the box, and motion was added throughout. The layouts on the boards stayed.</p>
-        <ul class="boards">
-          <li><img src="/docs/design/board-hero.webp" width="1344" height="752" alt="Design board for the home page: a yellow field, the headline “AI isn’t magic. Lift the lid.” and an open black box with its contents laid out." loading="lazy" decoding="async"><span>Board 1: home page</span></li>
-          <li><img src="/docs/design/board-modules.webp" width="1344" height="752" alt="Design board for the module section: three tall panels in blue, red and green, numbered 1 to 3." loading="lazy" decoding="async"><span>Board 2: the three modules</span></li>
-          <li><img src="/docs/design/board-lesson.webp" width="1344" height="752" alt="Design board for a lesson page: a lesson list on the left, an article with a next-word demo and a quiz question." loading="lazy" decoding="async"><span>Board 3: lesson page</span></li>
-          <li><img src="/docs/design/board-progress.webp" width="1344" height="752" alt="Design board for the progress page: a yellow level panel, module progress bars and a tray of round pins." loading="lazy" decoding="async"><span>Board 4: progress page</span></li>
-        </ul>
-      </section>
     </div>`;
 
-const lost = `    <section class="lost on-brand">
+const lost = `    <section class="lost">
       <div class="lost__copy">
         <h1>Nothing in this box</h1>
         <p>That page does not exist, or it has moved. The lessons are all still where you left them.</p>
         <a class="btn btn--lg" href="/learn/">See all lessons</a>
-      </div>
-      <div class="lost__art">
-        <img src="/assets/img/empty-box-640.webp" srcset="/assets/img/empty-box-640.webp 640w, /assets/img/empty-box-1024.webp 1024w" sizes="(max-width: 62rem) 100vw, 50vw" width="1024" height="688" alt="An empty black box with its lid leaning on it. One small glowing marble has rolled far away across the floor." decoding="async">
       </div>
     </section>`;
 

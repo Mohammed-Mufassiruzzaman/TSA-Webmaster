@@ -4,6 +4,7 @@
 import { MODULES, STEPS, BADGES } from "./course.js";
 import * as store from "./store.js";
 import { initMotion, countTo } from "./motion.js";
+import { pinSvg } from "./pins.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -68,12 +69,10 @@ export function toast({ lead, title, sub, pin, hold = 4200 }) {
   const el = document.createElement("div");
   el.className = pin ? "toast toast--pin" : "toast";
   if (pin) {
-    const img = document.createElement("img");
-    img.src = `/assets/img/pins/${pin}-160.webp`;
-    img.alt = "";
-    img.width = 160;
-    img.height = 160;
-    el.append(img);
+    const art = document.createElement("span");
+    art.className = "toast__pin";
+    art.innerHTML = pinSvg(pin);
+    el.append(art);
   } else {
     const leadEl = document.createElement("span");
     leadEl.className = "toast__xp";
@@ -210,6 +209,7 @@ function paint(state = store.getState()) {
 }
 
 const loaders = [
+  ["[data-network]", () => import("./network.js")],
   ["[data-quiz]", () => import("./quiz.js")],
   ['[data-activity="sorter"]', () => import("./activities/sorter.js")],
   ['[data-activity="label-lab"]', () => import("./activities/label-lab.js")],

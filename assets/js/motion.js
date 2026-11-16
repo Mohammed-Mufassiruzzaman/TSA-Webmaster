@@ -40,7 +40,7 @@ const BLOCKS = [
   ".anchors",
 ];
 // Lists whose items arrive one after another.
-const GROUPS = [".pins", ".module__list", ".habits", ".docs", ".boards", ".gloss", ".refs", ".stats"];
+const GROUPS = [".mcards", ".pins", ".module__list", ".habits", ".docs", ".boards", ".gloss", ".refs", ".stats"];
 // Headings whose words rise into place one after another.
 const SPLIT = [".section__head h2", ".page-head h1", ".band h1", ".vista h2", ".close h2", ".lost h1"];
 
@@ -249,7 +249,7 @@ function hero() {
 
 // ---- Celebration -------------------------------------------------------------
 
-const COLORS = ["#ff7a4d", "#161c5e", "#2f55e8", "#14a65b", "#ffc24d"];
+const COLORS = ["#4d7cff", "#ffffff", "#3ddc97", "#ff8a6b", "#9db8ff"];
 
 export function burst(x = window.innerWidth - 120, y = window.innerHeight - 120, count = 26) {
   if (!enabled) return;

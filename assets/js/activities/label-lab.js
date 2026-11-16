@@ -91,8 +91,8 @@ export default function init(root) {
   }
   const axes = svg("g", { "aria-hidden": "true" });
   axes.append(
-    svg("line", { x1: PAD, y1: H - PAD, x2: W - 10, y2: H - PAD, stroke: "#15171c", "stroke-width": 1.5 }),
-    svg("line", { x1: PAD, y1: 10, x2: PAD, y2: H - PAD, stroke: "#15171c", "stroke-width": 1.5 })
+    svg("line", { x1: PAD, y1: H - PAD, x2: W - 10, y2: H - PAD, stroke: "#8b8f9a", "stroke-width": 1.5 }),
+    svg("line", { x1: PAD, y1: 10, x2: PAD, y2: H - PAD, stroke: "#8b8f9a", "stroke-width": 1.5 })
   );
   const xl = svg("text", { x: PAD, y: H - 10 });
   xl.textContent = "Slow";

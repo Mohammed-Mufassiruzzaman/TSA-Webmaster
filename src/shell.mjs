@@ -27,7 +27,7 @@ export function page({ title, description, bodyClass = "", nav = null, main, noi
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">${noindex ? '\n  <meta name="robots" content="noindex">' : ""}
-  <meta name="theme-color" content="#161c5e">
+  <meta name="theme-color" content="#0a0b0d">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Unboxed">
   <meta property="og:title" content="${esc(title)}">
@@ -38,7 +38,7 @@ export function page({ title, description, bodyClass = "", nav = null, main, noi
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script type="module" src="/assets/js/site.js"></script>${intro ? `
@@ -55,7 +55,7 @@ export function page({ title, description, bodyClass = "", nav = null, main, noi
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
 ${intro ? `  <div class="lid" aria-hidden="true"><span class="brand">${BOX}<span>Unboxed</span></span></div>
 ` : ""}  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header on-brand">
+  <header class="site-header">
     <div class="wrap site-header__in">
       <a class="brand" href="/" aria-label="Unboxed home">${BOX}<span>Unboxed</span></a>
       <nav class="nav" aria-label="Main">
@@ -226,7 +226,7 @@ export function lessonPage({ key, description, body, sources = [] }) {
           ${next ? `<a class="next" href="${next.url}"><small>Next</small><b>${esc(next.title)}</b></a>` : `<a class="next" href="/progress/"><small>Next</small><b>Your progress</b></a>`}
         </nav>`;
 
-  const main = `    <div class="band band--${mod.color} on-brand">
+  const main = `    <div class="band band--${mod.color}">
       <div class="wrap band__in">
         <div class="band__copy">
           <nav aria-label="Breadcrumb">
@@ -239,7 +239,7 @@ export function lessonPage({ key, description, body, sources = [] }) {
           <h1>${esc(step.title)}</h1>
           <p class="band__meta">${isCheckpoint ? `<span>6 questions</span><span>Up to ${cpXp} XP</span>` : `<span>${lesson.mins} minutes</span><span>Up to ${maxXp} XP</span>`}</p>
         </div>
-        <div class="band__art">${cover(mod.id, { lazy: false })}</div>
+        <div class="band__art" aria-hidden="true"><span>0${mod.n}</span></div>
       </div>
     </div>
 

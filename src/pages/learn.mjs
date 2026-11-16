@@ -1,6 +1,7 @@
 // Lesson index: every module and step on one page.
 
-import { page, cover, COVER_ALT, MODULES, XP } from "../shell.mjs";
+import { page, MODULES, XP } from "../shell.mjs";
+import { glyph } from "./home.mjs";
 
 const lessonXp = XP.activity + XP.question * 3 + XP.lesson;
 const cpXp = XP.checkpointQuestion * 6 + XP.checkpointPass;
@@ -33,13 +34,13 @@ const blocks = MODULES.map((m) => {
   return `      <section class="module module--${m.color}" id="${m.id}" aria-labelledby="${m.id}-title">
         <div class="module__band">
           <div class="module__head">
-            <span class="module__n" aria-hidden="true">${m.n}</span>
+            <span class="module__n" aria-hidden="true">0${m.n}</span>
             <div>
               <h2 id="${m.id}-title"><span class="vh">Module ${m.n}: </span>${m.title}</h2>
               <p>${m.tagline}</p>
             </div>
           </div>
-          <div class="module__art">${cover(m.id, { sizes: "22rem", alt: COVER_ALT[m.id] })}</div>
+          <div class="module__art" aria-hidden="true">${glyph[m.id]}</div>
         </div>
         <ol class="module__list">
 ${rows}

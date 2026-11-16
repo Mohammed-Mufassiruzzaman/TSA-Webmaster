@@ -1,11 +1,11 @@
 // Progress dashboard and certificate.
 
-import { page, MODULES, COVER_ALT } from "../shell.mjs";
+import { page, MODULES } from "../shell.mjs";
 import { pinList, levelPanel, firstUrl } from "./home.mjs";
 
 const rows = MODULES.map(
   (m) => `            <div class="modprog__row" data-modprog="${m.id}">
-              <img class="modprog__thumb" src="/assets/img/cover-${m.id}-640.webp" width="640" height="430" alt="" loading="lazy" decoding="async">
+              <span class="modprog__thumb modprog__thumb--${m.color}" aria-hidden="true">0${m.n}</span>
               <div>
                 <div class="modprog__top">
                   <h2>${m.title}</h2>
