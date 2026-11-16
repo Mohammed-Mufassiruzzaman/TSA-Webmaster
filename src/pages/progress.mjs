@@ -68,8 +68,8 @@ ${rows}
       <noscript><p>Progress tracking needs JavaScript. The lessons can still be read without it.</p></noscript>
     </div>`;
 
-const certMain = `    <div class="wrap" data-certificate style="padding-block:clamp(2rem,5vw,3.5rem) clamp(3rem,7vw,5rem)">
-      <header class="page-head no-print" style="padding-top:0">
+const certMain = `    <div class="wrap" data-certificate style="padding-bottom:clamp(3rem,7vw,5rem)">
+      <header class="page-head no-print">
         <h1>Certificate</h1>
         <div data-cert-locked>
           <p class="lede">The certificate opens when all nine lessons and three checkpoints are done. <span data-cert-left>0 of 12 steps done so far.</span></p>

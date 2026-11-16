@@ -383,12 +383,12 @@ mark {
 .hero__title span:last-child { color: var(--accent); }
 .hero__sub { margin-top: 1.5rem; font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.35rem); max-width: 31rem; line-height: 1.5; color: var(--on-brand-2); }
 .hero__cta { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
-.hero__art { position: relative; min-height: 20rem; }
+.hero__art { position: relative; min-height: 20rem; -webkit-mask-image: linear-gradient(to right, transparent, #000 26%); mask-image: linear-gradient(to right, transparent, #000 26%); }
 .hero__art img {
   position: absolute;
-  inset: -2%;
-  width: 104%;
-  height: 104%;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
   max-width: none;
   object-fit: cover;
   object-position: 25% center;
@@ -417,7 +417,7 @@ mark {
 }
 
 /* Module panels: a row of scenes. The hovered or focused one opens. */
-.slices { display: flex; gap: 0.75rem; height: 34rem; }
+.slices { display: flex; gap: 0.75rem; height: 38rem; }
 .slice {
   position: relative;
   isolation: isolate;
@@ -436,9 +436,9 @@ mark {
 .slice { display: flex; flex-direction: column; }
 .slice__art { position: relative; order: 1; flex: 1; min-height: 0; overflow: hidden; }
 .slice__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; transition: transform 900ms var(--ease-out); }
-.slice__text { position: relative; order: 2; padding: 0.4rem 1.5rem 1.4rem; background: var(--brand); }
+.slice__text { position: relative; order: 2; padding: 0.4rem 1.5rem 1.4rem; background: var(--brand-deep); }
 /* A short fade so the photograph melts into the caption. */
-.slice__text::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 4.5rem; background: linear-gradient(to top, var(--brand), rgba(22, 28, 94, 0)); pointer-events: none; }
+.slice__text::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 4.5rem; background: linear-gradient(to top, var(--brand-deep), rgba(13, 17, 64, 0)); pointer-events: none; }
 .slice__head { display: flex; align-items: baseline; gap: 0.75rem; }
 .slice__n {
   font-family: var(--font-display);
@@ -589,7 +589,7 @@ mark {
 .close__copy p { margin-top: 1rem; font-size: var(--step-1); max-width: 30rem; color: var(--on-brand-2); }
 .close__copy .btn { margin-top: 1.75rem; }
 .close__art { align-self: stretch; position: relative; min-height: 14rem; margin-right: calc(-1 * max(var(--gutter), (100vw - var(--wrap)) / 2)); }
-.close__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.close__art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
 
 /* 7. Lesson layout -------------------------------------------------------- */
 
@@ -1046,7 +1046,6 @@ input[type="range"]:focus-visible { outline-offset: 0; border-radius: 999px; }
 @media (hover: hover) and (pointer: fine) {
   .row:hover { background: var(--tint); }
 }
-.page-head { padding-block: clamp(2.25rem, 5vw, 4rem) 0; }
 .page-head h1 { font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5rem); }
 .page-head .lede { margin-top: 1.1rem; }
 
@@ -1215,6 +1214,170 @@ input[type="range"]:focus-visible { outline-offset: 0; border-radius: 999px; }
 .toast--pin { background: var(--white); grid-template-columns: 3.5rem 1fr; padding: 0.75rem 1rem; }
 .toast--pin img { width: 3.5rem; height: 3.5rem; filter: drop-shadow(0 3px 3px rgba(21, 23, 28, 0.28)); animation: pin-drop 620ms var(--ease-out) both; }
 
+/* 13b. Atmosphere ------------------------------------------------------------ */
+/* Depth and scenery: stars and slow drifting light on the indigo areas, a
+   panorama behind page titles, soft shadows on the light pages. */
+
+html { overflow-x: clip; }
+:root {
+  --brand-deep: #0d1140;
+  --edge: rgba(18, 21, 46, 0.14);
+  --lift: 0 1px 2px rgba(18, 21, 46, 0.06), 0 22px 44px -26px rgba(22, 28, 94, 0.45);
+  --stars:
+    radial-gradient(1.5px 1.5px at 8% 18%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 17% 62%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 29% 34%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 38% 81%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(2px 2px at 47% 12%, rgba(255, 220, 190, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 56% 55%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 66% 27%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 74% 72%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 83% 15%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1px 1px at 92% 48%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(2px 2px at 96% 86%, rgba(255, 220, 190, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 3% 90%, rgba(255, 255, 255, 0.55), transparent 60%);
+}
+
+/* Indigo areas: stars, plus two soft lights that drift. */
+.hero, .close, .band, .lost, .section--dark, .site-footer, .level { isolation: isolate; }
+.hero, .close, .band, .lost, .section--dark { background-image: var(--stars); }
+.hero::before, .close::before, .band::before, .lost::before, .section--dark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -12%;
+  top: -45%;
+  width: min(60rem, 75%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(70, 96, 255, 0.5), rgba(70, 96, 255, 0) 62%);
+  pointer-events: none;
+}
+.hero::after, .close::after, .section--dark::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 18%;
+  bottom: -55%;
+  width: min(46rem, 60%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 122, 77, 0.26), rgba(255, 122, 77, 0) 62%);
+  pointer-events: none;
+}
+.band::before { background: radial-gradient(circle, color-mix(in srgb, var(--hue) 42%, transparent), transparent 62%); }
+.close, .lost, .section--dark { position: relative; }
+.section--dark { background-color: var(--brand); color: var(--white); overflow: hidden; }
+.section--dark .section__head p { color: var(--on-brand-2); }
+.section--tint { background: linear-gradient(180deg, var(--tint), var(--paper)); }
+
+/* Scroll hint under the hero buttons. */
+.hero__down {
+  display: inline-grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin-top: 2.25rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  color: var(--white);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.hero__down svg { width: 1.3rem; height: 1.3rem; }
+
+/* Ticker: course topics on a moving line. */
+.ticker { overflow: hidden; background: var(--brand-deep); color: var(--white); border-block: 1px solid rgba(255, 255, 255, 0.1); }
+.ticker__track { display: flex; align-items: center; gap: 1.75rem; width: max-content; padding-block: 0.95rem; }
+.ticker span { font-family: var(--font-display); font-weight: 800; font-stretch: 82%; font-size: 1.35rem; letter-spacing: -0.02em; white-space: nowrap; }
+.ticker i { width: 0.55rem; height: 0.55rem; background: var(--accent); transform: rotate(45deg); flex: none; }
+
+/* Panorama band with the course in numbers. */
+.vista { position: relative; isolation: isolate; overflow: hidden; color: var(--white); background: var(--brand-deep); }
+.vista__art { position: absolute; inset: -14% 0; z-index: -2; }
+.vista__art img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.vista::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13, 17, 64, 0.82) 0%, rgba(13, 17, 64, 0.35) 45%, rgba(13, 17, 64, 0.1) 70%, rgba(13, 17, 64, 0.55) 100%); }
+.vista__in { padding-block: clamp(4rem, 10vw, 7.5rem) clamp(13rem, 30vw, 22rem); }
+.vista h2 { font-size: clamp(2.4rem, 1.2rem + 4.6vw, 4.6rem); max-width: 14ch; text-shadow: 0 2px 30px rgba(13, 17, 64, 0.6); }
+.vista p { margin-top: 1rem; font-size: var(--step-1); max-width: 32rem; color: var(--white); text-shadow: 0 1px 16px rgba(13, 17, 64, 0.8); }
+.stats { display: flex; flex-wrap: wrap; gap: 1.25rem clamp(1.5rem, 5vw, 4rem); margin: 2.25rem 0 0; }
+.stats div { display: grid; }
+.stats dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 78%; font-size: clamp(3rem, 2rem + 4vw, 5rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: tabular-nums; text-shadow: 0 2px 24px rgba(13, 17, 64, 0.7); }
+.stats dt { order: 2; margin-top: 0.35rem; font-weight: 700; text-shadow: 0 1px 12px rgba(13, 17, 64, 0.9); }
+
+/* Three habits as cards. */
+.habits { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+.habits li { position: relative; overflow: hidden; background: var(--white); border: 1px solid var(--edge); border-radius: var(--radius); padding: 1.5rem 1.5rem 1.6rem; box-shadow: var(--lift); transition: transform 320ms var(--ease-out), box-shadow 320ms ease; }
+.habits__n { display: block; font-family: var(--font-display); font-weight: 800; font-stretch: 78%; font-size: 4.5rem; line-height: 0.85; letter-spacing: -0.04em; color: var(--accent); margin-bottom: 0.9rem; }
+.habits h3 { font-size: 1.6rem; }
+.habits p { margin-top: 0.5rem; color: var(--ink-2); }
+.habits .link { display: inline-block; margin-top: 0.9rem; }
+.habits li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--ease-out); }
+
+/* Pins floating beside the empty box. */
+.floaters { position: absolute; inset: 0; pointer-events: none; }
+.floater { position: absolute; width: clamp(3.2rem, 6vw, 5rem); height: auto; filter: drop-shadow(0 12px 14px rgba(8, 10, 40, 0.55)); }
+.floater--a { left: 46%; top: 14%; }
+.floater--b { left: 66%; top: 30%; }
+.floater--c { left: 80%; top: 8%; }
+
+/* Page titles sit on the panorama. */
+.page-head {
+  position: relative;
+  isolation: isolate;
+  color: var(--white);
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 6vw, 4.5rem);
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+.page-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background:
+    linear-gradient(90deg, rgba(22, 28, 94, 0.97) 0%, rgba(22, 28, 94, 0.88) 38%, rgba(22, 28, 94, 0.35) 72%, rgba(22, 28, 94, 0.15) 100%),
+    url("/assets/img/vista-1400.webp") right 58% / cover no-repeat,
+    var(--brand);
+}
+.page-head .lede { color: var(--on-brand-2); }
+.page-head .link { color: var(--white); text-decoration-color: var(--accent); }
+.page-head .btn { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.page-head :focus-visible { outline-color: var(--white); }
+.page-head ::selection { background: var(--white); color: var(--brand); }
+
+/* Footer in deep indigo. */
+.site-footer { position: relative; background-color: var(--brand-deep); background-image: var(--stars); color: var(--white); border-top: 0; padding-block: 3.5rem; }
+.site-footer p { color: var(--on-brand-2); }
+.site-footer a { color: var(--white); text-decoration-color: rgba(255, 255, 255, 0.4); }
+.site-footer :focus-visible { outline-color: var(--white); }
+
+/* Light pages: softer edges and real depth. */
+.panel, .tray, .modprog, .log, .cert, .note, .pager a, .doc, .module__list { border-color: var(--edge); border-width: 1px; }
+.panel, .tray, .modprog, .log, .cert, .module__list { box-shadow: var(--lift); }
+.module { border-radius: var(--radius); box-shadow: var(--lift); transition: transform 320ms var(--ease-out); }
+.module__list { box-shadow: none; }
+.level { box-shadow: 0 30px 60px -30px rgba(22, 28, 94, 0.8); }
+.slice { background: var(--brand-deep); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 30px 60px -32px rgba(4, 6, 30, 0.9); }
+.on-brand .btn, .btn--accent, .page-head .btn { box-shadow: 0 12px 26px -12px rgba(255, 122, 77, 0.85); }
+.prose > h2 { position: relative; padding-top: 1.1rem; }
+.prose > h2::before { content: ""; position: absolute; left: 0; top: 0; width: 3.5rem; height: 5px; border-radius: 3px; background: var(--accent); transform-origin: left; }
+
+/* Button shine. */
+.btn { position: relative; overflow: hidden; }
+.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 65%); transform: translateX(-120%); pointer-events: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover::after { transform: translateX(120%); transition: transform 750ms var(--ease-out); }
+  .habits li:hover { transform: translateY(-8px); box-shadow: 0 2px 4px rgba(18, 21, 46, 0.06), 0 34px 56px -26px rgba(22, 28, 94, 0.55); }
+  .habits li:hover::after { transform: scaleX(1); }
+  .hero__down:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+  .module:hover { transform: translateY(-4px); }
+  .site-footer a:hover { background-color: var(--accent); color: var(--ink); }
+  .ticker:hover .ticker__track { animation-play-state: paused; }
+}
+
 /* 14. Motion --------------------------------------------------------------- */
 /* Everything in this section is extra. Content is visible without it, and it
    is all switched off when the visitor asks their device for reduced motion.
@@ -1301,10 +1464,39 @@ input[type="range"]:focus-visible { outline-offset: 0; border-radius: 999px; }
   .panel.is-done { animation: done-bar 600ms var(--ease-out); }
   .quiz__score { animation: pop-in 520ms var(--ease-out) both; }
   .cert { animation: rise 800ms var(--ease-out) both; }
+
+  /* Classic motion: floating, drifting, sliding. */
+  .hero__art { animation: bob 7s ease-in-out infinite; }
+  .hero::before, .close::before, .band::before, .lost::before, .section--dark::before { animation: drift-a 16s ease-in-out infinite alternate; }
+  .hero::after, .close::after, .section--dark::after { animation: drift-b 19s ease-in-out infinite alternate; }
+  .level::before { animation: drift-b 12s ease-in-out infinite alternate; }
+  .ticker__track { animation: ticker 46s linear infinite; }
+  .hero__down { animation: bob-s 2.2s ease-in-out infinite; }
+  .floater { animation: bob 5s ease-in-out infinite; }
+  .floater--b { animation-duration: 6.5s; animation-delay: -2s; }
+  .floater--c { animation-duration: 5.6s; animation-delay: -3.4s; }
+  .motion .pins.is-in .pin__img { animation: bob-s 4.2s ease-in-out calc(var(--i, 0) * -0.41s) infinite; }
+  .band__art { animation: bob 8s ease-in-out infinite; }
+  .lost__art img, .close__art > img { animation: breathe 9s ease-in-out infinite alternate; }
+
+  /* Headings come up one word at a time. */
+  .motion .split .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .motion .split .w > span { display: inline-block; transform: translateY(115%); transition: transform 900ms var(--ease-out) calc(var(--i, 0) * 70ms); }
+  .motion .split.is-in .w > span { transform: none; }
+  .motion .prose > h2.rv::before { transform: scaleX(0); transition: transform 700ms var(--ease-out) 250ms; }
+  .motion .prose > h2.rv.is-in::before, .motion .prose > h2.rv-now::before { transform: scaleX(1); }
+  .motion .stats div { opacity: 0; transform: translateY(26px); transition: opacity 600ms ease calc(var(--i, 0) * 110ms), transform 800ms var(--ease-out) calc(var(--i, 0) * 110ms); }
+  .motion .stats.is-in div { opacity: 1; transform: none; }
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes settle { from { opacity: 0; transform: scale(1.06); } }
+@keyframes bob { 50% { transform: translateY(-12px); } }
+@keyframes bob-s { 50% { transform: translateY(-6px); } }
+@keyframes breathe { to { transform: scale(1.05); } }
+@keyframes drift-a { to { transform: translate(18%, 22%) scale(1.15); } }
+@keyframes drift-b { to { transform: translate(-22%, -18%) scale(1.2); } }
+@keyframes ticker { to { transform: translateX(-50%); } }
 @keyframes lid-up { to { transform: translateY(-101%); visibility: hidden; } }
 @keyframes lid-brand { from { opacity: 0; transform: translateY(18px) scale(0.96); } }
 @keyframes lid-tip { from { transform: rotate(0deg); } }
@@ -1334,11 +1526,14 @@ input[type="range"]:focus-visible { outline-offset: 0; border-radius: 999px; }
 @media (max-width: 62rem) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .hero__copy { padding-inline: var(--gutter); padding-block: clamp(2.25rem, 7vw, 3.5rem) 0.5rem; }
-  .hero__art { aspect-ratio: 16 / 11; min-height: 0; }
+  .hero__art { aspect-ratio: 16 / 11; min-height: 0; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%); mask-image: linear-gradient(to bottom, transparent, #000 22%); }
   .hero__art img { object-position: center; }
   .lesson { grid-template-columns: minmax(0, 1fr); }
   .rail { position: static; border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 1rem 1.1rem; background: var(--white); }
   .tryit, .kit, .rules, .dash, .dash2 { grid-template-columns: minmax(0, 1fr); }
+  .habits { grid-template-columns: minmax(0, 1fr); }
+  .floater--a { left: 8%; }
+  .page-head::before { background: linear-gradient(180deg, rgba(22, 28, 94, 0.95) 0%, rgba(22, 28, 94, 0.82) 100%), url("/assets/img/vista-800.webp") center 58% / cover no-repeat, var(--brand); }
   .band__in { grid-template-columns: minmax(0, 1fr); }
   .band__art { display: none; }
   .close__in, .lost { grid-template-columns: minmax(0, 1fr); }
@@ -1437,5 +1632,7 @@ input[type="range"]:focus-visible { outline-offset: 0; border-radius: 999px; }
   .site-header, .site-footer, .toasts, .no-print, .skip { display: none !important; }
   body { background: #fff; }
   .cert { border: 2px solid #000; }
+  .page-head::before, .hero::before, .hero::after { display: none; }
+  .page-head { color: #000; padding-block: 0 1rem; }
   .cert__band, .level, mark, .site-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

@@ -24,7 +24,7 @@ const BLOCKS = [
   ".slices",
   ".tryit > *",
   ".kit > *",
-  ".rules > div",
+  ".vista__in > p",
   ".close__copy > *",
   ".lost__copy > *",
   ".module__band",
@@ -40,7 +40,31 @@ const BLOCKS = [
   ".anchors",
 ];
 // Lists whose items arrive one after another.
-const GROUPS = [".pins", ".module__list", ".rules__list", ".docs", ".boards", ".gloss", ".refs"];
+const GROUPS = [".pins", ".module__list", ".habits", ".docs", ".boards", ".gloss", ".refs", ".stats"];
+// Headings whose words rise into place one after another.
+const SPLIT = [".section__head h2", ".page-head h1", ".band h1", ".vista h2", ".close h2", ".lost h1"];
+
+function splitHeadings() {
+  return $$(SPLIT.join(","))
+    .filter((h) => !h.children.length)
+    .map((heading) => {
+      const text = heading.textContent.trim();
+      heading.setAttribute("aria-label", text);
+      heading.textContent = "";
+      text.split(" ").forEach((word, i) => {
+        const outer = document.createElement("span");
+        outer.className = "w";
+        outer.setAttribute("aria-hidden", "true");
+        const inner = document.createElement("span");
+        inner.style.setProperty("--i", String(i));
+        inner.textContent = word;
+        outer.append(inner);
+        heading.append(outer, " ");
+      });
+      heading.classList.add("split");
+      return heading;
+    });
+}
 
 function reveals() {
   const fold = window.innerHeight * 0.94;
@@ -60,6 +84,8 @@ function reveals() {
     }
   });
 
+  later.push(...splitHeadings());
+
   $$(GROUPS.join(",")).forEach((group) => {
     [...group.children].forEach((child, i) => child.style.setProperty("--i", String(Math.min(i, 11))));
     group.classList.add("rv-group");
@@ -71,6 +97,7 @@ function reveals() {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add("is-in");
+        if (entry.target.matches(".stats")) $$("[data-count]", entry.target).forEach(countUp);
         io.unobserve(entry.target);
       });
     },
@@ -88,6 +115,45 @@ function reveals() {
   };
   window.addEventListener("hashchange", showTarget);
   showTarget();
+}
+
+// Numbers in the stats row count up from zero when they come into view.
+function countUp(el) {
+  const target = Number(el.dataset.count);
+  const start = performance.now();
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / 1400);
+    el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+// Pictures marked data-parallax move a little slower than the page.
+function parallax() {
+  const items = $$("[data-parallax]");
+  if (!items.length) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    items.forEach((el) => {
+      const box = el.parentElement.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) return;
+      const offset = (box.top + box.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      el.style.transform = `translate3d(0, ${(offset * -70).toFixed(1)}px, 0)`;
+    });
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  update();
 }
 
 // ---- Header shadow and reading progress -------------------------------------
@@ -241,6 +307,7 @@ export function initMotion() {
   reveals();
   header();
   hero();
+  parallax();
   store.on("badge", () => burst());
   store.on("level", () => {
     const chip = $("[data-xp-chip]");

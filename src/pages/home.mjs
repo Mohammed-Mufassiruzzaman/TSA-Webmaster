@@ -52,13 +52,20 @@ const main = `    <section class="hero on-brand">
           <a class="btn btn--lg" href="${firstUrl}" data-continue><span data-continue-text>Start lesson one</span>${ARROW}</a>
           <a class="link" href="/learn/">See all lessons</a>
         </div>
+        <a class="hero__down" href="#box" aria-label="Scroll to the modules"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </div>
       <div class="hero__art">
         <img src="/assets/img/hero-1200.webp" srcset="/assets/img/hero-760.webp 760w, /assets/img/hero-1200.webp 1200w, /assets/img/hero-1720.webp 1720w" sizes="(max-width: 62rem) 100vw, 55vw" width="1720" height="1520" alt="A black box with its lid lifting. A glowing miniature landscape rises out of it: snow-capped mountains at sunrise, a pine forest, a lighthouse, small wooden houses and a river made of glass marbles." fetchpriority="high" decoding="async">
       </div>
     </section>
 
-    <section class="section" aria-labelledby="box-title">
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        ${[0, 1].map(() => ["Tokens", "Training data", "Prompts", "Hallucinations", "Bias", "Deepfakes", "Neural networks", "Citations", "Privacy", "Temperature", "Fact checks", "Labels"].map((w) => `<span>${w}</span><i></i>`).join("")).join("")}
+      </div>
+    </div>
+
+    <section class="section section--dark on-brand" id="box" aria-labelledby="box-title">
       <div class="wrap">
         <div class="section__head">
           <h2 id="box-title">What’s in the box</h2>
@@ -70,7 +77,7 @@ ${slices}
       </div>
     </section>
 
-    <section class="section section--tight" aria-labelledby="try-title">
+    <section class="section" aria-labelledby="try-title">
       <div class="wrap tryit">
         <div class="tryit__copy">
           <h2 id="try-title">Try one right here</h2>
@@ -86,6 +93,22 @@ ${activity({
   xp: 10,
   id: "tryit-panel",
 }).replace('class="panel"', 'class="panel" style="margin-block:0"')}
+      </div>
+    </section>
+
+    <section class="vista on-brand" aria-labelledby="vista-title">
+      <div class="vista__art" data-parallax>
+        <img src="/assets/img/vista-1400.webp" srcset="/assets/img/vista-800.webp 800w, /assets/img/vista-1400.webp 1400w, /assets/img/vista-2400.webp 2400w" sizes="100vw" width="2688" height="1152" alt="A wide valley at dusk. Dozens of small open boxes glow like lanterns across the hills, a river of glass marbles winds toward snow-capped mountains, and the sky is full of stars." loading="lazy" decoding="async">
+      </div>
+      <div class="wrap vista__in">
+        <h2 id="vista-title">A whole course in one box</h2>
+        <p>Short lessons you can finish between classes, and something to do with your hands in every one.</p>
+        <dl class="stats">
+          <div><dd data-count="9">9</dd><dt>lessons</dt></div>
+          <div><dd data-count="6">6</dd><dt>kinds of hands-on lab</dt></div>
+          <div><dd data-count="12">12</dd><dt>pins to earn</dt></div>
+          <div><dd data-count="29">29</dd><dt>sources behind the facts</dt></div>
+        </dl>
       </div>
     </section>
 
@@ -108,24 +131,27 @@ ${activity({
       </div>
     </section>
 
-    <section class="section section--tight" aria-labelledby="rules-title">
-      <div class="wrap rules">
-        <div>
+    <section class="section section--tint" aria-labelledby="rules-title">
+      <div class="wrap">
+        <div class="section__head">
           <h2 id="rules-title">Use AI to learn more</h2>
-          <p class="lede" style="margin-top:1rem">The course keeps returning to three habits. They fit on an index card, and they hold up in every class.</p>
+          <p>The course keeps returning to three habits. They fit on an index card, and they hold up in every class.</p>
         </div>
-        <ol class="rules__list">
+        <ol class="habits">
           <li>
+            <span class="habits__n" aria-hidden="true">1</span>
             <h3>Try it yourself first</h3>
             <p>Do the thinking, then bring in AI to quiz you, explain and give feedback.</p>
             <a class="link link--arrow" href="/learn/toolkit/study-smarter/">Study with AI</a>
           </li>
           <li>
+            <span class="habits__n" aria-hidden="true">2</span>
             <h3>Check what it tells you</h3>
             <p>Chatbots predict words. Facts, quotes and numbers need a source you can open.</p>
             <a class="link link--arrow" href="/learn/foundations/language-models/">Why chatbots make things up</a>
           </li>
           <li>
+            <span class="habits__n" aria-hidden="true">3</span>
             <h3>Say when you used it</h3>
             <p>Ask what is allowed, then disclose and cite the help you got.</p>
             <a class="link link--arrow" href="/learn/ethics/academic-integrity/">Your work, your name</a>
@@ -143,6 +169,11 @@ ${activity({
         </div>
         <div class="close__art">
           <img src="/assets/img/empty-box-640.webp" srcset="/assets/img/empty-box-640.webp 640w, /assets/img/empty-box-1024.webp 1024w" sizes="(max-width: 62rem) 100vw, 45vw" width="1024" height="688" alt="An empty black box with its lid leaning on it. One small glowing marble has rolled far away across the floor." loading="lazy" decoding="async">
+          <span class="floaters" aria-hidden="true">
+            <img class="floater floater--a" src="/assets/img/pins/lid-lifted-160.webp" width="160" height="160" alt="" loading="lazy">
+            <img class="floater floater--b" src="/assets/img/pins/perfect-score-160.webp" width="160" height="160" alt="" loading="lazy">
+            <img class="floater floater--c" src="/assets/img/pins/sharp-eye-160.webp" width="160" height="160" alt="" loading="lazy">
+          </span>
         </div>
       </div>
     </section>`;
