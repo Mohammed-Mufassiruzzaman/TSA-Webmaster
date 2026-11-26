@@ -11,7 +11,7 @@ const STATS = [
 
 export default function Stats() {
   return (
-    <Section band className="border-y border-line">
+    <Section band className="border-y border-line lg:py-32">
       <dl className="grid grid-cols-2 gap-y-14 md:grid-cols-4">
         {STATS.map((stat, index) => (
           <div

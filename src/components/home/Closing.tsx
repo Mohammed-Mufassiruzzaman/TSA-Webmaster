@@ -8,7 +8,7 @@ export default function Closing() {
   const reduce = useReducedMotion()
 
   return (
-    <Section band className="relative overflow-hidden border-t border-line py-28 md:py-36">
+    <Section band className="relative overflow-hidden border-t border-line py-24 md:py-32">
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
         {reduce ? null : (
           <Threads

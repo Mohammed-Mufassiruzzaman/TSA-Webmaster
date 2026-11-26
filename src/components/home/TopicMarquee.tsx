@@ -33,7 +33,7 @@ function Row({ items }: { items: string[] }) {
 // Two rows of topic labels moving in opposite directions. Decorative, so hidden from screen readers.
 export default function TopicMarquee() {
   return (
-    <div aria-hidden="true" className="home-mask-x relative overflow-hidden border-y border-line py-5">
+    <div aria-hidden="true" className="home-mask-x relative mt-16 overflow-hidden border-y border-line py-5 md:mt-24">
       <Marquee className="home-marquee [--gap:0px] [--duration:60s]" repeat={3} pauseOnHover>
         <Row items={TOPICS} />
       </Marquee>

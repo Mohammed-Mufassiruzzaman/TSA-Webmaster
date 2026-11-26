@@ -36,7 +36,7 @@ export default function Modules() {
   const state = useProgress()
 
   return (
-    <Section id="modules">
+    <Section id="modules" className="lg:py-32">
       <div className="max-w-[46rem]">
         <p className="font-mono text-[13px] tracking-[0.06em] text-fg-3 uppercase">The course</p>
         <h2 className="mt-4 text-[clamp(2.25rem,4.5vw,4rem)] leading-[1] font-semibold tracking-[-0.035em] text-fg">

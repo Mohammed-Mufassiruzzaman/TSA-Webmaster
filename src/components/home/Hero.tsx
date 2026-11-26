@@ -25,24 +25,31 @@ export default function Hero() {
 
   return (
     <section className="relative isolate overflow-x-clip">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[min(100svh,920px)] overflow-hidden">
         {reduce ? null : (
           <LightRays
             className="absolute inset-0 h-full w-full"
             raysOrigin="top-center"
             raysColor="#a9bcff"
             raysSpeed={0.6}
-            lightSpread={0.8}
-            rayLength={2.2}
-            fadeDistance={1.1}
-            saturation={0.5}
-            opacity={0.32}
-            glow={0.5}
+            lightSpread={0.9}
+            rayLength={2.4}
+            fadeDistance={1.2}
+            saturation={0.7}
+            intensity={1.5}
+            opacity={0.9}
+            glow={0.8}
             maxDevicePixelRatio={1.5}
           />
         )}
         <div className="home-grid absolute inset-0 opacity-70" />
         <div className="absolute inset-x-0 top-0 h-[85%] bg-[radial-gradient(ellipse_55%_50%_at_50%_0%,rgb(107_140_255/0.24),transparent_72%)]" />
+        {/* Dark scrim behind the copy keeps the headline and sub copy readable where the rays cross them. */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_68%_40%_at_50%_44%,rgb(5_5_7/0.8)_42%,rgb(5_5_7/0.45)_72%,transparent_100%)]" />
+        {/* Wide band across the headline row, so narrow phones get the same cover as desktop. */}
+        <div className="hero-band absolute inset-x-0 top-[24%] h-[42%]" />
+        {/* Vignette: the edges stay dark so the rays fade into the page. */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_92%_80%_at_50%_40%,transparent_55%,rgb(5_5_7/0.9)_100%)]" />
       </div>
 
       <div
@@ -94,7 +101,7 @@ export default function Hero() {
         </h1>
 
         <motion.p
-          className="mt-8 max-w-[36ch] text-[18px] leading-[1.65] text-balance text-fg-2 md:text-[19px]"
+          className="mt-8 max-w-[44ch] text-[18px] leading-[1.65] text-balance text-fg-2 md:text-[19px]"
           {...rise(0.36)}
         >
           Nine short lessons on how AI works, how to use it well and how to use it fairly. Every one has something to
@@ -114,7 +121,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <Container className="relative z-10 -mb-20">
+      <Container className="relative z-10">
         <DemoWindow />
       </Container>
     </section>

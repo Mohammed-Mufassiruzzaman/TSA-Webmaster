@@ -94,3 +94,23 @@
     row-gap: 12px;
   }
 }
+
+/* Demo window: the window is the only frame. The NextWord panel inside it loses its own border, fill, radius and padding. */
+.demo-window [data-activity] {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+.demo-window [data-activity][data-done='true'] {
+  border-top: 0;
+}
+
+/* Hero headline band: dark across the middle, darker at both sides, so the rays never sit behind the h1 at full strength. */
+.hero-band {
+  background-image:
+    linear-gradient(to right, rgb(5 5 7 / 0.6), transparent 22%, transparent 78%, rgb(5 5 7 / 0.6)),
+    linear-gradient(to bottom, transparent, rgb(5 5 7 / 0.7) 20%, rgb(5 5 7 / 0.7) 80%, transparent);
+}

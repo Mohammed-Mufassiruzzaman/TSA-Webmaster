@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "typecheck": "tsc -b --noEmit",
+    "typecheck": "tsc -b --noEmit && tsc -p tsconfig.worker.json --noEmit",
     "check:security": "node scripts/check-security.mjs",
     "preview": "vite preview",
     "pull": "node scripts/pull-registry.mjs"

@@ -31,7 +31,7 @@ const HABITS = [
 
 export default function Habits() {
   return (
-    <Section>
+    <Section className="lg:py-32">
       <p className="font-mono text-[13px] tracking-[0.06em] text-fg-3 uppercase">Good habits</p>
       <h2 className="mt-4 max-w-[20ch] text-[clamp(2.25rem,4.5vw,4rem)] leading-[1] font-semibold tracking-[-0.035em] text-fg">
         Use AI to learn more

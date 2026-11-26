@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { animate, stagger } from 'animejs'
 import { useReducedMotion } from 'motion/react'
 import AppleActivityCard, { type ActivityData } from '@/components/kokonutui/apple-activity-card'
@@ -20,10 +20,33 @@ const RING: Record<Hue, { color: string; colorEnd: string }> = {
 
 const RING_SIZE = [200, 160, 120]
 
+// Decorative loop for visitors with no progress yet: out of 4 steps, the rings fill to 75%, 50% and 25%,
+// then rotate through the other orders. One step every 2 seconds, so the loop takes about 6 seconds.
+const PREVIEW_TARGET = 4
+const PREVIEW_STEPS: readonly (readonly [number, number, number])[] = [
+  [3, 2, 1],
+  [1, 3, 2],
+  [2, 1, 3],
+]
+const PREVIEW_MS = 2000
+
 export default function ProgressPreview() {
   const state = useProgress()
   const reduce = useReducedMotion()
   const pinRefs = useRef<(HTMLSpanElement | null)[]>([])
+  const [previewStep, setPreviewStep] = useState(0)
+
+  // Before any XP is earned the rings show a looping preview. With real progress they show the real values.
+  const hasProgress = state.xp > 0
+  const showPreview = !hasProgress && !reduce
+
+  useEffect(() => {
+    if (!showPreview) return
+    const timer = window.setInterval(() => {
+      setPreviewStep((step) => (step + 1) % PREVIEW_STEPS.length)
+    }, PREVIEW_MS)
+    return () => window.clearInterval(timer)
+  }, [showPreview])
 
   // The XP count starts from the value the learner had before this render.
   const previousXp = useRef(0)
@@ -35,6 +58,16 @@ export default function ProgressPreview() {
   const level = levelFor(state.xp)
   const rings: ActivityData[] = MODULES.map((mod, index) => {
     const progress = moduleProgress(mod.id, state)
+    if (showPreview) {
+      return {
+        label: mod.title.toUpperCase(),
+        ...RING[mod.hue],
+        size: RING_SIZE[index] ?? 120,
+        current: PREVIEW_STEPS[previewStep][index],
+        target: PREVIEW_TARGET,
+        unit: 'steps',
+      }
+    }
     return {
       label: mod.title.toUpperCase(),
       ...RING[mod.hue],
@@ -45,7 +78,7 @@ export default function ProgressPreview() {
     }
   })
 
-  // Earned pins float gently, each one a little out of step with its neighbours.
+  // The pins float gently, each one a little out of step with its neighbours.
   useEffect(() => {
     const nodes = pinRefs.current.filter((node): node is HTMLSpanElement => Boolean(node))
     if (reduce || nodes.length === 0) return
@@ -65,7 +98,7 @@ export default function ProgressPreview() {
   const nextText = level.next ? `${level.toNext} XP to Level ${level.next.level}` : 'Top level reached'
 
   return (
-    <Section>
+    <Section className="lg:py-32">
       <div className="max-w-[46rem]">
         <p className="font-mono text-[13px] tracking-[0.06em] text-fg-3 uppercase">Your progress</p>
         <h2 className="mt-4 text-[clamp(2.25rem,4.5vw,4rem)] leading-[1] font-semibold tracking-[-0.035em] text-fg">
@@ -79,6 +112,9 @@ export default function ProgressPreview() {
 
       <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-start">
         <div className="rounded-[16px] border border-line bg-surface p-6 md:p-8">
+          <div className="mb-2 flex min-h-[1.25rem] justify-end">
+            {showPreview ? <span className="font-mono text-[13px] text-fg-3">Preview</span> : null}
+          </div>
           <AppleActivityCard title="Module rings" titleAs="h3" activities={rings} className="max-w-none p-0" />
           <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6">
             <div>
@@ -96,9 +132,9 @@ export default function ProgressPreview() {
         </div>
 
         <div>
+          <p className="mb-5 font-mono text-[13px] tracking-[0.06em] text-fg-3 uppercase">Twelve pins to earn</p>
           <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
             {BADGES.map((badge, index) => {
-              const earned = Boolean(state.badges[badge.id])
               return (
                 <GlareHover
                   key={badge.id}
@@ -117,9 +153,9 @@ export default function ProgressPreview() {
                       ref={(node) => {
                         pinRefs.current[index] = node
                       }}
-                      className={`inline-flex ${earned ? '' : 'opacity-35 saturate-0'}`}
+                      className="inline-flex"
                     >
-                      <PinBadge id={badge.id} earned={earned} size={52} />
+                      <PinBadge id={badge.id} earned size={52} />
                     </span>
                     <p className="text-[14px] leading-tight font-semibold break-words text-fg">{badge.name}</p>
                     <p className="text-[14px] leading-snug break-words text-fg-3">{badge.how}</p>

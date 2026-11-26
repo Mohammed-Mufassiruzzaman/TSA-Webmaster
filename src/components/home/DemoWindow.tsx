@@ -54,7 +54,7 @@ export default function DemoWindow() {
           <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-line-2" />
           <span className="ml-3 font-mono text-[13px] text-fg-3">next-word-predictor</span>
         </div>
-        <div className="p-4 md:p-7">
+        <div className="demo-window p-4 md:p-7">
           <NextWord
             lessonKey="home"
             mode="teaser"

@@ -1,12 +1,3 @@
-# Files that are part of the repository but not part of the website.
-.git
-.github
-.wrangler
-node_modules
-src
-tools
-README.md
-wrangler.jsonc
-.assetsignore
-.gitignore
-docs/design-brief.md
+# Applies to the assets directory (dist/) only. Keep it minimal: source files are never copied there.
+.DS_Store
+*.map
