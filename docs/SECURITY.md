@@ -1,0 +1,98 @@
+# Security
+
+Unboxed is a static website. It has no accounts, no database, no cookies, no analytics, and no
+server-side code beyond a small Cloudflare Worker that adds security headers and returns
+correct 404 and 405 responses. Progress is saved in the visitor's own browser.
+
+## What the site protects against
+
+| Threat | Control |
+| --- | --- |
+| Script injection (XSS) | Strict Content Security Policy: scripts only from this site. Trusted Types on: the browser refuses to turn strings into HTML or script. No `innerHTML`, `eval` or `new Function` in the code (checked by `npm run check:security`). |
+| Third-party code or tracking | Nothing loads from another origin. Fonts are self-hosted. No analytics or ad scripts. |
+| Clickjacking | `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `frame-src 'none'`. |
+| Downgrade and mixed content | HSTS with preload, `upgrade-insecure-requests`. |
+| Data leaks through referrers or other sites | `Referrer-Policy: no-referrer`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy: same-origin`. |
+| Unneeded browser features | Permissions-Policy turns off camera, microphone, location, payment, USB and the rest. |
+| Form, plugin or base-tag abuse | `form-action 'none'`, `object-src 'none'`, `base-uri 'none'`, `worker-src 'none'`. |
+| Unsafe stored data | Saved progress is parsed defensively: only known keys are copied, types are checked, and prototype keys are dropped. Nothing is merged. |
+| Unexpected requests | Only GET and HEAD are accepted (other methods get 405). URLs over 2048 characters get 414. Unknown pages get a real 404. |
+
+## Headers on every response
+
+Served by `worker/index.ts`, with the table in `worker/headers.ts`:
+
+- `Content-Security-Policy`: `default-src 'none'; script-src 'self'; style-src 'self' 'sha256-47DEQ...' 'sha256-StEa...'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; child-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types default` (full string in `worker/headers.ts`)
+- `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
+- `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`
+- `Permissions-Policy`: every feature the site does not use is denied; `fullscreen=(self)`
+- `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp`, `Cross-Origin-Resource-Policy: same-origin`, `Origin-Agent-Cluster: ?1`
+- `X-DNS-Prefetch-Control: off`, `X-Permitted-Cross-Domain-Policies: none`
+- `Cache-Control`: build files are immutable for a year, HTML is always revalidated, everything else is cached for an hour.
+
+Two hashes appear in `style-src`. The first is for the one `<style>` element that the toast library
+(Sonner) writes. The second is the hash of an empty string: Sonner and the animation library add an
+empty `<style>` element before they fill it, and Chrome checks it on insertion. Neither allows
+`unsafe-inline`. A small policy file, `public/trusted-types-policy.js`, is the only script that creates the
+Trusted Types `default` policy, and it accepts only the empty string as HTML. The chart library clears its
+container with `innerHTML = ""`, which Trusted Types would otherwise block.
+
+## What was reviewed
+
+- Source: every DOM sink and URL in `src/`, including the copied component registries (React Bits,
+  Kokonut UI, Watermelon UI). Route parameters, the progress store, the certificate name field, the
+  citation builder, external links and the glossary search.
+- Worker: method handling, 404 logic, header coverage, the 2048-character limit.
+- Build configuration: `wrangler.jsonc` (bindings, previews, observability), `package.json` pins,
+  `package-lock.json`, install scripts of dependencies, `npm audit --omit=dev`.
+- Browser behaviour: every route, a quiz, a checkpoint and the toasts, run in headless Chromium with
+  Trusted Types enforced. The run records every violation, page error and request to another origin.
+
+Method: a guided review against the source, using bounded local checks only. No deployed URL was probed.
+
+## Findings
+
+Only confirmed issues carry a severity. Hardening items are not vulnerabilities.
+
+**Confirmed**
+
+1. Crafted link blanks the glossary page (availability, low). `src/components/layout/ScrollToTop.tsx`
+   decodes the URL hash with `decodeURIComponent`. A hash such as `#%` throws, and the whole page renders
+   empty. No data is exposed and no code runs. Fix: catch the error and use the raw hash.
+2. Chart library crashed under Trusted Types (availability, fixed). ECharts clears its container with
+   `innerHTML = ""`. Trusted Types blocked it on the home, progress and two lesson pages. Fixed by the
+   default policy in `public/trusted-types-policy.js`, loaded from `index.html`.
+
+**Hardening (not vulnerabilities)**
+
+3. Branch previews are public. `wrangler.jsonc` sets `workers_dev` and `preview_urls` to true, so each
+   branch preview is reachable by URL. The Worker has no bindings, so a preview exposes only that
+   branch's static site. Owner decision: keep for review, or turn off `preview_urls`.
+4. Component code is copied, not pinned. `scripts/pull-registry.mjs` writes code from three registries
+   into `src/`. It has no checksum. The copies are reviewed by hand and checked by `check:security`.
+5. Runtime style elements from Motion. `src/components/activities/Sorter.tsx` and
+   `src/components/activities/PromptLab.tsx` use `AnimatePresence mode="popLayout"`, which adds a
+   `<style>` element. It is allowed by the empty-string hash. Changing those two lines to `mode="wait"`
+   would remove the need for that hash.
+6. Chrome warns about the `bluetooth` Permissions-Policy token. It is a console warning only.
+7. Learners can edit their own saved progress in their browser. This only affects their own progress.
+
+**Needs validation (cannot be checked from the repository)**
+
+8. The live address: confirm the headers, HSTS and cache behaviour after each deploy with
+   `curl -sI <address>`. Local checks use `wrangler dev`.
+9. Firefox and Safari do not enforce Trusted Types. Their CSP and header behaviour was not tested.
+10. Cloudflare account settings (rate limits, bot rules, HSTS preload submission) are not in the repo.
+
+## Re-run the checks
+
+```
+npm run check:security        # forbidden patterns in src/ and index.html
+npm run typecheck             # app and Worker types
+npx vite build                # build dist/
+node scripts/serve-check.mjs  # headers, statuses, and (with Playwright) the browser check
+npm audit --omit=dev          # production dependencies
+```
+
+`serve-check.mjs` runs the browser step when Playwright is installed. Set `PLAYWRIGHT_PATH` to its
+entry file, and `CHROME_PATH` to a Chromium binary, if they are not on the default search path.

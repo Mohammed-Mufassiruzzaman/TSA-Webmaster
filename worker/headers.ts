@@ -8,10 +8,15 @@
 // If sonner is upgraded, recompute it: scripts/serve-check.mjs fails if it changes.
 export const SONNER_STYLE_HASH = 'sha256-StEaX+se6YS7pqjzrzMIA0KaX9zF/8zAhvQXZAe5epY='
 
+// Sonner (and Motion popLayout) append an empty <style> element first and fill it afterwards.
+// Chrome checks the element when it is inserted, so the hash of the empty string is allowed too.
+// It permits only an empty stylesheet, which has no effect on the page.
+export const EMPTY_STYLE_HASH = 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='
+
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'none'",
   "script-src 'self'",
-  `style-src 'self' '${SONNER_STYLE_HASH}'`,
+  `style-src 'self' '${EMPTY_STYLE_HASH}' '${SONNER_STYLE_HASH}'`,
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
@@ -25,7 +30,9 @@ export const CONTENT_SECURITY_POLICY = [
   "object-src 'none'",
   'upgrade-insecure-requests',
   "require-trusted-types-for 'script'",
-  "trusted-types 'none'",
+  // Only the policy named "default" may exist. public/trusted-types-policy.js creates it and
+  // accepts only the empty string as HTML (ECharts clears its container with innerHTML = "").
+  "trusted-types default",
 ].join('; ')
 
 // Every permission the site does not use is denied. fullscreen is allowed for the page itself.

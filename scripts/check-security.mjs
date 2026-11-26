@@ -4,7 +4,10 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+// CHECK_SECURITY_ROOT lets the rule be tested against fixture folders. Normal runs leave it unset.
+const ROOT = process.env.CHECK_SECURITY_ROOT
+  ? resolve(process.env.CHECK_SECURITY_ROOT)
+  : resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = join(ROOT, 'src')
 const INDEX = join(ROOT, 'index.html')
 
@@ -39,13 +42,37 @@ const LINE_RULES = [
     test: (l) => /http:\/\//.test(l) && !/^\s*\/\/\s*Adapted from /.test(l),
     msg: 'http:// URLs are forbidden in src',
   },
+  // Plain https:// text (citation defaults, lesson copy) and <a href="https://..."> links are allowed.
+  // What is forbidden is anything the browser would fetch or load from another origin.
   {
-    id: 'https URL outside href',
-    test: (l) =>
-      /https:\/\//.test(l) &&
-      !/href\s*=\s*\{?\s*['"`]https:\/\//.test(l) &&
-      !/^\s*\/\/\s*Adapted from /.test(l),
-    msg: 'https:// URLs in src must be a plain <a href="..."> link',
+    id: 'network API',
+    test: (l) => /(?<![\w.$])fetch\s*\(|\bXMLHttpRequest\b|new\s+(?:WebSocket|EventSource)\b|\bsendBeacon\s*\(/.test(l),
+    msg: 'fetch, XHR, WebSocket, EventSource and sendBeacon are forbidden (the site makes no requests)',
+  },
+  {
+    id: 'remote import',
+    test: (l) => /(?:\bfrom\s+|\bimport\s*\(\s*|\bimport\s+|\brequire\s*\(\s*)['"`]\s*(?:https?:)?\/\//.test(l),
+    msg: 'Importing a module from a remote URL is forbidden',
+  },
+  {
+    id: 'remote resource attribute',
+    test: (l) => /\b(?:src|srcSet|poster|data|action|formAction|srcDoc)\s*=\s*\{?\s*['"`]\s*(?:https?:)?\/\//.test(l),
+    msg: 'src and similar attributes must point to this site (remote or protocol-relative URLs are forbidden)',
+  },
+  {
+    id: 'remote link',
+    test: (l) => /<link\b[^>]*\bhref\s*=\s*\{?\s*['"`]\s*(?:https?:)?\/\//.test(l),
+    msg: '<link href> must point to this site (remote stylesheets and fonts are forbidden)',
+  },
+  {
+    id: 'remote CSS url()',
+    test: (l) => /url\(\s*['"]?\s*(?:https?:)?\/\//.test(l),
+    msg: 'CSS url() must not point to a remote host (use url(#id) for SVG or a file in this site)',
+  },
+  {
+    id: 'remote @import',
+    test: (l) => /@import\s+(?:url\()?\s*['"]?\s*(?:https?:)?\/\//.test(l),
+    msg: '@import must not load a remote stylesheet',
   },
 ]
 
@@ -98,6 +125,8 @@ html.forEach((text, i) => {
   if (/<style[\s>]/i.test(text)) report(INDEX, i + 1, 'inline style', 'Inline <style> is forbidden in index.html', text)
   if (/\sstyle\s*=/i.test(text)) report(INDEX, i + 1, 'style attribute', 'style="" attributes are forbidden in index.html', text)
   if (/http:\/\//.test(text)) report(INDEX, i + 1, 'http URL', 'http:// URLs are forbidden in index.html', text)
+  if (/<script\b[^>]*\ssrc\s*=\s*['"]\s*(?:https?:)?\/\//i.test(text)) report(INDEX, i + 1, 'remote script', 'index.html must not load scripts from a remote URL', text)
+  if (/<link\b[^>]*\bhref\s*=\s*['"]\s*(?:https?:)?\/\//i.test(text)) report(INDEX, i + 1, 'remote link', 'index.html must not load stylesheets or fonts from a remote URL', text)
 })
 
 if (findings.length) {
