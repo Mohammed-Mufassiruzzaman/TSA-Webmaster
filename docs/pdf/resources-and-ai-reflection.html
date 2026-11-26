@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources and AI Reflection · Unboxed</title>
+<link rel="stylesheet" href="_doc.css">
+</head>
+<body>
+<div class="bar"></div>
+<div class="head">
+  <h1>Resources and AI Reflection</h1>
+  <small>TSA High School Webmaster, 2026-27<br>Entry: Unboxed, an AI learning portal</small>
+</div>
+
+<p>Unboxed teaches high school students how AI works, how to use it well and how to use it fairly. TSA permits generative AI in this event. Because the site tells students to disclose AI use, this form records ours in full. It matches the AI disclosure on the Sources page of the site.</p>
+
+<h2>1. Tools and resources used</h2>
+<table>
+  <thead><tr><th class="w-tool">Tool or resource</th><th class="w-kind">Kind</th><th>What it was used for</th></tr></thead>
+  <tbody>
+    <tr><td>Claude by Anthropic</td><td>AI</td><td>Earlier versions were written with Claude Fable 5.2. This version was directed by Claude Opus 5.5, with Claude Haiku 5.5 agents writing most of the code, all reviewed by the team.</td></tr>
+    <tr><td>Higgsfield with GPT Image 2.6 (OpenAI)</td><td>AI</td><td>Images for earlier versions: design boards, photographs and achievement pins. All of them were removed. No AI-generated image appears on the site now.</td></tr>
+    <tr><td>Emil Kowalski&rsquo;s design-engineering skills</td><td>Written guidance for AI</td><td>Shaped motion, timing and interaction. The AI followed these rules and the team checked the results against them.</td></tr>
+    <tr><td>Cloudflare&rsquo;s security-audit skill</td><td>Written guidance for AI</td><td>Used to review the code and the security headers.</td></tr>
+    <tr><td>29 published sources for the lesson content</td><td>Non-AI</td><td>All facts in the lessons, including Pew Research Center, Common Sense Media, UNESCO, NIST, the IEA, NASA, peer-reviewed papers, and MLA and APA style guidance. Full list on the Sources page.</td></tr>
+    <tr><td>MDN Web Docs, WCAG 2.2</td><td>Non-AI</td><td>Reference for web standards, color contrast, keyboard access and target sizes.</td></tr>
+    <tr><td>Open-source libraries: React, React Router, Vite, TypeScript, Tailwind CSS, Motion, Anime.js, Apache ECharts, Sonner, Lucide, React Bits, Kokonut UI, Watermelon UI</td><td>Non-AI</td><td>The code the site is built with. Listed in the technology table on the Sources page.</td></tr>
+    <tr><td>Geist and Geist Mono fonts</td><td>Non-AI</td><td>Heading, body and label typefaces. Licensed under the SIL Open Font License 1.1 and bundled with the site.</td></tr>
+    <tr><td>Cloudflare Workers</td><td>Non-AI</td><td>Hosting for the static site, with a small Worker that adds security headers.</td></tr>
+    <tr><td>Chromium with Playwright</td><td>Non-AI</td><td>Browser testing at desktop and phone widths, and printing these two PDFs.</td></tr>
+  </tbody>
+</table>
+<p>No website builder or content management system was used. Every page is code in the project repository. No AI model runs on the published site.</p>
+
+<h2>2. How AI shaped decisions and outcomes</h2>
+<p><strong>Where it helped.</strong> AI agents wrote most of the code. That let one small team build three modules with nine lessons, three checkpoint quizzes, seven interactive activities, experience points, six levels, twelve pins, a progress dashboard, a glossary and a printable certificate, all as original code with no template.</p>
+<p><strong>What the team did.</strong> The team chose the content and the sources, set the design direction, reviewed all AI-written code and text, and ran the checks listed on the Sources page. The AI did not decide what the site claims.</p>
+<p><strong>Where it fell short, and what was done.</strong></p>
+<ul>
+  <li><strong>The look had to be replaced.</strong> The owner judged the earlier versions too plain and generic, with AI-generated imagery. The site was rebuilt in a dark, technical style with no photographs and no AI images. The earlier images were discarded, which is a real cost of working this way.</li>
+  <li><strong>A security review found real bugs.</strong> A malformed link hash made the glossary page render empty. The review confirmed it and recommended catching the decoding error. Separately, the chart library was blocked by the browser&rsquo;s Trusted Types protection on four pages (home, progress and two lessons). It was fixed with a small default policy that the page loads.</li>
+  <li><strong>Facts could not be taken on trust.</strong> A language model can state a wrong number with confidence. Every statistic, date and quotation in the lessons was compared with the source in the reference list.</li>
+  <li><strong>The demo showed the lesson.</strong> The next-word predictor is a small word-pair counter that runs in the browser. In testing of the same model, always picking its top word produced &ldquo;The teacher gave the teacher gave the teacher.&rdquo; That is the weakness the lesson on how a chatbot picks the next word describes: a model follows probability, not meaning.</li>
+  <li><strong>AI habits were avoided on purpose.</strong> AI-themed sites often use glowing gradients and generic imagery. The site uses one accent color, real interactive demos and charts, and no generated pictures.</li>
+</ul>
+
+<h2>3. How non-AI resources shaped the work</h2>
+<p>The lesson content comes from the published sources, not from a model&rsquo;s memory. The lessons on using AI well follow UNESCO and U.S. Department of Education guidance on keeping people in charge of learning. The checking method is Mike Caulfield&rsquo;s SIFT and the lateral reading research of Wineburg and McGrew. The bias lesson rests on three documented cases with published figures: Gender Shades, Amazon&rsquo;s recruiting tool and racial disparities in speech recognition. The citation builder follows the MLA and APA formats. The TSA event guidance set the priorities: the three required learning sections, the gamified progress tracking, the glossary and the Sources page came first.</p>
+
+<h2>4. Ethical considerations</h2>
+<ul>
+  <li><strong>Disclosure.</strong> The Sources page states which AI tools were used and for what, in plain words, where any visitor can read it.</li>
+  <li><strong>Privacy.</strong> Progress is saved only in the visitor&rsquo;s own browser. There are no accounts, cookies, analytics or third-party requests, and nothing a student types is sent to a server.</li>
+  <li><strong>Honest demos.</strong> The sample chatbot replies in the prompt lab and the claim check were written in advance, and the site says so. The claim-check game explains its answer for every claim.</li>
+  <li><strong>People and ownership.</strong> No real person appears in any image on the site, and the site has no photographs. No copyrighted work is reproduced. Product names are used only to identify tools, with no logos and no endorsement.</li>
+  <li><strong>Fairness and access.</strong> Main text and muted text both meet the WCAG 2.2 AA contrast ratio of 4.5 to 1 on every panel color. Activities are built from buttons, radio buttons and checkboxes, so they can be used with a keyboard. Motion is removed or reduced for visitors whose devices ask for less motion.</li>
+  <li><strong>Energy.</strong> The site is static files with no AI calls while it runs, so a visit uses very little computing. The privacy and power-bill lesson reports the IEA&rsquo;s figures from Energy and AI (2025).</li>
+  <li><strong>Responsibility.</strong> AI agents drafted and wrote most of this site. The team directed it, reviewed it and answers for everything published.</li>
+</ul>
+
+<h2>5. Team reflection</h2>
+<p>To be written by the team in its own words before submission: what was learned from directing AI on this project, what the team checked or changed by hand, and what it would do differently next time.</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+
+<p class="note">Working copy. Sections 1 to 4 record how the site was built. Before submission, the team completes section 5, transfers the content to the official Resources and AI Reflection form in the TSA 2027 and 2028 Forms Appendix (four pages maximum), and replaces this file.</p>
+</body>
+</html>
