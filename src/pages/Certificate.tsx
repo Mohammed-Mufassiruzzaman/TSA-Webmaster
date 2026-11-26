@@ -58,6 +58,7 @@ export default function Certificate() {
             </label>
             <input
               id="cert-name"
+              data-cert-name
               type="text"
               autoComplete="name"
               maxLength={60}

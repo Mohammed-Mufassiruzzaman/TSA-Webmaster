@@ -26,6 +26,7 @@ export default function GlossarySearch({
         />
         <input
           id="glossary-search"
+          data-glossary-search
           type="search"
           autoComplete="off"
           spellCheck={false}

@@ -85,6 +85,7 @@ export function QuickCheck({ lessonKey, questions }: QuickCheckProps) {
       hint="A wrong answer costs nothing, so try again until each one is right."
       done={allRight}
       data-quiz="lesson"
+      data-done={allRight ? 'true' : 'false'}
       data-lesson={lessonKey}
     >
       <p className="font-mono text-[13px] tabular-nums text-fg-3">

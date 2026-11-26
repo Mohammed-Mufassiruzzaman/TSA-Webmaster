@@ -116,6 +116,7 @@ export function Checkpoint({ moduleId, questions }: CheckpointProps) {
       hint="Answer all six, then check them together. Four or more correct passes the checkpoint. A perfect run earns the Perfect Score pin."
       done={done}
       data-quiz="checkpoint"
+      data-done={done ? 'true' : 'false'}
       data-module={moduleId}
     >
       <p className="font-mono text-[13px] tabular-nums text-fg-3">

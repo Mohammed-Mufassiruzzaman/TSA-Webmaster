@@ -9,7 +9,10 @@
     "typecheck": "tsc -b --noEmit && tsc -p tsconfig.worker.json --noEmit",
     "check:security": "node scripts/check-security.mjs",
     "preview": "vite preview",
-    "pull": "node scripts/pull-registry.mjs"
+    "pull": "node scripts/pull-registry.mjs",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:layout": "node scripts/layout-check.mjs",
+    "test:headers": "node scripts/serve-check.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

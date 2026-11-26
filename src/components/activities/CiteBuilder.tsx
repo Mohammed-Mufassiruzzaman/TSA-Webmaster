@@ -84,7 +84,7 @@ function OutputRow({ title, children }: { title: string; children: ReactNode }) 
     <div className="rounded-[12px] border border-line bg-surface p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-[15px] font-semibold text-fg">{title}</h3>
-        <Button variant="ghost" size="sm" onClick={copy} className="min-w-[6.5rem]">
+        <Button variant="ghost" size="sm" onClick={copy} className="relative min-w-[6.5rem] after:absolute after:-inset-1 after:content-['']">
           {label}
         </Button>
       </div>

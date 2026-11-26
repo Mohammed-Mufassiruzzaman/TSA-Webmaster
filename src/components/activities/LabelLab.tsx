@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import ActivityPanel from '@/components/ui/ActivityPanel'
 import Button from '@/components/ui/Button'
@@ -19,6 +19,8 @@ export interface LabelLabProps {
 const W = 480
 const H = 340
 const PAD = 34
+// Hit radius of each point, in viewBox units. About 27px across on screen at 390px wide.
+const HIT_R = 18
 
 // Forty seeded songs. The same list for every visitor.
 const SONGS = makeSongs()
@@ -134,6 +136,29 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
     commit(next, spoiled)
   }
 
+  // Mouse and touch clicks go to the nearest song within the hit radius, so overlapping hit areas
+  // never pick a point the learner did not press. Keyboard and assistive clicks (detail 0) use their own point.
+  function pickNearest(event: MouseEvent<SVGSVGElement>) {
+    if (event.detail === 0) return
+    const svg = event.currentTarget
+    const ctm = svg.getScreenCTM()
+    if (!ctm) return
+    const pt = svg.createSVGPoint()
+    pt.x = event.clientX
+    pt.y = event.clientY
+    const local = pt.matrixTransform(ctm.inverse())
+    let best = -1
+    let bestD = Infinity
+    SONGS.forEach((song, i) => {
+      const d = Math.hypot(toPx(song.x) - local.x, toPy(song.y) - local.y)
+      if (d < bestD) {
+        bestD = d
+        best = i
+      }
+    })
+    if (best >= 0 && bestD <= HIT_R) labelSong(best)
+  }
+
   function labelRandom() {
     const open = labels.flatMap((l, i) => (l === null ? [i] : []))
     if (!open.length) return
@@ -182,6 +207,7 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
         <svg
           viewBox={`0 0 ${W} ${H}`}
           role="group"
+          onClick={pickNearest}
           aria-label="Forty songs plotted by tempo and energy. Press a dot to label the song."
           className="block h-auto w-full select-none"
         >
@@ -246,6 +272,10 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
             const cx = toPx(song.x)
             const cy = toPy(song.y)
             const press = () => labelSong(i)
+            // Pointer clicks are handled by the svg (nearest point). Keyboard and assistive clicks come here.
+            const onClick = (event: MouseEvent<SVGGElement>) => {
+              if (event.detail === 0) press()
+            }
             const onKey = (event: KeyboardEvent<SVGGElement>) => {
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault()
@@ -267,11 +297,11 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
                     : `Song ${i + 1}, labelled ${label ? 'like' : 'skip'}.`
                 }
                 aria-disabled={label !== null ? true : undefined}
-                onClick={press}
+                onClick={onClick}
                 onKeyDown={onKey}
                 className="group cursor-pointer outline-none"
               >
-                <circle cx={cx} cy={cy} r={16} fill="transparent" />
+                <circle cx={cx} cy={cy} r={HIT_R} fill="transparent" />
                 <circle
                   cx={cx}
                   cy={cy}

@@ -99,7 +99,7 @@ export default function Modules() {
 
               <Link
                 to={`/learn#${mod.id}`}
-                className={`mt-4 inline-flex items-center gap-2 text-[15px] font-medium ${TEXT[mod.hue]} hover-fine:underline underline-offset-4`}
+                className={`relative mt-4 inline-flex items-center gap-2 text-[15px] font-medium ${TEXT[mod.hue]} hover-fine:underline underline-offset-4 after:absolute after:-inset-x-2 after:-inset-y-3 after:content-['']`}
               >
                 3 lessons and a checkpoint
                 <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />

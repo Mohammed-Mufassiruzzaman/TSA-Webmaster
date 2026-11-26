@@ -187,7 +187,7 @@ export function Sorter({ lessonKey, title, hint, data, badge, badgeMaxMiss = 0 }
 
           <div className="mt-5 flex flex-wrap items-center gap-4">
             {picked !== null && (
-              <Button variant="accent" onClick={advance}>
+              <Button variant="accent" onClick={advance} data-sorter-next>
                 {last ? 'See my results' : 'Next card'}
               </Button>
             )}

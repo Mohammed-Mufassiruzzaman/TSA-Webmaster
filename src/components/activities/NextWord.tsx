@@ -180,13 +180,11 @@ export function NextWord({ lessonKey, title, hint, mode = 'lesson' }: NextWordPr
           <ul ref={listRef} aria-labelledby={labelId} className="flex flex-col gap-2">
             {choices.map((c, i) => {
               const pct = Math.round(c.p * 100)
-              const name = c.word === END ? 'End the sentence' : c.word
               return (
                 <li key={c.word} className="h-12">
                   <button
                     type="button"
                     data-nw-option
-                    aria-label={`${name}, ${pct} percent`}
                     onClick={() => {
                       refocus.current = true
                       add(c.word)

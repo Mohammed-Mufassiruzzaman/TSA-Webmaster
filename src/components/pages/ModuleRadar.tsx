@@ -70,9 +70,8 @@ function ModuleRow({ module, state }: { module: Module; state: ProgressState }) 
             <Link
               key={step.key}
               to={step.url}
-              aria-label={`${label}: ${STATUS_LABEL[status]}`}
               title={`${label}: ${STATUS_LABEL[status]}`}
-              className="group flex flex-col gap-1.5 rounded-md p-0.5 transition-transform duration-200 ease-out hover-fine:-translate-y-0.5"
+              className="group relative flex flex-col gap-1.5 rounded-md p-0.5 transition-transform duration-200 ease-out hover-fine:-translate-y-0.5 after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']"
             >
               <span
                 className={cn(
@@ -82,6 +81,9 @@ function ModuleRow({ module, state }: { module: Module; state: ProgressState }) 
               />
               <span className="font-mono text-[11px] text-fg-3">
                 {step.kind === 'checkpoint' ? 'Check' : index + 1}
+                <span className="sr-only">
+                  {`: ${label}, ${STATUS_LABEL[status]}`}
+                </span>
               </span>
             </Link>
           )

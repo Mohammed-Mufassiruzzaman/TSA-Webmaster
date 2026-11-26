@@ -124,14 +124,9 @@ const drivers = {
     const root = page.locator('[data-activity="sorter"]').first()
     const { items } = answerKeys(module, id)
     check(items.length > 0, `no sorter items parsed for ${key}`)
-    const nextHook = await root.locator('[data-sorter-next]').count()
-    if (!nextHook) warnings.push(`${key}: sorter has no [data-sorter-next] hook (SPEC 6), used the button text`)
     for (const item of items) {
       await root.locator(`[data-bin="${item.bin}"]`).click()
-      const next = nextHook
-        ? root.locator('[data-sorter-next]')
-        : root.getByRole('button', { name: /^(Next card|See my results)$/ })
-      await next.click()
+      await root.locator('[data-sorter-next]').click()
     }
     const count = await root.locator('[data-sorter-count]').textContent()
     check(new RegExp(`${items.length} of ${items.length}`).test(count), `sorter summary says "${count.trim()}"`)
@@ -334,10 +329,10 @@ async function main() {
       await page.locator('li[id] button[aria-expanded="false"]').first().click()
     }
     check((await toggles.evaluateAll((els) => els.filter((e) => e.getAttribute('aria-expanded') === 'true').length)) >= 10, 'fewer than 10 terms opened')
-    await page.locator('#glossary-search').fill('token')
+    await page.locator('[data-glossary-search]').fill('token')
     const count = await page.getByText(/terms? match|of \d+ terms/).first().textContent()
     check(/\d+ of \d+ terms match/.test(count), `search count text is "${count}"`)
-    await page.locator('#glossary-search').fill('zzzz')
+    await page.locator('[data-glossary-search]').fill('zzzz')
     await page.getByText('No term matches that search').waitFor()
     return `"${count.trim()}", then empty state`
   })
@@ -354,7 +349,7 @@ async function main() {
   })
   await step('certificate: typed name appears on the card', async () => {
     await go('/certificate')
-    await page.getByPlaceholder('Type your name').fill('Jordan Rivera')
+    await page.locator('[data-cert-name]').fill('Jordan Rivera')
     await page.getByText('Jordan Rivera').first().waitFor()
     await page.screenshot({ path: join(SHOTS, `certificate-${REDUCED ? 'reduced' : 'motion'}.png`), fullPage: true })
     return 'name shown'
