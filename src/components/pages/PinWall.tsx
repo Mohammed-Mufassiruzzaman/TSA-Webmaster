@@ -36,10 +36,10 @@ export default function PinWall({ state }: { state: ProgressState }) {
                 <PinBadge id={badge.id} earned={isEarned} size={56} />
               </span>
               <span className="min-w-0">
-                <span className={cn('block text-[13px] font-medium break-words sm:text-[14px]', isEarned ? 'text-fg' : 'text-fg-2')}>
+                <span className={cn('block text-[13px] font-medium max-[359px]:[overflow-wrap:anywhere] sm:text-[14px]', isEarned ? 'text-fg' : 'text-fg-2')}>
                   {badge.name}
                 </span>
-                <span className="mt-1 block text-[13px] leading-snug text-fg-3">{badge.how}</span>
+                <span className="mt-1 block text-[13px] leading-snug max-[359px]:[overflow-wrap:anywhere] text-fg-3">{badge.how}</span>
               </span>
               <span className={cn('font-mono text-[11px] tracking-[0.06em] uppercase', isEarned ? 'text-good' : 'text-fg-3')}>
                 {isEarned ? 'Earned' : 'Locked'}

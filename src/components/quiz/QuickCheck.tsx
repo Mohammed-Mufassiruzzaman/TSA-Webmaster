@@ -21,7 +21,7 @@ interface Row {
   shake: number
 }
 
-// Port of legacy quiz.js (lessonQuiz). Each question is right or wrong at once:
+// Ported from quiz.js in the first, hand-coded version of this site (lessonQuiz). Each question is right or wrong at once:
 // a wrong pick is locked out, a right pick opens the explanation and saves XP
 // once. Finishing all of them completes the lesson.
 export function QuickCheck({ lessonKey, questions }: QuickCheckProps) {

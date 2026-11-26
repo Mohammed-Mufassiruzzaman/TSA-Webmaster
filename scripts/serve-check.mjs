@@ -56,6 +56,8 @@ const wrangler = spawn('npx', ['wrangler', 'dev', '--port', String(PORT), '--ip'
   cwd: ROOT,
   env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
   stdio: ['ignore', 'pipe', 'pipe'],
+  // Own process group, so stop() can end npx, wrangler and workerd together.
+  detached: true,
 })
 let wranglerLog = ''
 wrangler.stdout.on('data', (d) => (wranglerLog += d))
@@ -75,7 +77,12 @@ async function waitForServer(timeoutMs = 90_000) {
 }
 
 const stop = () => {
-  if (!wrangler.killed) wrangler.kill('SIGTERM')
+  if (wrangler.killed || wrangler.exitCode !== null) return
+  try {
+    process.kill(-wrangler.pid, 'SIGTERM') // the whole group: npx, wrangler and workerd
+  } catch {
+    wrangler.kill('SIGTERM')
+  }
 }
 
 async function main() {

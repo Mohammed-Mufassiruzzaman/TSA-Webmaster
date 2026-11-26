@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'r
 import ActivityPanel from '@/components/ui/ActivityPanel'
 import Button from '@/components/ui/Button'
 
-// Port of legacy cite.js and the citeBuilder form in legacy/src/pages/ethics.mjs.
+// Ported from cite.js in the first, hand-coded version of this site and its citation form.
 // Formats follow the MLA Style Center (2023) and APA Style (2023) guidance.
 // Nothing typed here leaves the browser.
 
@@ -84,7 +84,7 @@ function OutputRow({ title, children }: { title: string; children: ReactNode }) 
     <div className="rounded-[12px] border border-line bg-surface p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-[15px] font-semibold text-fg">{title}</h3>
-        <Button variant="ghost" size="sm" onClick={copy} className="relative min-w-[6.5rem] after:absolute after:-inset-1 after:content-['']">
+        <Button variant="ghost" size="sm" onClick={copy} className="relative min-w-[6.5rem] after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']">
           {label}
         </Button>
       </div>

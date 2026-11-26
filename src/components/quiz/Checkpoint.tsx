@@ -21,7 +21,7 @@ interface Result {
   perfect: boolean
 }
 
-// Port of legacy quiz.js (checkpointQuiz). Six questions are graded together.
+// Ported from quiz.js in the first, hand-coded version of this site (checkpointQuiz). Six questions are graded together.
 // Four or more right passes. A perfect run earns the Perfect Score pin (store).
 export function Checkpoint({ moduleId, questions }: CheckpointProps) {
   const reduce = useReducedMotion()
@@ -63,7 +63,7 @@ export function Checkpoint({ moduleId, questions }: CheckpointProps) {
     return () => controls.stop()
   }, [result, reduce])
 
-  // Move focus to the result, as the legacy site did.
+  // Move focus to the result, as the first version of the site did.
   useEffect(() => {
     if (!result) return
     resultRef.current?.focus({ preventScroll: true })

@@ -19,8 +19,8 @@ export interface LabelLabProps {
 const W = 480
 const H = 340
 const PAD = 34
-// Hit radius of each point, in viewBox units. About 27px across on screen at 390px wide.
-const HIT_R = 18
+// Hit radius of each point, in viewBox units: about 32px across at 390px wide and 25px at 320px.
+const HIT_R = 24
 
 // Forty seeded songs. The same list for every visitor.
 const SONGS = makeSongs()

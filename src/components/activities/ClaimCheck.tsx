@@ -22,7 +22,7 @@ interface Grade {
   perfect: boolean
 }
 
-// Port of legacy claim-check.js. The learner flags the invented claims. Each
+// Ported from claim-check.js in the first, hand-coded version of this site. The learner flags the invented claims. Each
 // claim gets a verdict note. A perfect run earns the Sharp Eye pin.
 export function ClaimCheck({ lessonKey, title, hint, data }: ClaimCheckProps) {
   const reduce = useReducedMotion()
@@ -56,7 +56,7 @@ export function ClaimCheck({ lessonKey, title, hint, data }: ClaimCheckProps) {
     setGrade(null)
   }
 
-  // Verdict wording from legacy claim-check.js.
+  // Verdict wording from the first version of the site.
   const lead = (fake: boolean, flagged: boolean) =>
     fake
       ? flagged

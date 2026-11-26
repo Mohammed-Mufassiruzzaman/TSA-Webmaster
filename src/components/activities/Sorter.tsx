@@ -26,7 +26,7 @@ interface Result {
   ok: boolean
 }
 
-// Port of legacy sorter.js. One card at a time on a deck. Choosing a bin shows
+// Ported from sorter.js in the first, hand-coded version of this site. One card at a time on a deck. Choosing a bin shows
 // the feedback. Next sends the card toward the bin side that was picked and
 // brings up the next card. The summary completes the activity and awards the
 // pin when the misses are within badgeMaxMiss.

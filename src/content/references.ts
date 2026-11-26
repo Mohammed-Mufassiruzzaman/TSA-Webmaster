@@ -1,6 +1,6 @@
 // Sources data. Citations are split into plain text and italic parts, so no HTML
 // is ever parsed. Links are stored without a scheme and built as https in the page.
-// Content comes from legacy/src/pages/sources.mjs, updated for the rebuild.
+// Content carried over from the first version of the site, updated for the rebuild.
 
 export type CitePart = string | { em: string }
 

@@ -79,7 +79,7 @@ export default function Header() {
       <div className="mx-auto flex h-full w-full max-w-[1200px] items-center gap-2.5 px-[max(16px,4vw)] sm:gap-4">
         <Link
           to="/"
-          className="relative flex items-center gap-2 text-[16px] font-semibold tracking-[-0.03em] text-fg after:absolute after:-inset-2.5 after:content-['']"
+          className="relative flex items-center gap-2 text-[16px] font-semibold tracking-[-0.03em] text-fg after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-['']"
         >
           <Logo />
           <span>Unboxed</span>
@@ -117,7 +117,7 @@ export default function Header() {
           ref={chipScope}
           to="/progress"
           data-xp-chip
-          className="relative ml-auto flex items-center gap-3 rounded-full border border-line bg-surface/80 py-1.5 pr-3 pl-3 text-[12px] text-fg transition-colors duration-200 hover-fine:border-line-2 sm:text-[13px] md:ml-0 after:absolute after:-inset-1.5 after:content-['']"
+          className="relative ml-auto flex items-center gap-3 rounded-full border border-line bg-surface/80 py-1.5 pr-3 pl-3 text-[12px] text-fg transition-colors duration-200 hover-fine:border-line-2 sm:text-[13px] md:ml-0 after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']"
         >
           <span className="font-mono tabular-nums whitespace-nowrap">
             Level {level.level} · {progress.xp} XP
@@ -135,7 +135,7 @@ export default function Header() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="relative flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-line-2 px-2.5 text-[13px] text-fg transition-transform duration-150 ease-out active:scale-[0.97] md:hidden after:absolute after:-inset-1 after:content-['']"
+          className="relative flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-line-2 px-2.5 text-[13px] text-fg transition-transform duration-150 ease-out active:scale-[0.97] md:hidden after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']"
         >
           {open ? <X size={16} strokeWidth={1.75} aria-hidden="true" /> : <Menu size={16} strokeWidth={1.75} aria-hidden="true" />}
           {open ? 'Close' : 'Menu'}

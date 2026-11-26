@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 export const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1]
 export const LETTERS = ['a', 'b', 'c', 'd'] as const
 
-// The step after this one in the course order (legacy shell.mjs quickCheck rules).
+// The step after this one in the course order (same rules as the first version of the site).
 export function nextStepAfter(key: string): Step | undefined {
   const i = STEPS.findIndex((s) => s.key === key)
   return STEPS[i + 1]

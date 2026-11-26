@@ -11,7 +11,7 @@ import { CHECKPOINT_XP, HUE_BAR, HUE_TEXT, LESSON_XP, STATUS_LABEL, stepState, t
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 
-// One lesson summary per id, from the legacy lesson index.
+// One lesson summary per id, from the first version of the site.
 const SUMMARY: Record<string, string> = {
   'what-is-ai': 'A plain definition, four terms people mix up, and a sorting game.',
   'how-machines-learn': 'Data, labels and training. Teach a small model by labelling songs.',
@@ -108,7 +108,7 @@ export default function ModuleSection({ module, state }: { module: Module; state
             <span>
               {progress.done} of {progress.total} done
             </span>
-            <span className="text-fg-3">{Math.round(fraction * 100)}%</span>
+            <span className="text-fg-2">{Math.round(fraction * 100)}%</span>
           </div>
           <div
             role="progressbar"

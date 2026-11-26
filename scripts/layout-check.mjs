@@ -126,14 +126,40 @@ function auditPage(mobile) {
     }
   }
 
-  // 4. Tap targets under 44px tall at 390 (interactive controls outside running text)
-  if (mobile) {
-    for (const el of document.body.querySelectorAll('a[href],button,input,select,textarea,[role="button"],[role="link"]')) {
-      if (!visible(el) || el.closest('p,li,td,dd,figcaption') && el.tagName === 'A') continue
-      if (el.closest('.sr-only') || el.matches('input[type="radio"],input[type="checkbox"]')) continue
-      const r = el.getBoundingClientRect()
-      if (r.width === 0 || r.height === 0) continue
-      if (r.height < 44 || r.width < 44) out.tapTargets.push(`${sel(el)} ${Math.round(r.width)}x${Math.round(r.height)}`)
+  // 4. Tap targets. The hit area is the element's box plus any absolutely positioned ::before/::after
+  // that extends it (a transparent hit area, not visible). Every control needs 24px, at every width.
+  // The main controls (header, home module links, module step tiles, activity buttons) need 44px at 390.
+  // Inline links in running text are exempt, and so are native range sliders at the 44px rule.
+  const MAIN_44 = 'header a[href], header button, section[aria-labelledby="modules-title"] a[href], #modules a[href], [data-activity="cite"] button'
+  const hitRect = (el) => {
+    const r = el.getBoundingClientRect()
+    let left = r.left, top = r.top, right = r.right, bottom = r.bottom
+    for (const pseudo of ['::before', '::after']) {
+      const cs = getComputedStyle(el, pseudo)
+      if (cs.position !== 'absolute' || cs.content === 'none' || cs.content === 'normal') continue
+      const px = (v) => (v === 'auto' ? null : parseFloat(v))
+      const t = px(cs.top), b = px(cs.bottom), l = px(cs.left), rt = px(cs.right)
+      if (t === null && b === null) continue
+      const pt = t === null ? top : r.top + t
+      const pb = b === null ? bottom : r.bottom - b
+      const pl = l === null ? left : r.left + l
+      const pr = rt === null ? right : r.right - rt
+      top = Math.min(top, pt); bottom = Math.max(bottom, pb)
+      left = Math.min(left, pl); right = Math.max(right, pr)
+    }
+    return { width: right - left, height: bottom - top }
+  }
+  for (const el of document.body.querySelectorAll('a[href],button,input,select,textarea,[role="button"],[role="link"]')) {
+    // Inline links inside text are exempt (WCAG 2.5.8 inline exception): the glossary terms and running-text links.
+    if (!visible(el) || el.tagName === 'A' && getComputedStyle(el).display === 'inline') continue
+    if (el.closest('.sr-only') || el.matches('input[type="radio"],input[type="checkbox"]')) continue
+    const r = el.getBoundingClientRect()
+    if (r.width === 0 || r.height === 0) continue
+    const hit = hitRect(el)
+    const need = mobile && el.matches(MAIN_44) ? 44 : 24
+    if (hit.height < need || hit.width < need) {
+      // The 24px rule applies everywhere. The 44px rule applies only to the main controls at 390.
+      if (need === 24 || el.matches(MAIN_44)) out.tapTargets.push(`${sel(el)} ${Math.round(hit.width)}x${Math.round(hit.height)} (need ${need})`)
     }
   }
 
@@ -187,7 +213,10 @@ async function main() {
       try {
         const response = await loadAndReveal(page, route)
         if (route === '/nope') {
-          if (response?.status() !== 404) issues.push({ tag, kind: 'not-found', detail: `expected 404, got ${response?.status()}` })
+          // vite preview falls back to index.html with status 200. The Worker (serve-check.mjs) sends the real 404.
+          // Here the rendered not-found page is the check.
+          const shownNotFound = await page.getByRole('heading', { name: 'Nothing in this box' }).count()
+          if (response?.status() !== 404 && !shownNotFound) issues.push({ tag, kind: 'not-found', detail: `expected 404, got ${response?.status()}` })
         } else if (!response || response.status() >= 400) {
           issues.push({ tag, kind: 'load', detail: `HTTP ${response?.status()}` })
         }

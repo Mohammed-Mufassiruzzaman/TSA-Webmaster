@@ -1,6 +1,6 @@
 // Next-word predictor: a small bigram model. It counts which word follows which
 // in the practice sentences below, then turns those counts into probabilities.
-// Port of legacy/site/assets/js/activities/next-word.js (same corpus, same math).
+// Ported from next-word.js in the first, hand-coded version of this site (same corpus, same math).
 
 export const END = '.'
 export const SEEDS = ['the', 'my', 'every'] as const

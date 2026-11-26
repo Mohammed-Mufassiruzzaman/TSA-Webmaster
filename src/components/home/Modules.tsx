@@ -47,7 +47,7 @@ export default function Modules() {
         </p>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+      <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
         {MODULES.map((mod, index) => (
           <motion.div
             key={mod.id}
@@ -60,7 +60,7 @@ export default function Modules() {
             <SpotlightCard
               spotlightColor={SPOTLIGHT[mod.hue]}
               spotlightSize={420}
-              className="flex h-full flex-col border border-line bg-surface p-7 transition-[translate,border-color] duration-250 ease-out hover-fine:-translate-y-1.5 hover-fine:border-line-2 md:min-h-[560px] md:p-8"
+              className="flex h-full flex-col border border-line bg-surface p-7 transition-[translate,border-color] duration-250 ease-out hover-fine:-translate-y-1.5 hover-fine:border-line-2 lg:min-h-[560px] md:p-8"
             >
               <div className="flex h-[150px] items-center justify-center">
                 <ModuleGlyph id={mod.id} className="w-[220px]" />
@@ -99,7 +99,7 @@ export default function Modules() {
 
               <Link
                 to={`/learn#${mod.id}`}
-                className={`relative mt-4 inline-flex items-center gap-2 text-[15px] font-medium ${TEXT[mod.hue]} hover-fine:underline underline-offset-4 after:absolute after:-inset-x-2 after:-inset-y-3 after:content-['']`}
+                className={`relative mt-4 inline-flex items-center gap-2 text-[15px] font-medium ${TEXT[mod.hue]} hover-fine:underline underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-3 after:content-['']`}
               >
                 3 lessons and a checkpoint
                 <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />

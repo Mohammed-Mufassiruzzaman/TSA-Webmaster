@@ -1,4 +1,4 @@
-// Glossary terms. Port of legacy/src/pages/glossary.mjs (34 terms).
+// Glossary terms. Ported from the first, hand-coded version of this site (34 terms).
 // Each term links to the lesson that explains it.
 
 import { findStep, type ModuleId } from '@/lib/course'

@@ -1,5 +1,5 @@
 // Course map: every module, lesson, level and pin on the site.
-// Port of legacy/site/assets/js/course.js. The structure lives in one place.
+// Ported from course.js in the first, hand-coded version of this site. The structure lives in one place.
 
 export type ModuleId = 'foundations' | 'toolkit' | 'ethics'
 export type Hue = 'm1' | 'm2' | 'm3'

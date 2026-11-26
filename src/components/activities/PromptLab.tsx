@@ -15,7 +15,7 @@ export interface PromptLabProps {
   data: PromptLabData
 }
 
-// Same labels as legacy prompt-lab.js, indexed by how many parts are on.
+// Same labels as the first version of the site, indexed by how many parts are on.
 const LABELS = ['Vague', 'Thin', 'Getting there', 'Solid', 'Solid', 'Strong', 'Full strength']
 
 // Each character fades in, 12ms apart, capped at 400ms for the whole part.
@@ -46,7 +46,7 @@ function TypedPart({ text }: { text: string }) {
   )
 }
 
-// Port of legacy prompt-lab.js. Ingredients switch on and off. The sample reply
+// Ported from prompt-lab.js in the first, hand-coded version of this site. Ingredients switch on and off. The sample reply
 // is written by us, not generated, and changes with how many are on. Full
 // strength completes the activity and awards the Prompt Smith pin.
 export function PromptLab({ lessonKey, title, hint, data }: PromptLabProps) {
