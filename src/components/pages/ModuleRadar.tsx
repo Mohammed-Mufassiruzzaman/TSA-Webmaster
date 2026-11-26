@@ -17,7 +17,7 @@ function radarOption(values: number[]): EChartsCoreOption {
     radar: {
       indicator: axes,
       shape: 'polygon',
-      radius: '66%',
+      radius: '58%',
       splitNumber: 4,
       axisName: { color: chartColors.fg2, fontFamily: mono, fontSize: 12 },
       axisLine: { lineStyle: { color: chartColors.line2 } },
@@ -104,8 +104,8 @@ export default function ModuleRadar({ state }: { state: ProgressState }) {
       <h2 id="modules-title" className="text-[20px] font-semibold tracking-[-0.02em] text-fg">
         Module completion
       </h2>
-      <div className="mt-4 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <EChart option={option} height={240} ariaLabel={`Radar chart: steps done per module, ${values.join(', ')} of 4`} />
+      <div className="mt-4 grid items-center gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <EChart option={option} height={280} ariaLabel={`Radar chart: steps done per module, ${values.join(', ')} of 4`} />
         <div className="grid gap-5">
           {MODULES.map((m) => (
             <ModuleRow key={m.id} module={m} state={state} />

@@ -104,7 +104,7 @@ export default function StepRail({ mod, steps, currentKey }: Props) {
                 to={item.step.url}
                 aria-current={item.state === 'current' ? 'step' : undefined}
                 className={cn(
-                  'flex items-center gap-2.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-[14px] transition-colors duration-200',
+                  'relative flex items-center gap-2.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-[14px] transition-colors duration-200',
                   item.state === 'current' ? 'border-line-2 bg-surface-2 text-fg' : 'border-line text-fg-2 hover-fine:text-fg',
                 )}
               >

@@ -24,7 +24,7 @@ export default function Hero() {
   const reduce = useReducedMotion()
 
   return (
-    <section className="relative isolate">
+    <section className="relative isolate overflow-x-clip">
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
         {reduce ? null : (
           <LightRays
