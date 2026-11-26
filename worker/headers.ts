@@ -38,7 +38,6 @@ export const CONTENT_SECURITY_POLICY = [
 // Every permission the site does not use is denied. fullscreen is allowed for the page itself.
 const DENIED_FEATURES = [
   'accelerometer',
-  'bluetooth',
   'browsing-topics',
   'camera',
   'display-capture',

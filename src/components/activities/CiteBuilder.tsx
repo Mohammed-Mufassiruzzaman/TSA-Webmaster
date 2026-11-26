@@ -46,7 +46,7 @@ const START: Values = {
   version: '',
   date: todayIso(),
   prompt: 'Explain the causes of the Dust Bowl in simple terms',
-  url: 'chatgpt.com',
+  url: 'https://chatgpt.com',
 }
 
 // One output row. The copy button reads the row's own text, so what is copied

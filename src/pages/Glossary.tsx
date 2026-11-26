@@ -12,7 +12,8 @@ const KNOWN = new Set(GLOSSARY.map((t) => t.id))
 
 // The term named in the URL hash, if it is a real term.
 const hashTerm = (hash: string): string | null => {
-  const id = decodeURIComponent(hash.slice(1))
+  let id = hash.slice(1)
+  try { id = decodeURIComponent(id) } catch { /* malformed escape: keep the raw text */ }
   return KNOWN.has(id) ? id : null
 }
 

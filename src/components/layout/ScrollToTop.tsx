@@ -6,7 +6,8 @@ export default function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) {
-      const id = decodeURIComponent(hash.slice(1))
+      let id = hash.slice(1)
+      try { id = decodeURIComponent(id) } catch { /* malformed escape: keep the raw text */ }
       const frame = requestAnimationFrame(() => {
         document.getElementById(id)?.scrollIntoView({ block: 'start' })
       })

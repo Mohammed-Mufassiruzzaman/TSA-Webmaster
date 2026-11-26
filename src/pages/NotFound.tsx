@@ -24,7 +24,7 @@ export default function NotFound() {
   return (
     <Section className="flex min-h-[calc(100dvh-4rem)] items-center py-24 md:py-32">
       <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-        <div aria-hidden={reduce ? undefined : true} className="flex justify-center">
+        <div aria-hidden={reduce ? undefined : true} className="flex max-w-full justify-center overflow-x-clip">
           {reduce ? (
             <p className="text-[clamp(6rem,22vw,14rem)] leading-none font-semibold tracking-[-0.06em] text-fg">404</p>
           ) : (

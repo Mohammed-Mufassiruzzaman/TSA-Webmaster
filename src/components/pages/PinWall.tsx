@@ -23,7 +23,7 @@ export default function PinWall({ state }: { state: ProgressState }) {
             <li
               key={badge.id}
               className={cn(
-                'flex flex-col items-center gap-3 rounded-[16px] border p-4 text-center transition-[transform,border-color,background-color] duration-200 ease-out hover-fine:-translate-y-1 hover-fine:rotate-[-2deg] md:p-5',
+                'flex min-w-0 flex-col items-center gap-3 rounded-[16px] border p-4 text-center transition-[transform,border-color,background-color] duration-200 ease-out hover-fine:-translate-y-1 hover-fine:rotate-[-2deg] md:p-5',
                 isEarned ? 'border-line-2 bg-surface-2/70' : 'border-line bg-transparent',
               )}
             >
@@ -36,7 +36,7 @@ export default function PinWall({ state }: { state: ProgressState }) {
                 <PinBadge id={badge.id} earned={isEarned} size={56} />
               </span>
               <span className="min-w-0">
-                <span className={cn('block text-[14px] font-medium', isEarned ? 'text-fg' : 'text-fg-2')}>
+                <span className={cn('block text-[13px] font-medium break-words sm:text-[14px]', isEarned ? 'text-fg' : 'text-fg-2')}>
                   {badge.name}
                 </span>
                 <span className="mt-1 block text-[13px] leading-snug text-fg-3">{badge.how}</span>

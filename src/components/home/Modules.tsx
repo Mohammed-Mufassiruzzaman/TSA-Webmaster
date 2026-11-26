@@ -67,9 +67,11 @@ export default function Modules() {
               </div>
 
               <p className={`mt-7 font-mono text-[13px] ${TEXT[mod.hue]}`}>{String(mod.n).padStart(2, '0')}</p>
-              <h3 className="mt-2 text-[2.75rem] leading-[1] font-semibold tracking-[-0.035em] text-fg">
-                {mod.title}
-              </h3>
+              <div className="@container mt-2">
+                <h3 className="text-[clamp(1.5rem,17cqi,2.75rem)] leading-[1] font-semibold tracking-[-0.035em] whitespace-nowrap text-fg">
+                  {mod.title}
+                </h3>
+              </div>
               <p className="mt-3 text-[17px] text-fg">{mod.tagline}</p>
               <p className="mt-4 text-[16px] leading-[1.6] text-fg-2">{BLURB[mod.id]}</p>
 
