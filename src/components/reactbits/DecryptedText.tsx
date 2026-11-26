@@ -1,4 +1,4 @@
-// Adapted from reactbits (https://reactbits.dev/r/DecryptedText-TS-TW.json), MIT. Restyled for Unboxed.
+// Adapted from React Bits (reactbits.dev), MIT + Commons Clause. Restyled for Unboxed.
 import {
   useEffect,
   useLayoutEffect,

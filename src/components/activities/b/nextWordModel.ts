@@ -42,7 +42,7 @@ export interface Choice {
   p: number
 }
 
-// Count every pair of neighbouring words. Pairs that start at a full stop are skipped.
+// Count every pair of neighboring words. Pairs that start at a full stop are skipped.
 function buildModel(): Model {
   const words = CORPUS.trim().split(/\s+/)
   const table: Model = new Map()

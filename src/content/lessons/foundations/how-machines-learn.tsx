@@ -4,7 +4,7 @@ import { LabelLab } from '@/components/activities'
 import { QuickCheck } from '@/components/quiz'
 import type { LessonDef } from '@/content/types'
 
-const description = "How training works: data, labels and a model that adjusts itself. Includes a hands-on lab where you teach a small model by labelling songs."
+const description = "How training works: data, labels and a model that adjusts itself. Includes a hands-on lab where you teach a small model by labeling songs."
 
 const sources: LessonDef['sources'] = [
   { id: "ref-mlcc", label: "Google, Machine Learning Crash Course" },
@@ -45,7 +45,7 @@ function Body() {
             <tr>
               <th scope="row"><Term id={"supervised-learning"}>Supervised</Term></th>
               <td>From examples that come with the right answer.</td>
-              <td>Photos labelled \"cat\" or \"dog\"</td>
+              <td>Photos labeled \"cat\" or \"dog\"</td>
             </tr>
             <tr>
               <th scope="row"><Term id={"unsupervised-learning"}>Unsupervised</Term></th>
@@ -63,13 +63,13 @@ function Body() {
       <h2>Why models are tested on new examples</h2>
       <p>A model can memorize its training examples, score perfectly on them, and still fail on anything new. That failure is called <Term id={"overfitting"}>overfitting</Term>. To catch it, engineers hold some data back as a <Term id={"test-set"}>test set</Term>. The score on examples the model has never seen is the one that counts.</p>
       <h2>Bad data in, bad answers out</h2>
-      <p>A model cannot tell that an example is wrong. Mislabelled, missing or one-sided data gets learned as if it were true. You will see this happen in the lab below, and again in <Link to={"/learn/ethics/bias-and-fairness"}>the lesson on bias</Link>.</p>
+      <p>A model cannot tell that an example is wrong. Mislabeled, missing or one-sided data gets learned as if it were true. You will see this happen in the lab below, and again in <Link to={"/learn/ethics/bias-and-fairness"}>the lesson on bias</Link>.</p>
       <LabelLab
         lessonKey={"foundations/how-machines-learn"}
         title={"Teach a model your taste"}
         hint={"Each dot is a song, placed by tempo and energy. A listener likes some and skips others, but the model does not know which. Tap dots to label them and watch the model's guesses spread across the chart. Your goal is 90% of all 40 songs guessed right."}
       />
-      <p>The model in that lab never saw a rule such as \"likes fast, loud songs\". It only looked at the three nearest labelled songs and went with the majority. Real systems are far larger, and the idea is the same: examples in, pattern out.</p>
+      <p>The model in that lab never saw a rule such as \"likes fast, loud songs\". It only looked at the three nearest labeled songs and went with the majority. Real systems are far larger, and the idea is the same: examples in, pattern out.</p>
       <QuickCheck
         lessonKey={"foundations/how-machines-learn"}
         questions={[
@@ -86,7 +86,7 @@ function Body() {
             why: "A held-back test set shows how the model will do on new cases.",
           },
           {
-            text: "A model is trained on photos where most dogs are labelled \"cat\". What happens?",
+            text: "A model is trained on photos where most dogs are labeled \"cat\". What happens?",
             options: ["It notices the mistake and fixes the labels.", "It learns the wrong pattern.", "It refuses to train.", "It becomes more accurate."],
             answer: 1,
             why: "A model treats its labels as the truth, including the wrong ones.",

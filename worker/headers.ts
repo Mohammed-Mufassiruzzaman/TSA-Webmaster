@@ -1,6 +1,6 @@
 // Security headers and cache policy for every response the Worker sends.
 // Shared by worker/index.ts (production) and scripts/serve-check.mjs (local check),
-// so each header table is defined once. Source of truth: SPEC.md section 7.
+// so each header table is defined once.
 // This file imports nothing, so scripts/serve-check.mjs can load it directly.
 
 // Sonner injects one static <style> element at runtime (its __insertCSS call).

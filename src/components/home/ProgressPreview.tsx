@@ -78,7 +78,7 @@ export default function ProgressPreview() {
     }
   })
 
-  // The pins float gently, each one a little out of step with its neighbours.
+  // The pins float gently, each one a little out of step with its neighbors.
   useEffect(() => {
     const nodes = pinRefs.current.filter((node): node is HTMLSpanElement => Boolean(node))
     if (reduce || nodes.length === 0) return

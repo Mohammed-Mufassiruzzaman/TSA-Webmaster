@@ -26,7 +26,7 @@ const HIT_R = 24
 const SONGS = makeSongs()
 const TOTAL = SONGS.length
 
-// The decision map: a 24 x 16 grid of cells, each with its centre in 0 to 1 units.
+// The decision map: a 24 x 16 grid of cells, each with its center in 0 to 1 units.
 const CW = (W - PAD - 10) / COLS
 const CH = (H - PAD - 10) / ROWS
 const CELLS = Array.from({ length: COLS * ROWS }, (_, k) => {
@@ -50,7 +50,7 @@ interface HistoryPoint {
   y: number
 }
 
-// Labelling teaches a tiny k-nearest-neighbours model. Goal is 90% of songs guessed right.
+// Labeling teaches a tiny k-nearest-neighbors model. Goal is 90% of songs guessed right.
 export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
   const reduced = useReducedMotion()
   const progress = useProgress()
@@ -199,7 +199,7 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
   } else if (acc >= GOAL) {
     status = `Goal reached with ${known} labels. The model never saw the rule. It only saw your examples.`
   } else {
-    status = 'Keep labelling until the model gets 90% right. Dots near the border between blue and grey teach it the most.'
+    status = 'Keep labeling until the model gets 90% right. Dots near the border between blue and gray teach it the most.'
   }
 
   return (
@@ -294,8 +294,8 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
                 data-state={state}
                 aria-label={
                   label === null
-                    ? `Song ${i + 1}, not labelled. Press to label it.`
-                    : `Song ${i + 1}, labelled ${label ? 'like' : 'skip'}.`
+                    ? `Song ${i + 1}, not labeled. Press to label it.`
+                    : `Song ${i + 1}, labeled ${label ? 'like' : 'skip'}.`
                 }
                 aria-disabled={label !== null ? true : undefined}
                 onClick={onClick}
@@ -342,7 +342,7 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
             <span className="font-mono text-[28px] font-semibold tracking-[-0.02em] tabular-nums text-fg" data-lab-count>
               {known}
             </span>
-            <span className="text-[14px] text-fg-2">songs labelled by you</span>
+            <span className="text-[14px] text-fg-2">songs labeled by you</span>
           </div>
 
           <ul className="flex flex-col gap-2 text-[14px] text-fg-2">
@@ -352,11 +352,11 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
             </li>
             <li className="flex items-center gap-3">
               <span className="inline-block h-3 w-5 rounded-[4px] bg-fg/[0.06]" aria-hidden="true" />
-              Skip (grey area: the model guesses skip)
+              Skip (gray area: the model guesses skip)
             </li>
             <li className="flex items-center gap-3">
               <span className="inline-block h-3 w-3 rounded-full border border-fg-2" aria-hidden="true" />
-              Not labelled yet
+              Not labeled yet
             </li>
           </ul>
 

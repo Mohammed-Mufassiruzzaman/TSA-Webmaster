@@ -1,4 +1,4 @@
-// Label lab model: k-nearest-neighbours (k = 3) over 40 seeded songs.
+// Label lab model: k-nearest-neighbors (k = 3) over 40 seeded songs.
 
 export const K = 3
 export const GOAL = 0.9
@@ -33,7 +33,7 @@ export function makeSongs(): Song[] {
   return songs
 }
 
-// labels[i] is null (not labelled), true (like) or false (skip).
+// labels[i] is null (not labeled), true (like) or false (skip).
 export function predict(songs: Song[], labels: (boolean | null)[], x: number, y: number): boolean | null {
   const known: { d: number; label: boolean }[] = []
   songs.forEach((s, i) => {

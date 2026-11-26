@@ -11,7 +11,7 @@ const sources: LessonDef['sources'] = [
 function Body() {
   return (
     <>
-      <p className="lead">This is the last checkpoint. It covers the three Ethics lessons. Pass it with the other two and you have finished the course.</p>
+      <p className="lead">This is the last checkpoint, and it covers the three Ethics lessons. To unlock your certificate, pass this checkpoint and the checkpoints for the other two modules, and finish all nine lessons.</p>
       <Checkpoint
         moduleId={"ethics"}
         questions={[

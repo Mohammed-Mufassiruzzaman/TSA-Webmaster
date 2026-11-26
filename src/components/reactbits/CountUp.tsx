@@ -1,4 +1,4 @@
-// Adapted from reactbits (https://reactbits.dev/r/CountUp-TS-TW.json), MIT. Restyled for Unboxed.
+// Adapted from React Bits (reactbits.dev), MIT + Commons Clause. Restyled for Unboxed.
 import { animate, cubicBezier, useInView } from 'motion/react';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 

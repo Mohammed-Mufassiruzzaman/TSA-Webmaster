@@ -1,4 +1,4 @@
-// Adapted from reactbits (https://reactbits.dev/r/Threads-TS-TW.json), MIT. Restyled for Unboxed.
+// Adapted from React Bits (reactbits.dev), MIT + Commons Clause. Restyled for Unboxed.
 import { useEffect, useRef, type HTMLAttributes } from 'react';
 
 export interface ThreadsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color'> {

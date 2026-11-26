@@ -34,7 +34,7 @@ const DIST = join(ROOT, 'dist')
 const PORT = 8787
 const BASE = `http://127.0.0.1:${PORT}`
 const ORIGIN = BASE
-const SHOTS = '/tmp/claude-0/-home-user-TSA-Webmaster/bcf93008-6f22-59dd-bd22-70670b10d2bf/scratchpad/agents/gate'
+const SHOTS = process.env.SHOTS_DIR || join(ROOT, '.wrangler', 'check-shots') // git-ignored
 
 // Cloudflare's public test keys. The widget and the test secret always pass.
 const TEST_SITE_KEY = '1x00000000000000000000AA'

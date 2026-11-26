@@ -64,7 +64,7 @@ export const DESIGN_REFERENCES: readonly Reference[] = [
   { id: "ref-lucide", cite: ["Lucide. (n.d.). ",{"em":"Lucide"}," [Open source icon library]. ISC License."], link: "lucide.dev", usedIn: ["Icons"] },
   { id: "ref-cfpages", cite: ["Cloudflare. (n.d.). ",{"em":"Cloudflare Pages Functions"}," [Developer documentation]."], link: "developers.cloudflare.com/pages/functions/", usedIn: ["Hosting and the security check"] },
   { id: "ref-turnstile", cite: ["Cloudflare. (n.d.). ",{"em":"Cloudflare Turnstile"}," [Developer documentation]."], link: "developers.cloudflare.com/turnstile/", usedIn: ["Human check on first visit"] },
-  { id: "ref-cfaudit", cite: ["Cloudflare. (n.d.). ",{"em":"Security audit guide"}," [Guidance for AI coding tools]."], link: "github.com/cloudflare/security-audit-skill", usedIn: ["Security review"] },
+  { id: "ref-cfaudit", cite: ["Cloudflare. (n.d.). ",{"em":"Security audit guide"}," [Security review checklist]."], link: "github.com/cloudflare/security-audit-skill", usedIn: ["Security review"] },
   { id: "ref-owasp", cite: ["OWASP Foundation. (n.d.). ",{"em":"Secure Headers Project"},"."], link: "owasp.org/www-project-secure-headers/", usedIn: ["Security headers"] },
 ]
 

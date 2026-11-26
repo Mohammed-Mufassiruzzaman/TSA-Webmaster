@@ -14,7 +14,7 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const
 // One short summary per lesson id, shown under the lesson title.
 const SUMMARY: Record<string, string> = {
   'what-is-ai': 'A plain definition, four terms people mix up, and a sorting game.',
-  'how-machines-learn': 'Data, labels and training. Teach a small model by labelling songs.',
+  'how-machines-learn': 'Data, labels and training. Teach a small model by labeling songs.',
   'language-models': 'Tokens, probability and hallucinations. Run a tiny language model.',
   'ai-tools': 'Six kinds of AI tools, and how to match one to the job.',
   prompting: 'Six ingredients of a strong prompt, with a lab to try them.',

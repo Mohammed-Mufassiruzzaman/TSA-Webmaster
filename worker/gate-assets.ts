@@ -45,10 +45,12 @@ h1 {
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 .lead, .note {
   margin: 0 0 28px;
   color: var(--muted);
+  text-wrap: pretty;
 }
 .note { margin: 16px 0 0; font-size: 15px; }
 .widget { min-height: 65px; }

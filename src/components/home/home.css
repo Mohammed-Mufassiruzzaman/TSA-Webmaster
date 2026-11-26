@@ -60,7 +60,7 @@
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
 
-/* Module glyph parts: scale from their own centre or base, not the SVG origin. */
+/* Module glyph parts: scale from their own center or base, not the SVG origin. */
 .glyph-dot,
 .glyph-part {
   transform-box: fill-box;
@@ -84,7 +84,7 @@
     animation: none;
   }
 
-  /* Still marquee: show the first copy of each row, centred and wrapped. */
+  /* Still marquee: show the first copy of each row, centered and wrapped. */
   .home-marquee > div:not(:first-child) {
     display: none;
   }

@@ -1,4 +1,4 @@
-// Adapted from reactbits (https://reactbits.dev/r/FuzzyText-TS-TW.json), MIT. Restyled for Unboxed.
+// Adapted from React Bits (reactbits.dev), MIT + Commons Clause. Restyled for Unboxed.
 import React, { useEffect, useRef } from 'react';
 
 const INTRO_PEAK = 2;

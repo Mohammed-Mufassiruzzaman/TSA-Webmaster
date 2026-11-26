@@ -1,4 +1,4 @@
-// Adapted from reactbits (https://reactbits.dev/r/BorderGlow-TS-TW.json), MIT. Restyled for Unboxed.
+// Adapted from React Bits (reactbits.dev), MIT + Commons Clause. Restyled for Unboxed.
 import { useRef, useCallback, useState, useEffect, type ReactNode } from 'react';
 
 interface BorderGlowProps {

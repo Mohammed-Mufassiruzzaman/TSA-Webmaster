@@ -19,15 +19,15 @@ const SECURITY: { icon: typeof ShieldCheck; title: string; text: string }[] = [
   {
     icon: ShieldCheck,
     title: 'Strict Content Security Policy',
-    text: "Scripts, styles, fonts and images load only from this site, plus Cloudflare's check on the first visit.",
+    text: 'Scripts, styles, fonts and images load only from this site. The one exception is the human check page, which loads Cloudflare Turnstile.',
   },
   { icon: Code2, title: 'Trusted Types', text: 'The browser refuses to turn plain text into code, so injected scripts cannot run.' },
   { icon: Lock, title: 'HTTPS only, with HSTS', text: 'Every visit is encrypted, and browsers are told to refuse plain HTTP.' },
   { icon: Layers, title: 'Cannot be framed', text: 'No other site can place Unboxed inside its own page.' },
   {
     icon: ScanFace,
-    title: 'Human check on first visit',
-    text: "Cloudflare Turnstile keeps bots out before the course loads. The check page loads Cloudflare's script. You then get one cookie, valid for 12 hours, that holds an expiry time and a signature and nothing about you.",
+    title: 'Human check before the course',
+    text: "Cloudflare Turnstile keeps bots out before the course loads. To run the check, Turnstile receives the visitor's browser signals and IP address, and nothing else about the visitor is sent anywhere. The pass is one cookie, valid for 12 hours. It holds an expiry time and a signature and nothing about you.",
   },
   {
     icon: EyeOff,
@@ -238,6 +238,17 @@ export default function Sources() {
           </P>
 
           <P>The team is responsible for everything published here.</P>
+
+          <H3>How the content was checked</H3>
+          <ul className="list-disc space-y-2 pl-5 text-fg-2">
+            <li>Statistics and claims were compared with the sources cited on this page.</li>
+            <li>
+              Every page was tested in a browser at phone and desktop widths. An automated run also went through every
+              lesson.
+            </li>
+            <li>An automated scan blocks unsafe code patterns.</li>
+            <li>The security of the site was reviewed against Cloudflare's security audit guide.</li>
+          </ul>
         </Block>
       </Section>
     </>

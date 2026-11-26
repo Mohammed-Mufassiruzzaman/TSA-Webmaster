@@ -1,4 +1,4 @@
-// Adapted from reactbits (https://reactbits.dev/r/GlareHover-TS-TW.json), MIT. Restyled for Unboxed.
+// Adapted from React Bits (reactbits.dev), MIT + Commons Clause. Restyled for Unboxed.
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
 type Variant = 'streak' | 'twin' | 'sheen';

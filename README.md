@@ -63,7 +63,7 @@ Use Node.js 22.12 or newer.
 ```bash
 npm ci                          # install exact versions from package-lock.json
 npm run dev                     # local development server
-npm run build                   # type check, then build the site into dist/
+npm run build                   # type check, build the site with Vite, then bundle the Worker into dist/_worker.js
 npm run typecheck               # type check the app and the Worker
 npm run check:security          # scan src/ and index.html for unsafe code patterns
 npm run test:e2e                # browser tests of every route, activity and quiz
@@ -79,7 +79,8 @@ the resources and AI reflection runs past four pages.
 
 The site is hosted on Cloudflare Pages as the project `unboxed-ai`, at https://unboxed-ai.pages.dev.
 Cloudflare's GitHub integration builds it with `npm run build` and publishes the `dist/` folder.
-`dist/_worker.js` is the security Worker. `scripts/build-worker.mjs` builds it from `worker/`.
+`dist/_worker.js` is the security Worker. `scripts/build-worker.mjs` bundles `worker/index.ts` into it with esbuild, as one
+unminified ES module with no source map. `npm run build` runs it after the Vite build.
 
 Pushes to `main` deploy production. Other branches get preview deployments. The `redesign`
 branch previews are at https://redesign.unboxed-ai.pages.dev.
@@ -87,10 +88,12 @@ branch previews are at https://redesign.unboxed-ai.pages.dev.
 ## Security
 
 The site has no accounts, no analytics, no trackers, and no ads. Visitors pass a human check
-by Cloudflare Turnstile on their first visit. That check sets one cookie, which keeps them from
-being asked again for 12 hours. After the check, the course loads nothing from other sites.
-The Worker sends a strict Content Security Policy with Trusted Types, HSTS, and frame and
-referrer controls. The full summary, the findings, and the commands to re-check them are in
+by Cloudflare Turnstile before the course loads. A pass sets one cookie, `__Host-unboxed_pass`,
+which lasts 12 hours, so the visitor is not asked again in that time. To run the check, Turnstile
+receives the visitor's browser signals and IP address. Nothing else about the visitor is sent
+anywhere. After the check, the course loads nothing from other sites. The Worker sends a strict
+Content Security Policy with Trusted Types, HSTS, and frame and referrer controls. The check
+page itself uses `Referrer-Policy: same-origin`, so its form post carries the site's origin. The full summary, the findings, and the commands to re-check them are in
 [`docs/SECURITY.md`](docs/SECURITY.md).
 
 ## Privacy and saved progress
@@ -98,8 +101,10 @@ referrer controls. The full summary, the findings, and the commands to re-check 
 Progress is stored only in the visitor's own browser, in `localStorage` under the key
 `unboxed:progress:v1`. Nothing you type is sent anywhere. Clearing site data resets progress.
 
-The human check sets one cookie, `__Host-unboxed_pass`, after a visitor passes it. The cookie
-holds an expiry time and a signature, and nothing about the visitor.
+The human check sets one cookie, `__Host-unboxed_pass`, after a visitor passes it. It is HttpOnly,
+Secure and SameSite=Lax, and it expires after 12 hours. The cookie holds an expiry time and a
+signature, and nothing about the visitor. To run the check, Cloudflare Turnstile receives the
+visitor's browser signals and IP address; nothing else about the visitor is sent anywhere.
 
 ## AI use
 
