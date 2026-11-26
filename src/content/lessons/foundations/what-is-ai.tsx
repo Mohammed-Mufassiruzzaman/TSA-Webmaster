@@ -19,7 +19,7 @@ function Body() {
       <p className="lead">You have used AI today, probably before breakfast. It filtered your inbox, lined up the next video and guessed the word you were about to type. None of that is magic, and none of it thinks the way you do.</p>
       <h2>A working definition</h2>
       <p><Term id={"artificial-intelligence"}>Artificial intelligence</Term> (AI) is software that performs tasks we usually connect with human thinking: recognizing a face, translating a sentence, predicting what comes next. The name dates from 1955, when computer scientist John McCarthy and three colleagues proposed a summer research workshop at Dartmouth College.</p>
-      <p>What separates most modern AI from ordinary software is where the rules come from. In a regular program, a person writes every rule. In <Term id={"machine-learning"}>machine learning</Term>, the program works out its own rules by studying examples. Arthur Samuel made the phrase popular in 1959 with a program that got better at checkers the more games it played.</p>
+      <p>Most modern AI differs from ordinary software in where its rules come from. In a regular program, a person writes every rule. In <Term id={"machine-learning"}>machine learning</Term>, the program works out its own rules by studying examples. Arthur Samuel made the phrase popular in 1959 with a program that got better at checkers the more games it played.</p>
       <Note title={"One question sorts almost everything"}>
         <p>Did a person write the rule, or did the software learn it from data? A calculator follows rules a person wrote. A spam filter learned from millions of emails that people marked as junk.</p>
       </Note>
@@ -143,7 +143,7 @@ function Body() {
             why: "Generative AI produces new content, such as text or images.",
           },
           {
-            text: "What does “narrow AI” mean?",
+            text: "What does \"narrow AI\" mean?",
             options: ["AI that only runs on small devices.", "AI built for one kind of task.", "AI that never makes mistakes.", "AI that only works with numbers."],
             answer: 1,
             why: "Narrow AI does one kind of job. Every AI system in use today is narrow.",

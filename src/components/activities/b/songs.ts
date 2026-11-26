@@ -1,5 +1,4 @@
 // Label lab model: k-nearest-neighbours (k = 3) over 40 seeded songs.
-// Ported from label-lab.js in the first, hand-coded version of this site. Same seed, same rule.
 
 export const K = 3
 export const GOAL = 0.9

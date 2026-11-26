@@ -1,6 +1,5 @@
 // Next-word predictor: a small bigram model. It counts which word follows which
 // in the practice sentences below, then turns those counts into probabilities.
-// Ported from next-word.js in the first, hand-coded version of this site (same corpus, same math).
 
 export const END = '.'
 export const SEEDS = ['the', 'my', 'every'] as const
@@ -43,7 +42,7 @@ export interface Choice {
   p: number
 }
 
-// Count every pair of neighbouring words. A sentence end starts fresh.
+// Count every pair of neighbouring words. Pairs that start at a full stop are skipped.
 function buildModel(): Model {
   const words = CORPUS.trim().split(/\s+/)
   const table: Model = new Map()

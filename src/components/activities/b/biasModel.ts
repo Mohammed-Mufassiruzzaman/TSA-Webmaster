@@ -1,5 +1,4 @@
 // Bias lab curve: a teaching model, not measured data.
-// Ported from bias-lab.js in the first, hand-coded version of this site.
 export const GOAL = 90
 
 // Accuracy rises quickly with the first recordings, then levels off.

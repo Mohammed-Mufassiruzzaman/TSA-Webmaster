@@ -15,7 +15,7 @@ export interface PromptLabProps {
   data: PromptLabData
 }
 
-// Same labels as the first version of the site, indexed by how many parts are on.
+// Strength labels, indexed by how many parts are on.
 const LABELS = ['Vague', 'Thin', 'Getting there', 'Solid', 'Solid', 'Strong', 'Full strength']
 
 // Each character fades in, 12ms apart, capped at 400ms for the whole part.
@@ -46,9 +46,9 @@ function TypedPart({ text }: { text: string }) {
   )
 }
 
-// Ported from prompt-lab.js in the first, hand-coded version of this site. Ingredients switch on and off. The sample reply
-// is written by us, not generated, and changes with how many are on. Full
-// strength completes the activity and awards the Prompt Smith pin.
+// Ingredients switch on and off. The sample reply is written in advance, not
+// generated, and changes with how many are on. Full strength completes the
+// activity and awards the Prompt Smith pin.
 export function PromptLab({ lessonKey, title, hint, data }: PromptLabProps) {
   const reduce = useReducedMotion()
   const progress = useProgress()
@@ -166,7 +166,7 @@ export function PromptLab({ lessonKey, title, hint, data }: PromptLabProps) {
           </div>
 
           <div className="rounded-[12px] border border-line bg-surface p-5">
-            <p className="text-[15px] font-semibold text-fg">Sample reply (written by us, no live AI)</p>
+            <p className="text-[15px] font-semibold text-fg">Sample reply (written in advance, not generated)</p>
             <div className="relative mt-3 min-h-[6.5rem]">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.p

@@ -40,7 +40,7 @@ export default function Modules() {
       <div className="max-w-[46rem]">
         <p className="font-mono text-[13px] tracking-[0.06em] text-fg-3 uppercase">The course</p>
         <h2 className="mt-4 text-[clamp(2.25rem,4.5vw,4rem)] leading-[1] font-semibold tracking-[-0.035em] text-fg">
-          Three modules. One box.
+          Three modules, one course.
         </h2>
         <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.65] text-fg-2 md:text-[18px]">
           Start anywhere. They build on each other, so most people go one, two, three.

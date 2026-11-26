@@ -1,4 +1,4 @@
-// Converted from the first, hand-coded version of this site. Maps each step key to its lesson.
+// Maps each step key to its lesson.
 import type { LessonDef } from '@/content/types'
 import { lesson as foundations_what_is_ai } from './foundations/what-is-ai'
 import { lesson as foundations_how_machines_learn } from './foundations/how-machines-learn'

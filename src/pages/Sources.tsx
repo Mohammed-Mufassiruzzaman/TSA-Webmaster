@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Code2, EyeOff, FileText, HardDrive, Layers, Lock, Package, ScanSearch, ShieldCheck } from 'lucide-react'
+import { Code2, EyeOff, FileText, HardDrive, Layers, Lock, Package, ScanFace, ScanSearch, ShieldCheck } from 'lucide-react'
 import { DESIGN_REFERENCES, REFERENCES, TECH_ROWS } from '@/content/references'
 import Section from '@/components/ui/Section'
 import PageHeader from '@/components/pages/PageHeader'
@@ -12,18 +12,39 @@ const SECTIONS = [
   { id: 'technology', label: 'Technology' },
   { id: 'security', label: 'Security' },
   { id: 'copyright', label: 'Copyright and permissions' },
-  { id: 'ai-disclosure', label: 'AI disclosure' },
+  { id: 'ai-disclosure', label: 'AI use' },
 ] as const
 
 const SECURITY: { icon: typeof ShieldCheck; title: string; text: string }[] = [
-  { icon: ShieldCheck, title: 'Strict Content Security Policy', text: 'Only our own scripts, styles, fonts and images can load.' },
+  {
+    icon: ShieldCheck,
+    title: 'Strict Content Security Policy',
+    text: "Scripts, styles, fonts and images load only from this site, plus Cloudflare's check on the first visit.",
+  },
   { icon: Code2, title: 'Trusted Types', text: 'The browser refuses to turn plain text into code, so injected scripts cannot run.' },
   { icon: Lock, title: 'HTTPS only, with HSTS', text: 'Every visit is encrypted, and browsers are told to refuse plain HTTP.' },
   { icon: Layers, title: 'Cannot be framed', text: 'No other site can place Unboxed inside its own page.' },
-  { icon: EyeOff, title: 'No cookies, accounts or trackers', text: 'No sign-in, no analytics, no ads and no third-party requests.' },
-  { icon: HardDrive, title: 'Nothing you type leaves', text: 'Progress and your name stay in this browser. Nothing is sent to a server.' },
+  {
+    icon: ScanFace,
+    title: 'Human check on first visit',
+    text: "Cloudflare Turnstile keeps bots out before the course loads. The check page loads Cloudflare's script. You then get one cookie, valid for 12 hours, that holds an expiry time and a signature and nothing about you.",
+  },
+  {
+    icon: EyeOff,
+    title: 'No accounts, trackers or ads',
+    text: 'There is no sign-in and no analytics. After the check, the course loads nothing from other sites.',
+  },
+  {
+    icon: HardDrive,
+    title: 'Nothing you type leaves',
+    text: 'Progress and your name stay in this browser (localStorage). Nothing you type is sent anywhere.',
+  },
   { icon: Package, title: 'Pinned dependencies', text: 'Every package is pinned to an exact version and recorded in a lockfile.' },
-  { icon: ScanSearch, title: 'Scanned and reviewed', text: 'An automated scan blocks unsafe code patterns, and a review used Cloudflare’s security-audit skill.' },
+  {
+    icon: ScanSearch,
+    title: 'Scanned and reviewed',
+    text: "An automated scan blocks unsafe code patterns. The code was reviewed against Cloudflare's security-audit guide.",
+  },
 ]
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -55,14 +76,14 @@ const th = 'border-b border-line bg-surface px-4 py-3 text-left font-mono text-[
 const td = 'border-b border-line px-4 py-4 align-top text-[16px] leading-[1.6] text-fg-2 last:border-b-0'
 
 export default function Sources() {
-  useDocumentTitle('Sources and AI disclosure · Unboxed')
+  useDocumentTitle('Sources and AI use · Unboxed')
 
   return (
     <>
       <PageHeader
         eyebrow="Reference"
         title="Sources"
-        lede="Where every fact on this site comes from, what the site is built with, who owns what, and how AI was used to make it."
+        lede="Where every fact on this site comes from, what the site is built with, who owns what, and how the team handled AI."
       />
       <Section className="pt-10 md:pt-12">
         <nav aria-label="On this page">
@@ -90,7 +111,7 @@ export default function Sources() {
                 <FileText aria-hidden="true" strokeWidth={1.75} className="mt-0.5 size-6 shrink-0 text-accent-2" />
                 <span>
                   <span className="block text-[18px] font-medium text-fg">Student Copyright Checklist</span>
-                  <span className="mt-2 block text-[15px] text-fg-2">One page. What this site uses and who owns it. PDF</span>
+                  <span className="mt-2 block text-[15px] text-fg-2">One page on what this site uses and who owns it. PDF</span>
                 </span>
               </a>
             </li>
@@ -102,7 +123,7 @@ export default function Sources() {
                 <FileText aria-hidden="true" strokeWidth={1.75} className="mt-0.5 size-6 shrink-0 text-accent-2" />
                 <span>
                   <span className="block text-[18px] font-medium text-fg">Resources and AI Reflection</span>
-                  <span className="mt-2 block text-[15px] text-fg-2">How AI and other tools shaped the site. PDF</span>
+                  <span className="mt-2 block text-[15px] text-fg-2">How the team used AI and other tools, and what it checked. PDF</span>
                 </span>
               </a>
             </li>
@@ -122,9 +143,7 @@ export default function Sources() {
         </Block>
 
         <Block id="technology" title="Technology">
-          <P>
-            Unboxed is a React application, built with Vite and TypeScript and styled with Tailwind CSS.
-          </P>
+          <P>Unboxed is a React application, built with Vite and TypeScript and styled with Tailwind CSS.</P>
           <TableWrap label="Technology table">
             <table className="w-full border-collapse text-left">
               <thead>
@@ -150,16 +169,14 @@ export default function Sources() {
             </table>
           </TableWrap>
           <P>
-            <strong className="font-medium text-fg">No website builder or content management system was used.</strong> Every
-            page is code in our repository.
+            <strong className="font-medium text-fg">The site uses no website builder or content management system.</strong>{' '}
+            Every page is code in our repository.
           </P>
         </Block>
 
         <Block id="security" title="How this site protects visitors">
-          <P>
-            These are the protections built into the site, in plain words.
-          </P>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <P>The protections built into the site, in plain words.</P>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SECURITY.map(({ icon: Icon, title, text }) => (
               <li key={title} className="rounded-[16px] border border-line bg-surface/80 p-5">
                 <Icon aria-hidden="true" strokeWidth={1.75} className="size-5 text-accent-2" />
@@ -171,10 +188,7 @@ export default function Sources() {
         </Block>
 
         <Block id="copyright" title="Copyright and permissions">
-          <P>
-            No copyrighted material from other sources is reproduced on this site. Here is what the site contains and who
-            owns it.
-          </P>
+          <P>No copyrighted material from other sources is reproduced on this site. Here is what the site contains and who owns it.</P>
           <ul className="mt-6 grid max-w-[68ch] gap-4 text-[17px] leading-[1.65] text-fg-2">
             <li>
               <strong className="font-medium text-fg">Text.</strong> Written for this site. Facts, figures and study results
@@ -205,51 +219,17 @@ export default function Sources() {
           </ul>
         </Block>
 
-        <Block id="ai-disclosure" title="AI disclosure">
-          <P>A site that teaches students to disclose AI use should do it first. TSA permits generative AI in this event. This is the full record.</P>
-          <TableWrap label="AI disclosure table">
-            <table className="w-full border-collapse text-left">
-              <thead>
-                <tr>
-                  <th scope="col" className={th}>
-                    Tool
-                  </th>
-                  <th scope="col" className={th}>
-                    What it did
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row" className={`${td} w-[34%] font-medium text-fg`}>
-                    Claude by Anthropic
-                  </th>
-                  <td className={td}>
-                    Earlier versions were written with Claude Fable 5.2. This version was directed by Claude Opus 5.5, with
-                    Claude Haiku 5.5 agents writing most of the code, all reviewed by the team.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row" className={`${td} font-medium text-fg`}>
-                    Higgsfield with GPT Image 2.6
-                  </th>
-                  <td className={td}>Images for earlier versions. All of them were removed. No AI-generated image appears on the site now.</td>
-                </tr>
-                <tr>
-                  <th scope="row" className={`${td} font-medium text-fg`}>
-                    Design guidance
-                  </th>
-                  <td className={td}>Emil Kowalski’s design-engineering skills, which shaped motion, timing and interaction.</td>
-                </tr>
-                <tr>
-                  <th scope="row" className={`${td} font-medium text-fg`}>
-                    Security guidance
-                  </th>
-                  <td className={td}>Cloudflare’s security-audit skill, used to review the code and the headers.</td>
-                </tr>
-              </tbody>
-            </table>
-          </TableWrap>
+        <Block id="ai-disclosure" title="AI use">
+          <P>
+            TSA allows generative AI in this event. How the team used it and checked the results is described in the{' '}
+            <a
+              href="/docs/resources-and-ai-reflection.pdf"
+              className="text-fg underline decoration-line-2 underline-offset-4 hover-fine:text-accent-2"
+            >
+              Resources and AI Reflection
+            </a>
+            .
+          </P>
 
           <H3>What AI does not do here</H3>
           <P>
@@ -257,13 +237,7 @@ export default function Sources() {
             replies in the prompt lab and the claim check were written in advance. Nothing you type is sent anywhere.
           </P>
 
-          <H3>How the work was checked</H3>
-          <ul className="mt-4 grid max-w-[68ch] gap-3 text-[17px] leading-[1.65] text-fg-2">
-            <li>Every statistic, date and quotation in the lessons was compared with the source in the reference list.</li>
-            <li>Every page and activity was tested in a browser at desktop and phone widths.</li>
-            <li>The code was scanned for unsafe patterns, and the security headers were checked before release.</li>
-          </ul>
-          <P>The team is responsible for everything published here, including the parts that AI drafted.</P>
+          <P>The team is responsible for everything published here.</P>
         </Block>
       </Section>
     </>

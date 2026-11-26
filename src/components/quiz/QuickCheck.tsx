@@ -21,9 +21,9 @@ interface Row {
   shake: number
 }
 
-// Ported from quiz.js in the first, hand-coded version of this site (lessonQuiz). Each question is right or wrong at once:
-// a wrong pick is locked out, a right pick opens the explanation and saves XP
-// once. Finishing all of them completes the lesson.
+// Each question is right or wrong at once: a wrong pick is locked out, and a
+// right pick opens the explanation and saves XP once. Finishing all of them
+// completes the lesson.
 export function QuickCheck({ lessonKey, questions }: QuickCheckProps) {
   const [rows, setRows] = useState<Row[]>(() =>
     questions.map((_, i) => ({

@@ -14,9 +14,9 @@ const sources: LessonDef['sources'] = [
 function Body() {
   return (
     <>
-      <p className="lead">“AI” is a toolbox with several different tools in it. A chatbot is a poor calculator, and an image generator cannot check a fact. Choosing the right kind of tool is the first skill.</p>
+      <p className="lead">"AI" is a toolbox with several different tools in it. A chatbot is a poor calculator, and an image generator cannot check a fact. Choosing the right kind of tool is the first skill.</p>
       <h2>Six kinds of AI tools</h2>
-      <p>Product names change fast, so learn the kinds. The examples are well-known tools in each group, listed to help you recognize them. We are not ranking or endorsing any of them.</p>
+      <p>Product names change fast, so learn the kinds. The examples are well-known tools in each group, so you can recognize them. We do not rank or endorse any of them.</p>
       <div className="table-wrap">
         <table>
           <thead>
@@ -69,7 +69,7 @@ function Body() {
         <li><strong>Is AI allowed for this assignment?</strong> Rules change from class to class. Read the syllabus or ask.</li>
       </ol>
       <h2>When the right tool is no AI at all</h2>
-      <p>Some work is the thinking: a personal reflection, mental math practice, a first draft of your own argument. If AI does that part, you hand in the assignment and skip the lesson. Do the thinking yourself first, then use AI to test and improve what you made.</p>
+      <p>Some work is the thinking: a personal reflection, mental math practice, a first draft of your own argument. If AI does that part, the work is no longer yours and you miss the learning. Do the thinking yourself first, then use AI to test and improve what you made.</p>
       <Sorter
         lessonKey={"toolkit/ai-tools"}
         title={"Pick the tool"}
@@ -123,7 +123,7 @@ function Body() {
               {
                 "text": "You want to confirm that a famous quote was really said by Abraham Lincoln.",
                 "bin": "search",
-                "why": "Checking a fact means finding sources. A chatbot’s memory is not evidence."
+                "why": "Checking a fact means finding sources. A chatbot's memory is not evidence."
               },
               {
                 "text": "You have twenty multiplication problems to practice for a no-calculator quiz.",
@@ -133,7 +133,7 @@ function Body() {
               {
                 "text": "Your robotics club wants rough logo ideas to react to in a brainstorm.",
                 "bin": "image",
-                "why": "Quick visual ideas are a fair use of an image generator. Say so if one is used."
+                "why": "Quick visual ideas are a reasonable use of an image generator. Say so if you use one."
               }
             ]
           }}

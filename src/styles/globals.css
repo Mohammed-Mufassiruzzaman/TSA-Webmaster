@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Dark only. Tokens are from the build spec, section 2.1. */
+/* Dark only. Color tokens are defined here and mirrored in charts/theme.ts. */
 @theme {
   --color-bg: #050507;
   --color-bg-2: #0a0b0f;

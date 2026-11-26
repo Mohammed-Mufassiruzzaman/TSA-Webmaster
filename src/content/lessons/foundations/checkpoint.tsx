@@ -11,7 +11,7 @@ const sources: LessonDef['sources'] = [
 function Body() {
   return (
     <>
-      <p className="lead">This checkpoint covers the three Foundations lessons. Nothing here is a trick question. If one stumps you, the explanation that appears after you check your answers points to what to review.</p>
+      <p className="lead">This checkpoint covers the three Foundations lessons. None of the questions is a trick. If one stumps you, the explanation shown after you check your answers tells you what to review.</p>
       <Checkpoint
         moduleId={"foundations"}
         questions={[
@@ -49,7 +49,7 @@ function Body() {
             text: "A chatbot gives you a quote and a page number for your history essay. What should you do first?",
             options: ["Use it. Chatbots copy from real books.", "Ask the chatbot whether it is sure, and trust its answer.", "Check that the source exists and says what the chatbot claims.", "Change a few words so it looks original."],
             answer: 2,
-            why: <>Chatbots can invent sources. Only the original can confirm a quote. See <Link to={"/learn/foundations/language-models"}>How a chatbot picks the next word</Link>.</>,
+            why: <>Chatbots can invent sources. Only the original text can confirm a quote. See <Link to={"/learn/foundations/language-models"}>How a chatbot picks the next word</Link>.</>,
           },
         ]}
       />

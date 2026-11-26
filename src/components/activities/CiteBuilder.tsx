@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'r
 import ActivityPanel from '@/components/ui/ActivityPanel'
 import Button from '@/components/ui/Button'
 
-// Ported from cite.js in the first, hand-coded version of this site and its citation form.
 // Formats follow the MLA Style Center (2023) and APA Style (2023) guidance.
 // Nothing typed here leaves the browser.
 
@@ -155,7 +154,7 @@ export function CiteBuilder() {
             className={fieldClass}
           />
           <small id="cite-version-help" className="mt-1.5 block text-[14px] text-fg-3">
-            Optional. Shown in the tool’s settings or model menu.
+            Optional. Shown in the tool's settings or model menu.
           </small>
         </div>
         <div>

@@ -26,10 +26,10 @@ interface Result {
   ok: boolean
 }
 
-// Ported from sorter.js in the first, hand-coded version of this site. One card at a time on a deck. Choosing a bin shows
-// the feedback. Next sends the card toward the bin side that was picked and
-// brings up the next card. The summary completes the activity and awards the
-// pin when the misses are within badgeMaxMiss.
+// One card at a time on a deck. Choosing a bin shows the feedback. Next sends
+// the card toward the side of the bin that was picked and brings up the next
+// card. The summary completes the activity and awards the pin when the misses
+// are within badgeMaxMiss.
 export function Sorter({ lessonKey, title, hint, data, badge, badgeMaxMiss = 0 }: SorterProps) {
   const reduce = useReducedMotion()
   const progress = useProgress()

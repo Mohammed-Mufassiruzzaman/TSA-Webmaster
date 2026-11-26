@@ -105,8 +105,8 @@ export default function ProgressPreview() {
           Progress you can see
         </h2>
         <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.65] text-fg-2 md:text-[18px]">
-          Every activity and quiz pays out XP. XP raises your level, and twelve pins mark the moments worth
-          remembering. It all saves in this browser, with no account.
+          Every activity and quiz pays out XP. XP raises your level, and twelve pins mark milestones. Progress
+          saves in this browser. No account is needed.
         </p>
       </div>
 

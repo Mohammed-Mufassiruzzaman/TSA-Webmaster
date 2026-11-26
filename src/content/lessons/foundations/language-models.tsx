@@ -15,7 +15,7 @@ const sources: LessonDef['sources'] = [
 function Body() {
   return (
     <>
-      <p className="lead">A chatbot writes one small piece of text at a time. Before each piece it works out what is likely to come next, given everything so far. That is the whole method, repeated at enormous scale.</p>
+      <p className="lead">A chatbot writes one small piece of text at a time. Before each piece, it works out what is likely to come next, given everything so far. It repeats that step at enormous scale.</p>
       <h2>Text becomes tokens</h2>
       <p>Before a model reads anything, the text is cut into <Term id={"token"}>tokens</Term>. A token is a word or a piece of a word. In English, one token averages about three quarters of a word, so a 750-word essay is roughly 1,000 tokens.</p>
       <h2>What a large language model is</h2>
@@ -33,7 +33,7 @@ function Body() {
       />
       <h2>Why chatbots make things up</h2>
       <p>The goal is a likely next word. Truth is not part of the calculation. So a model can produce a smooth, confident sentence that is false. This is called a <Term id={"hallucination"}>hallucination</Term>. The model is not lying. It has no built-in step that checks facts.</p>
-      <p>The cost can be real. In 2023 a federal judge in New York fined two lawyers and their firm $5,000 after they filed a court document citing six cases that a chatbot had invented.</p>
+      <p>Invented sources have already caused real trouble. In 2023 a federal judge in New York fined two lawyers and their firm $5,000 after they filed a court document citing six cases that a chatbot had invented.</p>
       <h2>Two more limits</h2>
       <ul>
         <li><strong><Term id={"context-window"}>Context window</Term>.</strong> A model can only take in a limited amount of text at once. In a long chat, the earliest parts can fall out of view.</li>

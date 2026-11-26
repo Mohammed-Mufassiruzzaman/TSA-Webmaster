@@ -1,11 +1,4 @@
 // Adapted from kokonutui (https://kokonutui.com/r/apple-activity-card.json), MIT. Restyled for Unboxed.
-/**
- * @author: @kokonutui
- * @description: Apple Activity Card
- * @version: 1.1.0
- * @date: 2026-10-14
- * @license: MIT
- */
 
 import {
   animate,
@@ -30,9 +23,9 @@ export interface ActivityData {
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const STROKE = 16;
-// Rings draw one after another, this far apart (s).
+// Seconds between the start of one ring's draw and the next.
 const STAGGER = 0.18;
-// Time for the first lap; anything past the goal adds up to OVER_S more.
+// Seconds to draw the first lap. Going past the goal adds up to OVER_S more.
 const DRAW_S = 1.2;
 const OVER_S = 0.6;
 // More than three laps would just be a solid ring.

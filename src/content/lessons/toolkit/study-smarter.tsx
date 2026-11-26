@@ -15,16 +15,16 @@ const sources: LessonDef['sources'] = [
 function Body() {
   return (
     <>
-      <p className="lead">Used well, AI is a tutor that never gets tired of your questions. Used badly, it does the thinking you were supposed to practice. The difference is who does the work.</p>
+      <p className="lead">Used well, AI is a tutor that never gets tired of your questions. Used badly, it does the thinking you were supposed to practice.</p>
       <h2>Five study moves that keep the learning yours</h2>
       <ol>
-        <li><strong>Explain it another way.</strong> “Explain mitosis by comparing it to copying a playlist.”</li>
-        <li><strong>Quiz me.</strong> “Ask me ten questions on chapter 4, one at a time. Tell me what I got wrong.”</li>
-        <li><strong>Teach it back.</strong> “I will explain the water cycle. Tell me what I missed.”</li>
-        <li><strong>Get feedback on your own draft.</strong> “Point out the two weakest sentences and say why. Do not rewrite it.”</li>
-        <li><strong>Plan the week.</strong> “I have a chemistry test in six days and 30 minutes a night. Build a schedule.”</li>
+        <li><strong>Explain it another way.</strong> "Explain mitosis by comparing it to copying a playlist."</li>
+        <li><strong>Quiz me.</strong> "Ask me ten questions on chapter 4, one at a time. Tell me what I got wrong."</li>
+        <li><strong>Teach it back.</strong> "I will explain the water cycle. Tell me what I missed."</li>
+        <li><strong>Get feedback on your own draft.</strong> "Point out the two weakest sentences and say why. Do not rewrite it."</li>
+        <li><strong>Plan the week.</strong> "I have a chemistry test in six days and 30 minutes a night. Build a schedule."</li>
       </ol>
-      <p>In every one of these, you still do the remembering, the explaining and the writing. The AI asks, checks and organizes.</p>
+      <p>In each of these, you still do the remembering and the writing. The AI asks questions, checks your answers and organizes your plan.</p>
       <h2>Check what it tells you</h2>
       <p>Because a chatbot can invent facts, anything that matters needs a second source. Digital literacy researcher Mike Caulfield sums up the habit in four moves, known as SIFT.</p>
       <ol>
@@ -39,7 +39,7 @@ function Body() {
         <li>A very exact number with no source.</li>
         <li>A quote that fits your argument a little too well.</li>
         <li>A book, article or study you cannot find by searching its title.</li>
-        <li>Anything about recent events, which may be past the model’s knowledge cutoff.</li>
+        <li>Anything about recent events, which may be past the model's knowledge cutoff.</li>
       </ul>
       <ClaimCheck
         lessonKey={"toolkit/study-smarter"}
@@ -50,7 +50,7 @@ function Body() {
               {
                 "text": "Apollo 11 launched from Kennedy Space Center in Florida on July 16, 1969.",
                 "fake": false,
-                "why": "NASA’s mission record confirms the date and the launch site."
+                "why": "NASA's mission record confirms the date and the launch site."
               },
               {
                 "text": "Four days later, the lunar module Eagle landed in the Sea of Tranquility.",
@@ -75,7 +75,7 @@ function Body() {
               {
                 "text": "The landing was broadcast live in color to every country on Earth, with a confirmed audience of exactly 2.1 billion people.",
                 "fake": true,
-                "why": "The Moon camera sent black-and-white pictures, and NASA estimates about 650 million viewers. “Exactly” and “every country” should make you suspicious."
+                "why": "The Moon camera sent black-and-white pictures, and NASA estimates about 650 million viewers. The words exactly and every country should make you suspicious."
               }
             ]
           }}
@@ -90,14 +90,14 @@ function Body() {
             why: "You still do the recalling and thinking. The AI asks and checks.",
           },
           {
-            text: "A chatbot cites “Smith, 2019, Journal of Modern Science”. What is your first step?",
+            text: 'A chatbot cites "Smith, 2019, Journal of Modern Science". What is your first step?',
             options: ["Add it to your bibliography.", "Ask the chatbot whether it is real, and trust the answer.", "Search for the exact source to confirm it exists and says that.", "Change the year so it looks newer."],
             answer: 2,
             why: "Chatbots can invent citations. Only finding the source settles it.",
           },
           {
             text: "What is lateral reading?",
-            options: ["Reading a page from right to left.", "Reading only the first paragraph.", "Leaving the page to see what other reliable sources say.", "Reading the AI’s answer twice."],
+            options: ["Reading a page from right to left.", "Reading only the first paragraph.", "Leaving the page to see what other reliable sources say.", "Reading the AI's answer twice."],
             answer: 2,
             why: "Fact-checkers open new tabs and compare coverage.",
           },

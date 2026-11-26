@@ -16,7 +16,7 @@ const sources: LessonDef['sources'] = [
 function Body() {
   return (
     <>
-      <p className="lead">When you hand in work with your name on it, you make a promise: this shows what I can do. AI does not cancel that promise. It changes how you keep it.</p>
+      <p className="lead">When you hand in work with your name on it, you promise that it shows what you can do. AI does not cancel that promise. It changes how you keep it.</p>
       <h2>The traffic-light test</h2>
       <p>Before you use AI on an assignment, ask how close it gets to the work you hand in.</p>
       <div className="table-wrap">
@@ -47,7 +47,7 @@ function Body() {
           </tbody>
         </table>
       </div>
-      <p>Rules differ between teachers and between assignments. When a rule is unclear, yellow means you ask before you start.</p>
+      <p>Rules differ between teachers and between assignments. When a rule is unclear, yellow means ask before you start.</p>
       <Sorter
         lessonKey={"ethics/academic-integrity"}
         title={"Green, yellow or red?"}
@@ -77,7 +77,7 @@ function Body() {
               {
                 "text": "You paste the essay question into a chatbot and hand in what it writes.",
                 "bin": "red",
-                "why": "The essay is supposed to show your thinking. This shows the chatbot’s."
+                "why": "The essay is supposed to show your thinking. This one shows the chatbot's."
               },
               {
                 "text": "You write your essay, then run an AI grammar check on it.",
@@ -95,7 +95,7 @@ function Body() {
                 "why": "AI output would be part of the project. Get permission, then label the image."
               },
               {
-                "text": "A take-home test says “no outside help”. You ask a chatbot for two answers.",
+                "text": "A take-home test says 'no outside help'. You ask a chatbot for two answers.",
                 "bin": "red",
                 "why": "The rule is stated. A chatbot is outside help."
               },
@@ -120,7 +120,7 @@ function Body() {
         <li><strong>It is fair to classmates.</strong> Grades compare work. Hidden help tilts the comparison.</li>
         <li><strong>Trust is slow to rebuild.</strong> One hidden shortcut makes a teacher doubt the honest work that follows.</li>
       </ul>
-      <p>Detection software will not settle the question for you. OpenAI withdrew its own AI-text detector in 2023 because it was not accurate enough. Such tools miss AI writing and also flag human writing. Being open from the start protects you better than hoping a detector agrees with you.</p>
+      <p>Detection software will not settle the question for you. OpenAI withdrew its own AI text classifier in 2023 because it was not accurate enough. Such tools miss AI writing and also flag human writing. Being open from the start protects you better than hoping a detector agrees with you.</p>
       <h2>Say what you used</h2>
       <p>If AI contributed to your work and your teacher allows it, disclose it and cite it. Both major style guides published formats in 2023.</p>
       <div className="table-wrap">
@@ -134,7 +134,7 @@ function Body() {
           <tbody>
             <tr>
               <th scope="row">MLA 9</th>
-              <td>“Description of what you asked” prompt. <i>Tool name</i>, version, Company, date you used it, web address.</td>
+              <td>"Description of what you asked" prompt. <i>Tool name</i>, version, Company, date you used it, web address.</td>
             </tr>
             <tr>
               <th scope="row">APA 7</th>
@@ -149,7 +149,7 @@ function Body() {
         lessonKey={"ethics/academic-integrity"}
         questions={[
           {
-            text: "Your teacher’s rules about AI are not clear for this assignment. What is the best move?",
+            text: "Your teacher's rules about AI are not clear for this assignment. What is the best move?",
             options: ["Use AI and mention it only if asked.", "Ask before you start.", "Assume it is banned forever.", "Assume it is allowed, since nobody said no."],
             answer: 1,
             why: "Unclear means yellow, and yellow means ask first.",

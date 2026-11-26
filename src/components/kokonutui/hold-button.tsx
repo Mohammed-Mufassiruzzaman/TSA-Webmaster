@@ -1,6 +1,6 @@
 // Adapted from kokonutui (https://kokonutui.com/r/hold-button.json), MIT. Restyled for Unboxed.
 // Press and hold to confirm. The fill tracks the hold and drains back when released early.
-// Restyled to the Unboxed tokens: one danger variant, used for the progress reset.
+// The only variant is danger, which the progress reset uses.
 
 import { cva, type VariantProps } from "class-variance-authority";
 import { RotateCcwIcon } from "lucide-react";

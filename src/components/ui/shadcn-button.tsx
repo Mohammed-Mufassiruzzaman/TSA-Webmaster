@@ -1,6 +1,6 @@
-// shadcn-style Button built with cva. Kept for the pulled Kokonut and React Bits
-// components, which expect `buttonVariants`. Named shadcn-button.tsx so it does not
-// collide with Button.tsx on case-insensitive file systems.
+// shadcn-style Button built with cva. The Kokonut and React Bits components
+// import `buttonVariants` from here. The file is named shadcn-button.tsx so it
+// does not collide with Button.tsx on case-insensitive file systems.
 import type { ComponentPropsWithoutRef } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'

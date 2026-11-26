@@ -134,7 +134,7 @@ export function Gauge({
     }
   }
 
-  // Use the animated raw value for circle calculations instead of the static value
+  // Circle math uses the animated raw value, not the static one
   const strokePercent = animatedRawValue
 
   const gaugeConfig = getGaugeConfig()
@@ -269,7 +269,7 @@ export function Gauge({
     strokeLinejoin: "round",
     strokeDashoffset: 0,
     strokeWidth: strokeWidth,
-    // Remove CSS transition since we're using animated values
+    // No CSS transition: the spring already animates the value
     transformOrigin: "50% 50%",
     shapeRendering: "geometricPrecision",
   }
@@ -469,7 +469,7 @@ export function Gauge({
   )
 }
 
-// Hook version for use in SVG contexts - now returns both formatted text and raw animated value
+// Hook for SVG gauges. Returns the formatted text and the raw animated value.
 export function useNumberCounter({
   value,
   direction = "up",
@@ -493,20 +493,19 @@ export function useNumberCounter({
     stiffness: 100,
   })
 
-  // Set initial display value
   useEffect(() => {
     const initialValue = direction === "down" ? value : 0
     setDisplayValue(initialValue)
     setRawValue(initialValue)
   }, [direction, value])
 
-  // Simulate useInView for SVG context
+  // SVG gauges have no in-view check, so start shortly after mount
   useEffect(() => {
     const timer = setTimeout(() => setIsInView(true), 100)
     return () => clearTimeout(timer)
   }, [])
 
-  // Trigger animation after delay
+  // Start the animation once the view is ready, after the requested delay
   useEffect(() => {
     if (isInView) {
       const timeout = setTimeout(() => {
@@ -516,7 +515,6 @@ export function useNumberCounter({
     }
   }, [motionValue, isInView, delay, value, direction])
 
-  // Update display value when spring value changes
   useEffect(() => {
     const unsubscribe = springValue.on("change", (latest) => {
       const formattedValue = Number(latest.toFixed(decimalPlaces))

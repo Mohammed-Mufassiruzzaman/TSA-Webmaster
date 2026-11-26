@@ -20,7 +20,7 @@ function Body() {
       <h2>Three ingredients</h2>
       <ul>
         <li><strong><Term id={"training-data"}>Training data</Term>.</strong> The examples: emails, photos, songs, sentences.</li>
-        <li><strong><Term id={"label"}>Labels</Term>.</strong> The right answer attached to each example, such as “spam” or “not spam”.</li>
+        <li><strong><Term id={"label"}>Labels</Term>.</strong> The right answer attached to each example, such as "spam" or "not spam".</li>
         <li><strong>A <Term id={"model"}>model</Term>.</strong> A large set of adjustable numbers that turns an input into a guess.</li>
       </ul>
       <h2>Training in four steps</h2>
@@ -28,7 +28,7 @@ function Body() {
         <li>Show the model one example.</li>
         <li>Let it guess the answer.</li>
         <li>Measure how wrong the guess was.</li>
-        <li>Nudge the model’s numbers so the next guess is slightly better.</li>
+        <li>Nudge the model's numbers so the next guess is slightly better.</li>
       </ol>
       <p>Then repeat, often billions of times. No one types in the final numbers. They settle into place because of the examples.</p>
       <h2>Three ways to learn</h2>
@@ -45,7 +45,7 @@ function Body() {
             <tr>
               <th scope="row"><Term id={"supervised-learning"}>Supervised</Term></th>
               <td>From examples that come with the right answer.</td>
-              <td>Photos labelled “cat” or “dog”</td>
+              <td>Photos labelled \"cat\" or \"dog\"</td>
             </tr>
             <tr>
               <th scope="row"><Term id={"unsupervised-learning"}>Unsupervised</Term></th>
@@ -67,9 +67,9 @@ function Body() {
       <LabelLab
         lessonKey={"foundations/how-machines-learn"}
         title={"Teach a model your taste"}
-        hint={"Each dot is a song, placed by tempo and energy. A listener likes some and skips others, but the model does not know which. Tap dots to label them and watch the model’s guesses spread across the chart. Your goal is 90% of all 40 songs guessed right."}
+        hint={"Each dot is a song, placed by tempo and energy. A listener likes some and skips others, but the model does not know which. Tap dots to label them and watch the model's guesses spread across the chart. Your goal is 90% of all 40 songs guessed right."}
       />
-      <p>The model in that lab never saw a rule such as “likes fast, loud songs”. It only looked at the three nearest labelled songs and went with the majority. Real systems are far larger, and the idea is the same: examples in, pattern out.</p>
+      <p>The model in that lab never saw a rule such as \"likes fast, loud songs\". It only looked at the three nearest labelled songs and went with the majority. Real systems are far larger, and the idea is the same: examples in, pattern out.</p>
       <QuickCheck
         lessonKey={"foundations/how-machines-learn"}
         questions={[
@@ -86,7 +86,7 @@ function Body() {
             why: "A held-back test set shows how the model will do on new cases.",
           },
           {
-            text: "A model is trained on photos where most dogs are labelled “cat”. What happens?",
+            text: "A model is trained on photos where most dogs are labelled \"cat\". What happens?",
             options: ["It notices the mistake and fixes the labels.", "It learns the wrong pattern.", "It refuses to train.", "It becomes more accurate."],
             answer: 1,
             why: "A model treats its labels as the truth, including the wrong ones.",

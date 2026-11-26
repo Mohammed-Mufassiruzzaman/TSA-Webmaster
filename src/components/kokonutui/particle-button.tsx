@@ -1,15 +1,4 @@
 // Adapted from kokonutui (https://kokonutui.com/r/particle-button.json), MIT. Restyled for Unboxed.
-/**
- * @author: @dorianbaffier
- * @description: Particle Button
- * @version: 2.0.0
- * @date: 2026-10-16
- * @license: MIT
- *
- * A status button for async actions. Return a promise from `onClick` and the
- * label crossfades to a spinner, then to a drawn check with a burst of
- * particles, or to an error with a shake. The width follows every label.
- */
 
 import type { VariantProps } from "class-variance-authority";
 import { AlertCircle } from "lucide-react";
@@ -34,6 +23,9 @@ import { cn } from "@/lib/utils";
 
 export type ParticleButtonStatus = "idle" | "pending" | "success" | "error";
 
+// A status button for async actions. Return a promise from onClick and the
+// label crossfades to a spinner, then to a drawn check with a burst of
+// particles, or to an error with a shake. The width follows every label.
 export interface ParticleButtonProps
   extends Omit<
       ComponentProps<"button">,
@@ -82,7 +74,7 @@ const SHAKE = { x: [0, -5, 5, -3, 3, 0] };
 // A computed color with zero alpha: rgba(0, 0, 0, 0) or oklch(… / 0).
 const ZERO_ALPHA = /(,|\/)\s*0\)$/;
 
-// --- Particles -------------------------------------------------------------
+// Particles
 
 interface Particle {
   x: number;
@@ -205,7 +197,7 @@ function Burst({
   );
 }
 
-// --- Icons -----------------------------------------------------------------
+// Icons
 
 function Spinner() {
   return (
@@ -250,7 +242,7 @@ function Check() {
   );
 }
 
-// --- Button ----------------------------------------------------------------
+// Button
 
 // Chips take the button's fill; outline, ghost and link buttons have none, so
 // those burst in the text color instead.

@@ -1,7 +1,7 @@
 import { registerTheme } from 'echarts/core'
 
 // Canvas cannot read CSS custom properties, so these hex values mirror the
-// tokens in src/styles/globals.css (section 2.1 of the spec). Keep them in sync.
+// color tokens in src/styles/globals.css. Keep them in sync.
 export const chartColors = {
   fg: '#f5f6f8',
   fg2: '#b4b8c5',

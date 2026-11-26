@@ -23,7 +23,7 @@ function Body() {
         <li><strong>Context.</strong> Your grade, your class, what you already know and where you are stuck.</li>
         <li><strong>Task.</strong> The one specific thing you want done.</li>
         <li><strong>Format.</strong> The shape of the answer: a list, a table, three sentences, one question at a time.</li>
-        <li><strong>Limits.</strong> What to avoid, such as “do not give me the answer until I try”.</li>
+        <li><strong>Limits.</strong> What to avoid, such as "do not give me the answer until I try".</li>
         <li><strong>Example.</strong> A sample of the style or level you want.</li>
       </ol>
       <p>You will rarely need all six. Context and task do most of the work, and the others sharpen the result.</p>
@@ -62,12 +62,12 @@ function Body() {
               {
                 "name": "Example",
                 "hint": "Show the style you want.",
-                "text": "Write questions like this one: “What happens to chromosomes during prophase I?”"
+                "text": "Write questions like this one: 'What happens to chromosomes during prophase I?'"
               }
             ],
             "replies": [
               "Sure. Biology is the study of living things. Good ways to study include reviewing your notes, making flashcards and getting enough sleep. What topic would you like to start with?",
-              "Let’s get you ready for Friday. Meiosis is the part that trips people up, so we will focus there. It has two rounds of division and ends with four cells that each have half the usual number of chromosomes. Want me to quiz you?",
+              "Let's get you ready for Friday. Meiosis is the part that trips people up, so we will focus there. It has two rounds of division and ends with four cells that each have half the usual number of chromosomes. Want me to quiz you?",
               "Question 1 of 5: In which phase of meiosis do matching chromosomes pair up and trade segments? Take your time. I will wait for your answer, then tell you if you were right and explain why in two sentences."
             ]
           }}
@@ -75,10 +75,10 @@ function Body() {
       <h2>Prompting is a conversation</h2>
       <p>The first answer is a draft. Reply to it the way you would reply to a person who half understood you.</p>
       <ul>
-        <li><strong>Say what missed.</strong> “That was too advanced. Explain it for a 9th grader.”</li>
-        <li><strong>Ask for the steps.</strong> “Show how you got that, one line at a time.”</li>
-        <li><strong>Turn it around.</strong> “Now quiz me on this.”</li>
-        <li><strong>Ask where it is unsure.</strong> “Which parts of that answer should I double-check?”</li>
+        <li><strong>Say what missed.</strong> "That was too advanced. Explain it for a 9th grader."</li>
+        <li><strong>Ask for the steps.</strong> "Show how you got that, one line at a time."</li>
+        <li><strong>Turn it around.</strong> "Now quiz me on this."</li>
+        <li><strong>Ask where it is unsure.</strong> "Which parts of that answer should I double-check?"</li>
       </ul>
       <h2>Before and after</h2>
       <div className="table-wrap">
@@ -102,7 +102,7 @@ function Body() {
         </table>
       </div>
       <Note title={"Leave personal details out"}>
-        <p>A prompt never needs your full name, address, passwords or anyone else’s private information. The <Link to={"/learn/ethics/privacy-and-truth"}>privacy lesson</Link> explains why.</p>
+        <p>A prompt never needs your full name, address, passwords or anyone else's private information. The <Link to={"/learn/ethics/privacy-and-truth"}>privacy lesson</Link> explains why.</p>
       </Note>
       <QuickCheck
         lessonKey={"toolkit/prompting"}

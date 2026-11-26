@@ -21,8 +21,8 @@ interface Result {
   perfect: boolean
 }
 
-// Ported from quiz.js in the first, hand-coded version of this site (checkpointQuiz). Six questions are graded together.
-// Four or more right passes. A perfect run earns the Perfect Score pin (store).
+// Six questions are graded together. Four or more right passes. A perfect run
+// earns the Perfect Score pin.
 export function Checkpoint({ moduleId, questions }: CheckpointProps) {
   const reduce = useReducedMotion()
   const progress = useProgress()
@@ -63,7 +63,7 @@ export function Checkpoint({ moduleId, questions }: CheckpointProps) {
     return () => controls.stop()
   }, [result, reduce])
 
-  // Move focus to the result, as the first version of the site did.
+  // Move focus to the result so screen readers announce it.
   useEffect(() => {
     if (!result) return
     resultRef.current?.focus({ preventScroll: true })

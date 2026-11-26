@@ -25,9 +25,9 @@ function Body() {
         <li>Passwords and login details.</li>
         <li>Your full name together with your address, phone number or school ID.</li>
         <li>Health, money or family details.</li>
-        <li>Other people’s photos, messages or personal information.</li>
+        <li>Other people's photos, messages or personal information.</li>
       </ul>
-      <p>Age rules apply too. Many AI tools require users to be at least 13, with a parent’s permission under 18. UNESCO’s 2023 guidance for schools recommends 13 as the minimum age for using generative AI in class.</p>
+      <p>Age rules apply too. Many AI tools require users to be at least 13, and to have a parent's permission until they are 18. UNESCO's 2023 guidance for schools recommends 13 as the minimum age for using generative AI in class.</p>
       <Sorter
         lessonKey={"ethics/privacy-and-truth"}
         title={"Would you paste this?"}
@@ -66,7 +66,7 @@ function Body() {
                 "why": "It is their face and their choice. Ask them, and think about where the image could end up."
               },
               {
-                "text": "Your school account password, so the chatbot can “check your grades”.",
+                "text": "Your school account password, so the chatbot can 'check your grades'.",
                 "bin": "no",
                 "why": "Never share a password with any tool. A chatbot cannot log in for you anyway."
               },
@@ -91,8 +91,8 @@ function Body() {
         badgeMaxMiss={0}
       />
       <h2>A picture is no longer proof</h2>
-      <p>A <Term id={"deepfake"}>deepfake</Term> is an image, video or audio clip made or altered by AI to show a real person doing or saying something they never did. Voices can be copied from a short recording, and the U.S. Federal Trade Commission has warned about scam calls that use a cloned voice of a family member.</p>
-      <p>The SIFT moves from <Link to={"/learn/toolkit/study-smarter"}>the study lesson</Link> work here as well:</p>
+      <p>A <Term id={"deepfake"}>deepfake</Term> is an image, video or audio clip made or altered by AI to show a real person doing or saying something they never did. Voices can be copied from a short recording. The U.S. Federal Trade Commission has warned about scam calls that use a cloned voice of a family member.</p>
+      <p>The SIFT moves from <Link to={"/learn/toolkit/study-smarter"}>the study lesson</Link> apply here too:</p>
       <ul>
         <li>Pause before you react or share, especially if the clip makes you angry.</li>
         <li>Look for the original. Who posted it first, and when?</li>
@@ -100,7 +100,7 @@ function Body() {
         <li>Never make or pass on a fake of a real person. It can do lasting harm, and in many places it is against the law.</li>
       </ul>
       <h2>The power bill</h2>
-      <p>AI runs in data centers, which are warehouses full of computers. The International Energy Agency estimates that data centers used about 415 terawatt-hours of electricity in 2024, close to 1.5% of the world’s total. It expects that figure to more than double by 2030, with AI as the main cause.</p>
+      <p>AI runs in data centers, which are warehouses full of computers. The International Energy Agency estimates that data centers used about 415 terawatt-hours of electricity in 2024, close to 1.5% of the world's total. It expects that figure to more than double by 2030, with AI as the main cause.</p>
       <p>You do not need to feel guilty about a study session. It is still worth asking whether a task needs AI at all, since a quick search or your own notes often do the job.</p>
       <h2>Keep a person in charge</h2>
       <p>AI can draft, sort and suggest. A person should decide, and that person stays responsible for the result. This idea is called keeping a <Term id={"human-in-the-loop"}>human in the loop</Term>. When you use AI for school, that person is you.</p>
@@ -109,7 +109,7 @@ function Body() {
         questions={[
           {
             text: "Which of these is safest to paste into a chatbot?",
-            options: ["Your home address.", "A practice question from your textbook.", "A friend’s private messages.", "Your school password."],
+            options: ["Your home address.", "A practice question from your textbook.", "A friend's private messages.", "Your school password."],
             answer: 1,
             why: "It contains nothing personal about you or anyone else.",
           },
@@ -120,7 +120,7 @@ function Body() {
             why: "Looks are a weak test. Finding the source is a strong one.",
           },
           {
-            text: "According to the International Energy Agency, about what share of the world’s electricity did data centers use in 2024?",
+            text: "According to the International Energy Agency, about what share of the world's electricity did data centers use in 2024?",
             options: ["0.01%", "1.5%", "15%", "50%"],
             answer: 1,
             why: "About 415 terawatt-hours, or close to 1.5%, and rising.",

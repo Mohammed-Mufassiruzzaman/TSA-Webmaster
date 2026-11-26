@@ -1,6 +1,5 @@
-// Progress store. Ported from store.js in the first, hand-coded version of this site.
-// Everything a learner earns is kept in this browser's localStorage under the
-// same key as the first version of the site, so no account, login or server is needed.
+// Progress store. Everything a learner earns is kept in this browser's
+// localStorage under one key, so no account, login or server is needed.
 // Only this file touches localStorage.
 
 import {

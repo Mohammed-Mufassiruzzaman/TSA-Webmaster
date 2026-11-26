@@ -136,8 +136,9 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
     commit(next, spoiled)
   }
 
-  // Mouse and touch clicks go to the nearest song within the hit radius, so overlapping hit areas
-  // never pick a point the learner did not press. Keyboard and assistive clicks (detail 0) use their own point.
+  // Mouse and touch clicks go to the nearest song within the hit radius, so overlapping
+  // hit areas never label a song the learner did not press. Keyboard and assistive clicks
+  // (detail 0) reach each song's own button instead.
   function pickNearest(event: MouseEvent<SVGSVGElement>) {
     if (event.detail === 0) return
     const svg = event.currentTarget
@@ -194,7 +195,7 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
   if (acc === null) {
     status = 'Tap any dot to label that song. The model starts guessing after the first label.'
   } else if (spoiled) {
-    status = 'Five labels are now wrong, and the model learned the mistakes. Bad data in, bad guesses out.'
+    status = 'Five labels are now wrong, and the model learned from them. Fix them to see the accuracy recover.'
   } else if (acc >= GOAL) {
     status = `Goal reached with ${known} labels. The model never saw the rule. It only saw your examples.`
   } else {

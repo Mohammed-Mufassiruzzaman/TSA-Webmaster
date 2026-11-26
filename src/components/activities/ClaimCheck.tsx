@@ -22,8 +22,8 @@ interface Grade {
   perfect: boolean
 }
 
-// Ported from claim-check.js in the first, hand-coded version of this site. The learner flags the invented claims. Each
-// claim gets a verdict note. A perfect run earns the Sharp Eye pin.
+// The learner flags the invented claims. Each claim gets a verdict note.
+// A perfect run earns the Sharp Eye pin.
 export function ClaimCheck({ lessonKey, title, hint, data }: ClaimCheckProps) {
   const reduce = useReducedMotion()
   const progress = useProgress()
@@ -56,7 +56,7 @@ export function ClaimCheck({ lessonKey, title, hint, data }: ClaimCheckProps) {
     setGrade(null)
   }
 
-  // Verdict wording from the first version of the site.
+  // Opening words of each verdict note, for a claim that was or was not flagged.
   const lead = (fake: boolean, flagged: boolean) =>
     fake
       ? flagged

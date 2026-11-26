@@ -1,4 +1,4 @@
-// The twelve pins, drawn as SVG in code. Ported from pins.js in the first, hand-coded version of this site.
+// The twelve pins, drawn as SVG in code.
 // Built with JSX elements only, never raw markup strings.
 
 import type { ReactNode } from 'react'

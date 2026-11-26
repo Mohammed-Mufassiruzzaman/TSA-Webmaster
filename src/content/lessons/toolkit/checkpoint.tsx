@@ -22,7 +22,7 @@ function Body() {
             why: <>Fluent wording is no guarantee of accuracy. See <Link to={"/learn/toolkit/ai-tools"}>Pick the right tool for the job</Link>.</>,
           },
           {
-            text: "“Answer as a numbered list of five steps.” Which prompt ingredient is that?",
+            text: "Which prompt ingredient is in this one? Answer as a numbered list of five steps.",
             options: ["Role.", "Context.", "Format.", "Example."],
             answer: 2,
             why: <>Format describes the shape of the answer. See <Link to={"/learn/toolkit/prompting"}>Write prompts that get useful answers</Link>.</>,
@@ -35,7 +35,7 @@ function Body() {
           },
           {
             text: "Which of these is a real verification step?",
-            options: ["Rereading the chatbot’s answer.", "Finding the original source of a statistic.", "Asking a friend who used the same chatbot.", "Checking that the answer is long."],
+            options: ["Rereading the chatbot's answer.", "Finding the original source of a statistic.", "Asking a friend who used the same chatbot.", "Checking that the answer is long."],
             answer: 1,
             why: <>Tracing a claim to its source is the fourth move in SIFT. See <Link to={"/learn/toolkit/study-smarter"}>Study with AI, then check its work</Link>.</>,
           },
