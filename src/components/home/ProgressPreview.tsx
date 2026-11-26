@@ -77,7 +77,7 @@ export default function ProgressPreview() {
         </p>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+      <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-start">
         <div className="rounded-[16px] border border-line bg-surface p-6 md:p-8">
           <AppleActivityCard title="Module rings" titleAs="h3" activities={rings} className="max-w-none p-0" />
           <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6">
@@ -121,8 +121,8 @@ export default function ProgressPreview() {
                     >
                       <PinBadge id={badge.id} earned={earned} size={52} />
                     </span>
-                    <p className="text-[14px] leading-tight font-semibold text-fg">{badge.name}</p>
-                    <p className="text-[14px] leading-snug text-fg-3">{badge.how}</p>
+                    <p className="text-[14px] leading-tight font-semibold break-words text-fg">{badge.name}</p>
+                    <p className="text-[14px] leading-snug break-words text-fg-3">{badge.how}</p>
                   </div>
                 </GlareHover>
               )

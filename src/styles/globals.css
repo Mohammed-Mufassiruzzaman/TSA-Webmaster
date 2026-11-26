@@ -120,7 +120,9 @@
   );
 }
 
-/* Reading text for lessons and long-form pages. */
+/* Reading text for lessons and long-form pages. Activity and quiz panels inside the
+   article keep their own styles, so these rules skip anything inside them. */
+@layer components {
 .prose-unboxed {
   font-size: 18px;
   line-height: 1.65;
@@ -130,7 +132,7 @@
 .prose-unboxed > :first-child {
   margin-top: 0;
 }
-.prose-unboxed h2 {
+.prose-unboxed h2:not(:is([data-activity], [data-quiz], .not-prose) *) {
   font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -139,7 +141,7 @@
   margin-top: 3.5rem;
   margin-bottom: 1rem;
 }
-.prose-unboxed h2::before {
+.prose-unboxed h2:not(:is([data-activity], [data-quiz], .not-prose) *)::before {
   content: "";
   display: block;
   width: 40px;
@@ -148,7 +150,7 @@
   margin-bottom: 1.25rem;
   border-radius: 2px;
 }
-.prose-unboxed h3 {
+.prose-unboxed h3:not(:is([data-activity], [data-quiz], .not-prose) *) {
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -157,25 +159,25 @@
   margin-top: 2.25rem;
   margin-bottom: 0.6rem;
 }
-.prose-unboxed p {
+.prose-unboxed p:not(:is([data-activity], [data-quiz], .not-prose) *) {
   margin: 0 0 1.15em;
 }
-.prose-unboxed ul,
-.prose-unboxed ol {
+.prose-unboxed ul:not(:is([data-activity], [data-quiz], .not-prose) *),
+.prose-unboxed ol:not(:is([data-activity], [data-quiz], .not-prose) *) {
   margin: 0 0 1.15em;
   padding-left: 1.4em;
 }
-.prose-unboxed li {
+.prose-unboxed li:not(:is([data-activity], [data-quiz], .not-prose) *) {
   margin: 0.35em 0;
 }
-.prose-unboxed li::marker {
+.prose-unboxed li:not(:is([data-activity], [data-quiz], .not-prose) *)::marker {
   color: var(--color-fg-3);
 }
-.prose-unboxed strong {
+.prose-unboxed strong:not(:is([data-activity], [data-quiz], .not-prose) *) {
   color: var(--color-fg);
   font-weight: 600;
 }
-.prose-unboxed a {
+.prose-unboxed a:not(:is([data-activity], [data-quiz], .not-prose) *) {
   color: var(--color-fg);
   text-decoration-line: underline;
   text-decoration-color: var(--color-line-2);
@@ -184,46 +186,48 @@
   transition: color 200ms var(--ease-out), text-decoration-color 200ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .prose-unboxed a:hover {
+  .prose-unboxed a:not(:is([data-activity], [data-quiz], .not-prose) *):hover {
     color: var(--color-accent-2);
     text-decoration-color: var(--color-accent);
   }
 }
-.prose-unboxed mark {
+.prose-unboxed mark:not(:is([data-activity], [data-quiz], .not-prose) *) {
   background: color-mix(in srgb, var(--color-accent) 30%, transparent);
   color: var(--color-fg);
   border-radius: 3px;
   padding: 0 0.2em;
 }
-.prose-unboxed table {
+.prose-unboxed table:not(:is([data-activity], [data-quiz], .not-prose) *) {
   width: 100%;
   font-size: 15px;
   border-collapse: collapse;
   margin: 0 0 1.5em;
 }
-.prose-unboxed th,
-.prose-unboxed td {
+.prose-unboxed th:not(:is([data-activity], [data-quiz], .not-prose) *),
+.prose-unboxed td:not(:is([data-activity], [data-quiz], .not-prose) *) {
   border: 1px solid var(--color-line);
   padding: 0.6em 0.75em;
   text-align: left;
   vertical-align: top;
 }
-.prose-unboxed th {
+.prose-unboxed th:not(:is([data-activity], [data-quiz], .not-prose) *) {
   font-weight: 600;
   color: var(--color-fg);
   background: var(--color-surface);
 }
-.prose-unboxed small {
+.prose-unboxed small:not(:is([data-activity], [data-quiz], .not-prose) *) {
   font-size: 14px;
   color: var(--color-fg-3);
 }
-.prose-unboxed code {
+.prose-unboxed code:not(:is([data-activity], [data-quiz], .not-prose) *) {
   font-family: var(--font-mono);
   font-size: 0.9em;
   background: var(--color-surface-2);
   padding: 0.1em 0.35em;
   border-radius: 6px;
 }
+}
+
 .table-wrap {
   overflow-x: auto;
   margin: 1.5rem 0;
