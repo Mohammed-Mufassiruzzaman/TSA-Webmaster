@@ -1,122 +1,113 @@
 // Adapted from watermelon (https://ui.watermelon.sh/r/onboarding-checklist.json), MIT. Restyled for Unboxed.
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ChevronUp, ChevronRight, Check } from 'lucide-react';
+// Collapsible checklist. Each row is a link, and finished rows are checked and struck through.
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { Check, ChevronDown, ChevronRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
-interface Step {
-  id: number;
-  title: string;
-  isCompleted: boolean;
+export interface ChecklistStep {
+  id: string
+  title: string
+  href: string
+  isCompleted: boolean
 }
 
 interface ChecklistProps {
-  steps: Step[];
-  title?: string;
+  steps: ChecklistStep[]
+  title: string
+  className?: string
 }
 
-export const OnboardingChecklist: React.FC<ChecklistProps> = ({
-  steps,
-  title = "Getting started"
-}) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [theme] = useState<'light' | 'dark'>('light');
+const EASE_OUT = [0.23, 1, 0.32, 1] as const
 
-  const completedCount = steps.filter(s => s.isCompleted).length;
-  const totalSteps = steps.length;
-  const springConfig = { type: "spring", stiffness: 300, damping: 30 } as const;
+export function OnboardingChecklist({ steps, title, className }: ChecklistProps) {
+  const [open, setOpen] = useState(true)
+  const reduce = useReducedMotion()
+  const done = steps.filter((s) => s.isCompleted).length
+  const total = steps.length
 
   return (
-    <div className={theme === 'dark' ? 'dark' : ''}>
-      <div className="min-h-full bg-transparent flex flex-col items-center justify-center p-4 xs:p-6 sm:p-10 space-y-12 relative transition-colors duration-500">
-        <motion.div
-          layout
-          transition={springConfig}
-          className="w-full lg:w-100 max-w-100 bg-[#F5F5F7] dark:bg-[#161616] border border-[#E5E5E5] dark:border-white/10 rounded-xl shadow-lg overflow-hidden"
-        >
-          {/* Header Section */}
-          <div
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="p-3 sm:p-3.5 flex items-center justify-between cursor-pointer select-none"
+    <div className={cn('overflow-hidden rounded-[16px] border border-line bg-surface/80', className)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 hover-fine:bg-white/[0.03]"
+      >
+        <span className="flex min-w-0 items-center gap-3">
+          <ChevronDown
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className={cn('size-4 shrink-0 text-fg-3 transition-transform duration-200 ease-out', !open && '-rotate-90')}
+          />
+          <span className="truncate text-[15px] font-medium text-fg">{title}</span>
+        </span>
+        <span className="flex shrink-0 items-center gap-3">
+          <span className="flex gap-[3px]" aria-hidden="true">
+            {steps.map((s) => (
+              <span
+                key={s.id}
+                className={cn('h-3.5 w-[3px] rounded-full transition-colors duration-500', s.isCompleted ? 'bg-good' : 'bg-line-2')}
+              />
+            ))}
+          </span>
+          <span className="min-w-10 text-right font-mono text-[13px] text-fg-2 tabular-nums">
+            {done}/{total}
+          </span>
+        </span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.ul
+            key="list"
+            initial={reduce ? false : { height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: EASE_OUT }}
+            className="overflow-hidden border-t border-line"
           >
-            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-              <motion.div
-                animate={{ rotate: isExpanded ? 0 : 180 }}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-[#A1A1A1] shrink-0"
-              >
-                <ChevronUp size={20} className="sm:hidden" />
-                <ChevronUp size={22} className="hidden sm:block" />
-              </motion.div>
-              <span className="font-bold text-[#1A1A1A] dark:text-[#EDEDED] text-[14px] sm:text-[15px] truncate pr-1">
-                {title}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-1">
-              <div className="flex gap-0.5 xs:gap-[3px]">
-                {Array.from({ length: 14 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className={`h-3.5 sm:h-4 w-[2.5px] sm:w-[3.5px] rounded-full transition-colors duration-500 ${i < (completedCount / totalSteps) * 14
-                        ? 'bg-[#22C55E]'
-                        : 'bg-[#E5E5E7] dark:bg-[#2A2A2A]'
-                      }`}
-                  />
-                ))}
-              </div>
-
-              <span className="text-[12px] sm:text-[13px] font-bold text-[#71717A] dark:text-[#888] min-w-7 sm:min-w-7.5 text-right">
-                {completedCount}/{totalSteps}
-              </span>
-            </div>
-          </div>
-
-          {/* Expanded Checklist Items */}
-          <AnimatePresence>
-            {isExpanded && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={springConfig}
-                className="border-t-[1.4px] border-[#E9E8EF] dark:border-white/5 bg-white dark:bg-[#1C1C1C] rounded-t-4xl sm:rounded-t-[24px]"
-              >
-                <div className="p-1.5 sm:p-2 space-y-0.5 sm:y-1">
-                  {steps.map((step) => (
-                    <div
-                      key={step.id}
-                      className="group flex items-center justify-between p-2.5 sm:p-3 px-3 sm:px-4 hover:bg-[#F9F9F9] dark:hover:bg-white/5 rounded-xl cursor-pointer transition-all active:scale-[0.98] sm:active:scale-100"
-                    >
-                      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                        {step.isCompleted ? (
-                          <div className="w-5 h-4.5 sm:w-6 sm:h-5 rounded-full bg-[#00B613] shadow-sm shadow-[#238848] flex items-center justify-center shrink-0">
-                            <Check size={10} strokeWidth={4} className="text-white sm:hidden" />
-                            <Check size={12} strokeWidth={4} className="text-white hidden sm:block" />
-                          </div>
-                        ) : (
-                          <div className={`w-5 h-4.5 sm:w-6 sm:h-5 rounded-full border-2 flex items-center justify-center text-[10px] sm:text-[12px] font-bold shrink-0 ${step.id === 3
-                              ? 'bg-[#292929] dark:bg-[#EDEDED] border-[#292929] dark:border-[#EDEDED] shadow-sm shadow-[#1a1919] text-white dark:text-[#1A1A1A]'
-                              : 'border-[#E5E5E7] dark:border-[#333] text-[#A1A1A1] dark:text-[#555] shadow-sm shadow-[#8f8e8e]/40'
-                            }`}>
-                            {step.id}
-                          </div>
-                        )}
-                        <span className={`text-[13px] sm:text-[14px] font-medium transition-colors truncate ${step.isCompleted ? 'text-[#A1A1A1] dark:text-[#555]' : 'text-[#1A1A1A] dark:text-[#D4D4D4]'
-                          }`}>
-                          {step.title}
-                        </span>
-                      </div>
-
-                      {!step.isCompleted && (
-                        <ChevronRight size={14} className="text-[#D1D1D6] dark:text-[#444] shrink-0 sm:size-4" />
+            {steps.map((step, index) => (
+              <li key={step.id} className="border-b border-line last:border-b-0">
+                <Link
+                  to={step.href}
+                  className="group flex items-center justify-between gap-3 px-5 py-3.5 transition-[background-color,transform] duration-150 ease-out hover-fine:bg-white/[0.03] active:scale-[0.99]"
+                >
+                  <span className="flex min-w-0 items-center gap-3">
+                    {step.isCompleted ? (
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-good text-accent-ink">
+                        <Check aria-hidden="true" strokeWidth={2.5} className="size-3.5" />
+                      </span>
+                    ) : (
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-line-2 font-mono text-[12px] text-fg-2 tabular-nums">
+                        {index + 1}
+                      </span>
+                    )}
+                    <span
+                      className={cn(
+                        'truncate text-[15px]',
+                        step.isCompleted ? 'text-fg-3 line-through decoration-fg-3' : 'text-fg',
                       )}
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      </div>
+                    >
+                      {step.title}
+                    </span>
+                  </span>
+                  {step.isCompleted ? null : (
+                    <ChevronRight
+                      aria-hidden="true"
+                      strokeWidth={1.75}
+                      className="size-4 shrink-0 text-fg-3 transition-transform duration-200 ease-out hover-fine:translate-x-0.5 hover-fine:text-fg"
+                    />
+                  )}
+                </Link>
+              </li>
+            ))}
+          </motion.ul>
+        ) : null}
+      </AnimatePresence>
     </div>
-  );
-};
+  )
+}
+
+export default OnboardingChecklist

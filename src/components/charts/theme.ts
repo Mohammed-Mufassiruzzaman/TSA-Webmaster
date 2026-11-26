@@ -53,7 +53,7 @@ const unboxedTheme = {
     label: { color: chartColors.fg2, fontFamily: mono, fontSize: 12 },
   },
   tooltip: {
-    // richText renders the tooltip through canvas, so no innerHTML is involved.
+    // richText draws the tooltip on the canvas, so no HTML is built for it.
     renderMode: 'richText',
     backgroundColor: chartColors.surface2,
     borderColor: chartColors.line2,

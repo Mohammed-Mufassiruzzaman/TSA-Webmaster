@@ -5,8 +5,6 @@
  * @version: 1.1.0
  * @date: 2026-10-14
  * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
  */
 
 import {
@@ -220,11 +218,8 @@ function CircleProgress({
       <svg
         aria-label={progressLabel}
         className={cn(
-          "-rotate-90 overflow-visible rounded-full outline-none transition-opacity duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-400",
-          // Neon hues wash out on white, so light mode caps their lightness
-          // (hue and chroma kept) and the gradient deepens instead of fading.
-          "[--ring-from:oklch(from_var(--ring)_min(l,0.8)_c_h)] [--ring-to:oklch(from_var(--ring)_min(l,0.7)_c_h)]",
-          "dark:[--ring-from:var(--ring)] dark:[--ring-to:var(--ring-end)]",
+          "-rotate-90 overflow-visible rounded-full outline-none transition-opacity duration-200 ease-out focus-visible:ring-2 focus-visible:ring-accent",
+          "[--ring-from:var(--ring)] [--ring-to:var(--ring-end)]",
           dimmed && "opacity-25"
         )}
         height={data.size}
@@ -260,7 +255,7 @@ function CircleProgress({
         {/* The track is the ring's hover target, so each ring only reacts
             over its own band. */}
         <circle
-          className="text-zinc-200/60 dark:text-zinc-800/60"
+          className="text-white/10"
           cx={center}
           cy={center}
           fill="none"
@@ -385,14 +380,11 @@ function DetailedActivityInfo({
           }}
           onPointerLeave={() => onActive(null)}
         >
-          <span className="font-medium text-sm text-zinc-600 dark:text-zinc-400">
+          <span className="font-medium text-sm text-fg-3">
             {activity.label}
           </span>
-          {/* The ring hues are too light for text on white, so light mode
-              sets them to a fixed, deeper lightness with the same hue and
-              chroma (3:1 or better for this large text). */}
           <span
-            className="font-semibold text-2xl text-[oklch(from_var(--activity-color)_0.6_c_h)] tabular-nums dark:text-(--activity-color)"
+            className="font-semibold text-2xl tabular-nums text-[var(--activity-color)]"
             style={{ "--activity-color": activity.color } as CSSProperties}
           >
             <span className="sr-only">
@@ -410,7 +402,7 @@ function DetailedActivityInfo({
                 {activity.current}
               </span>
               /{activity.target}
-              <span className="ml-1 text-base text-zinc-600 dark:text-zinc-400">
+              <span className="ml-1 text-base text-fg-3">
                 {activity.unit}
               </span>
             </span>
@@ -451,8 +443,8 @@ export default function AppleActivityCard({
   return (
     <div
       className={cn(
-        "@container relative mx-auto w-full max-w-3xl rounded-3xl p-8",
-        "text-zinc-900 dark:text-white",
+        "@container relative mx-auto w-full max-w-3xl rounded-[16px] p-8",
+        "text-fg",
         className
       )}
       ref={ref}
@@ -464,7 +456,7 @@ export default function AppleActivityCard({
             animate={
               inView ? { opacity: 1, transform: "translateY(0px)" } : undefined
             }
-            className="font-medium text-2xl text-zinc-900 dark:text-white"
+            className="font-medium text-2xl text-fg"
             initial={{ opacity: 0, transform: "translateY(-12px)" }}
             transition={{ duration: 0.5, ease: EASE_OUT }}
           >

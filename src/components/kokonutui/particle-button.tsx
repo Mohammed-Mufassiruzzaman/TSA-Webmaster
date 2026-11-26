@@ -5,8 +5,6 @@
  * @version: 2.0.0
  * @date: 2026-10-16
  * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
  *
  * A status button for async actions. Return a promise from `onClick` and the
  * label crossfades to a spinner, then to a drawn check with a burst of
@@ -31,7 +29,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/shadcn-button";
 import { cn } from "@/lib/utils";
 
 export type ParticleButtonStatus = "idle" | "pending" | "success" | "error";
@@ -71,6 +69,10 @@ export interface ParticleButtonProps
   icon?: ReactNode;
   /** Fire the particle burst on success. */
   particles?: boolean;
+  /** Burst color. Defaults to the button's own fill. */
+  particleColor?: string;
+  /** Show the check mark before the success label. */
+  successIcon?: boolean;
 }
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -280,6 +282,8 @@ export default function ParticleButton({
   errorLabel = "Try again",
   icon,
   particles = true,
+  particleColor,
+  successIcon = true,
   variant,
   size,
   className,
@@ -359,7 +363,7 @@ export default function ParticleButton({
       setBurst({
         id: Date.now(),
         originX,
-        color: burstColor(button),
+        color: particleColor ?? burstColor(button),
       });
     }
     if (status === "error" && !shouldReduceMotion) {
@@ -436,7 +440,7 @@ export default function ParticleButton({
       case "success":
         return (
           <>
-            <Check />
+            {successIcon ? <Check /> : null}
             {successLabel}
           </>
         );

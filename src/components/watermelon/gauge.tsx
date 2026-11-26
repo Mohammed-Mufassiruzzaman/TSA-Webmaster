@@ -325,7 +325,6 @@ export function Gauge({
   return (
     <div className="relative inline-block">
       <svg
-        xmlns="http://www.w3.org/2000/svg"
         viewBox={`0 0 ${circleSize} ${circleSize}`}
         shapeRendering="crispEdges"
         width={size}

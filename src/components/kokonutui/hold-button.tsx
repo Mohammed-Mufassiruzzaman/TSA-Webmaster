@@ -1,27 +1,9 @@
 // Adapted from kokonutui (https://kokonutui.com/r/hold-button.json), MIT. Restyled for Unboxed.
-/**
- * @author: @dorianbaffier
- * @description: Hold Button
- * @version: 2.0.0
- * @date: 2026-10-16
- * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
- *
- * Press and hold to confirm. The fill tracks the hold, drains back at a speed
- * that matches how far it got when released early, and on completion the
- * button turns solid and the label rolls to a drawn check.
- */
+// Press and hold to confirm. The fill tracks the hold and drains back when released early.
+// Restyled to the Unboxed tokens: one danger variant, used for the progress reset.
 
 import { cva, type VariantProps } from "class-variance-authority";
-import {
-  ArchiveIcon,
-  BanIcon,
-  LogOutIcon,
-  type LucideIcon,
-  SendIcon,
-  Trash2Icon,
-} from "lucide-react";
+import { RotateCcwIcon } from "lucide-react";
 import {
   AnimatePresence,
   type AnimationPlaybackControls,
@@ -45,72 +27,32 @@ import { cn } from "@/lib/utils";
 
 const holdButtonVariants = cva(
   [
-    "group/hold relative inline-flex h-10 min-w-44 touch-none select-none items-center justify-center overflow-hidden rounded-lg px-4 font-medium text-sm",
+    "group/hold relative inline-flex h-11 min-w-44 touch-none select-none items-center justify-center overflow-hidden rounded-full px-5 text-[15px] font-medium",
     "border [-webkit-touch-callout:none]",
-    "transition-[background-color,border-color,color] duration-150 ease-out",
-    "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950",
+    "transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97]",
+    "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent",
     "disabled:pointer-events-none disabled:opacity-50",
   ],
   {
     variants: {
       variant: {
-        red: [
-          "border-red-200 bg-red-50 text-red-700 hover:bg-red-100/70",
-          "dark:border-red-500/25 dark:bg-red-500/10 dark:text-red-300 dark:hover:bg-red-500/15",
-          "data-complete:border-red-600 data-complete:bg-red-600 data-complete:text-white",
-          "dark:data-complete:border-red-500 dark:data-complete:bg-red-500 dark:data-complete:text-white",
-        ],
-        green: [
-          "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100/70",
-          "dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/15",
-          "data-complete:border-emerald-600 data-complete:bg-emerald-600 data-complete:text-white",
-          "dark:data-complete:border-emerald-500 dark:data-complete:bg-emerald-500 dark:data-complete:text-white",
-        ],
-        blue: [
-          "border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100/70",
-          "dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-300 dark:hover:bg-blue-500/15",
-          "data-complete:border-blue-600 data-complete:bg-blue-600 data-complete:text-white",
-          "dark:data-complete:border-blue-500 dark:data-complete:bg-blue-500 dark:data-complete:text-white",
-        ],
-        orange: [
-          "border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100/70",
-          "dark:border-orange-500/25 dark:bg-orange-500/10 dark:text-orange-300 dark:hover:bg-orange-500/15",
-          "data-complete:border-orange-600 data-complete:bg-orange-600 data-complete:text-white",
-          "dark:data-complete:border-orange-500 dark:data-complete:bg-orange-500 dark:data-complete:text-white",
-        ],
-        grey: [
-          "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100/70",
-          "dark:border-white/10 dark:bg-white/5 dark:text-zinc-300 dark:hover:bg-white/8",
-          "data-complete:border-zinc-900 data-complete:bg-zinc-900 data-complete:text-white",
-          "dark:data-complete:border-zinc-100 dark:data-complete:bg-zinc-100 dark:data-complete:text-zinc-900",
+        danger: [
+          "border-bad/35 bg-bad-bg text-bad",
+          "hover-fine:border-bad/60 hover-fine:bg-bad/20",
+          "data-complete:border-bad data-complete:bg-bad data-complete:text-accent-ink",
         ],
       },
     },
     defaultVariants: {
-      variant: "red",
+      variant: "danger",
     },
   }
 );
 
-type Variant = NonNullable<VariantProps<typeof holdButtonVariants>["variant"]>;
-
-const VARIANT_DEFAULTS: Record<
-  Variant,
-  { icon: LucideIcon; label: string; completeLabel: string }
-> = {
-  red: { icon: Trash2Icon, label: "Hold to delete", completeLabel: "Deleted" },
-  green: {
-    icon: ArchiveIcon,
-    label: "Hold to archive",
-    completeLabel: "Archived",
-  },
-  blue: { icon: SendIcon, label: "Hold to send", completeLabel: "Sent" },
-  orange: {
-    icon: LogOutIcon,
-    label: "Hold to sign out",
-    completeLabel: "Signed out",
-  },
-  grey: { icon: BanIcon, label: "Hold to block", completeLabel: "Blocked" },
+const DEFAULTS = {
+  icon: RotateCcwIcon,
+  label: "Hold to reset progress",
+  completeLabel: "Progress cleared",
 };
 
 interface HoldButtonProps
@@ -139,7 +81,7 @@ const HOLD_KEYS = new Set([" ", "Enter"]);
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const LABEL_TRANSITION = { duration: 0.2, ease: EASE_OUT };
 /** Time (ms) a full fill takes to drain after an early release. */
-const DRAIN_MS = 300;
+const DRAIN_MS = 200;
 /** The holding label waits this long (ms), so a quick tap doesn't flicker it. */
 const LABEL_DELAY_MS = 150;
 
@@ -162,7 +104,7 @@ function DrawnCheck() {
 
 export default function HoldButton({
   className,
-  variant = "red",
+  variant = "danger",
   holdDuration = 1200,
   holdingLabel = "Keep holding",
   completeLabel,
@@ -194,7 +136,7 @@ export default function HoldButton({
     (p) => `inset(0 ${(1 - p) * 100}% 0 0)`
   );
 
-  const defaults = VARIANT_DEFAULTS[variant ?? "red"];
+  const defaults = DEFAULTS;
   const Icon = defaults.icon;
 
   useEffect(() => {

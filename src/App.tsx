@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Toaster } from 'sonner'
+import { MotionConfig } from 'motion/react'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import PageTransition from '@/components/layout/PageTransition'
@@ -17,6 +18,8 @@ import NotFound from '@/pages/NotFound'
 
 export default function App() {
   return (
+    // Every Motion animation follows the visitor's reduced-motion setting.
+    <MotionConfig reducedMotion="user">
     <BrowserRouter>
       <a
         href="#main"
@@ -46,5 +49,6 @@ export default function App() {
       <Footer />
       <Toaster theme="dark" position="bottom-right" />
     </BrowserRouter>
+    </MotionConfig>
   )
 }

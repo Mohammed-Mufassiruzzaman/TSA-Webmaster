@@ -1,0 +1,96 @@
+/* Home page only. Kept beside the home components so the global stylesheet stays untouched.
+   Every animation here moves transform or opacity, and each one is switched off under reduced motion. */
+
+/* Watermelon marquee (pulled): the keyframes it expects. --duration and --gap come from the wrapper. */
+@keyframes home-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes home-marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.animate-marquee {
+  animation: home-marquee var(--duration, 40s) linear infinite;
+}
+
+.animate-marquee-vertical {
+  animation: home-marquee-vertical var(--duration, 40s) linear infinite;
+}
+
+/* Scroll cue under the hero. */
+@keyframes home-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.home-bob {
+  animation: home-bob 1.8s ease-in-out infinite;
+}
+
+/* Hero grid: 1px lines drawn in CSS, faded out toward the edges. */
+.home-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 34%, #000 28%, transparent 74%);
+  mask-image: radial-gradient(ellipse 68% 62% at 50% 34%, #000 28%, transparent 74%);
+}
+
+/* Edge fade for the marquee rows. */
+.home-mask-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Module glyph parts: scale from their own centre or base, not the SVG origin. */
+.glyph-dot,
+.glyph-part {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.glyph-bar-x {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.glyph-bar-y {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-vertical,
+  .home-bob {
+    animation: none;
+  }
+
+  /* Still marquee: show the first copy of each row, centred and wrapped. */
+  .home-marquee > div:not(:first-child) {
+    display: none;
+  }
+  .home-marquee > div:first-child {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 12px;
+  }
+}
