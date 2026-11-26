@@ -1,0 +1,41 @@
+{
+  "name": "unboxed",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
+    "check:security": "node scripts/check-security.mjs",
+    "preview": "vite preview",
+    "pull": "node scripts/pull-registry.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "7.18.5",
+    "motion": "12.43.0",
+    "echarts": "6.1.0",
+    "animejs": "4.5.0",
+    "sonner": "2.0.8",
+    "lucide-react": "1.72.0",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.7.0",
+    "class-variance-authority": "0.7.1",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.8",
+    "@vitejs/plugin-react": "5.2.0",
+    "typescript": "5.9.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "22.20.5",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "wrangler": "4.160.1",
+    "@cloudflare/workers-types": "5.20261110.1"
+  }
+}

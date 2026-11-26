@@ -1,0 +1,108 @@
+// Scans src/ and index.html for patterns the strict CSP and the security audit forbid.
+// Exits 1 with file:line for each finding. Run with: npm run check:security
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const SRC = join(ROOT, 'src')
+const INDEX = join(ROOT, 'index.html')
+
+const BANNED_MODULES = 'gsap|three|framer-motion|react-icons|@hugeicons|next-themes'
+
+// Each rule: id, test(line) -> boolean, message. Line-based rules are applied per line.
+const LINE_RULES = [
+  { id: 'dangerouslySetInnerHTML', test: (l) => /dangerouslySetInnerHTML/.test(l), msg: 'dangerouslySetInnerHTML is forbidden' },
+  { id: 'innerHTML', test: (l) => /\binnerHTML\b/.test(l), msg: 'innerHTML is forbidden, use DOM nodes or JSX' },
+  { id: 'outerHTML', test: (l) => /\bouterHTML\b/.test(l), msg: 'outerHTML is forbidden' },
+  { id: 'insertAdjacentHTML', test: (l) => /insertAdjacentHTML/.test(l), msg: 'insertAdjacentHTML is forbidden' },
+  { id: 'document.write', test: (l) => /document\.write(ln)?\s*\(/.test(l), msg: 'document.write is forbidden' },
+  { id: 'eval', test: (l) => /(?<![\w.$])eval\s*\(/.test(l), msg: 'eval is forbidden' },
+  { id: 'new Function', test: (l) => /\bnew\s+Function\s*\(/.test(l), msg: 'new Function is forbidden' },
+  {
+    id: 'string setTimeout',
+    test: (l) => /setTimeout\(\s*['"`]/.test(l),
+    msg: 'setTimeout with a string is forbidden, pass a function',
+  },
+  {
+    id: 'style element',
+    test: (l) => /createElement\(\s*['"`]style['"`]\s*\)/.test(l),
+    msg: 'Creating a <style> element at runtime is forbidden',
+  },
+  {
+    id: 'banned module',
+    test: (l) => new RegExp(`(?:from\\s+|import\\s*\\(\\s*|import\\s+|require\\s*\\(\\s*)['"\`](?:${BANNED_MODULES})(?:/[^'"\`]*)?['"\`]`).test(l),
+    msg: `Forbidden library import (${BANNED_MODULES.replace(/\|/g, ', ')})`,
+  },
+  {
+    id: 'http URL',
+    test: (l) => /http:\/\//.test(l) && !/^\s*\/\/\s*Adapted from /.test(l),
+    msg: 'http:// URLs are forbidden in src',
+  },
+  {
+    id: 'https URL outside href',
+    test: (l) =>
+      /https:\/\//.test(l) &&
+      !/href\s*=\s*\{?\s*['"`]https:\/\//.test(l) &&
+      !/^\s*\/\/\s*Adapted from /.test(l),
+    msg: 'https:// URLs in src must be a plain <a href="..."> link',
+  },
+]
+
+const HTML_TAG_RULES_TSX = [
+  { id: '<style> tag', test: (l) => /<style[\s>]/.test(l), msg: 'Inline <style> is forbidden in tsx files' },
+]
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name)
+    if (statSync(full).isDirectory()) walk(full, out)
+    else if (/\.(ts|tsx|css)$/.test(name) && !name.endsWith('.d.ts')) out.push(full)
+  }
+  return out
+}
+
+const findings = []
+const report = (file, line, id, msg, text) => {
+  findings.push(`${relative(ROOT, file)}:${line}: [${id}] ${msg}\n    ${text.trim()}`)
+}
+
+for (const file of walk(SRC)) {
+  const lines = readFileSync(file, 'utf8').split('\n')
+  lines.forEach((text, i) => {
+    for (const rule of LINE_RULES) if (rule.test(text)) report(file, i + 1, rule.id, rule.msg, text)
+    if (file.endsWith('.tsx')) {
+      for (const rule of HTML_TAG_RULES_TSX) if (rule.test(text)) report(file, i + 1, rule.id, rule.msg, text)
+    }
+  })
+
+  // target="_blank" must have rel containing noopener on the same tag (tags can span lines).
+  const source = lines.join('\n')
+  const blank = /target\s*=\s*\{?\s*['"`]_blank['"`]\s*\}?/g
+  let m
+  while ((m = blank.exec(source))) {
+    const open = source.lastIndexOf('<', m.index)
+    const close = source.indexOf('>', m.index)
+    const tag = open >= 0 && close >= 0 ? source.slice(open, close + 1) : ''
+    if (!/noopener/.test(tag)) {
+      const line = source.slice(0, m.index).split('\n').length
+      report(file, line, 'target _blank', 'target="_blank" needs rel="noopener noreferrer"', lines[line - 1] ?? '')
+    }
+  }
+}
+
+// index.html: no inline script, no style attributes, no inline <style>.
+const html = readFileSync(INDEX, 'utf8').split('\n')
+html.forEach((text, i) => {
+  if (/<script\b(?![^>]*\ssrc\s*=)[^>]*>/i.test(text)) report(INDEX, i + 1, 'inline script', 'Inline <script> is forbidden in index.html', text)
+  if (/<style[\s>]/i.test(text)) report(INDEX, i + 1, 'inline style', 'Inline <style> is forbidden in index.html', text)
+  if (/\sstyle\s*=/i.test(text)) report(INDEX, i + 1, 'style attribute', 'style="" attributes are forbidden in index.html', text)
+  if (/http:\/\//.test(text)) report(INDEX, i + 1, 'http URL', 'http:// URLs are forbidden in index.html', text)
+})
+
+if (findings.length) {
+  console.error(findings.join('\n'))
+  console.error(`\ncheck:security failed with ${findings.length} finding(s).`)
+  process.exit(1)
+}
+console.log('check:security passed: no forbidden patterns in src/ or index.html.')
