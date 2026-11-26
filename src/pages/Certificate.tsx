@@ -21,7 +21,7 @@ export default function Certificate() {
         <PageHeader
           eyebrow="Certificate"
           title="Certificate"
-          lede="A printable certificate for finishing the whole course. It is written from your progress in this browser."
+          lede="Finish the whole course to earn a printable certificate. It is built from your progress in this browser."
         />
         <Section className="pt-12 md:pt-16">
           <Panel raised className="mx-auto flex max-w-2xl flex-col items-start gap-6 p-8 md:p-10">

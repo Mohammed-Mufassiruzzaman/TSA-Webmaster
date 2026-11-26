@@ -6,9 +6,9 @@
 // with background colors on. The script then counts the pages in each PDF and fails if the
 // student copyright checklist is not exactly one page, or if the reflection is over four pages.
 //
-// No npm dependencies are added. Playwright is taken from this project if it is installed there,
-// and otherwise from the shared tools folder in /opt/node-tools. If the default Chromium cannot
-// start, the script tries the browser at /opt/pw-browsers/chromium.
+// The script adds no npm dependencies. It uses Playwright from this project when that is installed,
+// and otherwise the copy in /opt/node-tools. If the default Chromium cannot start, it tries the
+// browser at /opt/pw-browsers/chromium.
 
 import { createRequire } from 'node:module'
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
@@ -27,13 +27,13 @@ const DOCUMENTS = [
   { name: 'resources-and-ai-reflection', maxPages: 4, exact: false },
 ]
 
-// Find Playwright: this project first, then the shared tools folder.
+// Look for Playwright in this project first, then in the fallback folder.
 async function loadPlaywright() {
   try {
     const require = createRequire(join(ROOT, 'package.json'))
     return require('playwright')
   } catch {
-    // Not installed in this project. Try the shared folder below.
+    // Not installed in this project. The fallback below is tried next.
   }
   if (existsSync(FALLBACK_PLAYWRIGHT)) {
     const mod = await import(pathToFileURL(FALLBACK_PLAYWRIGHT).href)

@@ -37,7 +37,7 @@ export default function NotFound() {
           Nothing in this box
         </h1>
         <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.65] text-fg-2">
-          That page does not exist, or it has moved. The lessons are all still where you left them.
+          That page does not exist, or it has moved. Your lessons are still where you left them.
         </p>
         <div className="mt-9">
           <Button href="/learn" variant="primary" size="lg">

@@ -1,6 +1,6 @@
 // Copies a component from a shadcn-style registry into src/. Usage:
 //   node scripts/pull-registry.mjs <reactbits|kokonutui|watermelon> <Name> [--force]
-// Prints the item's dependencies. The copy is then restyled by hand (see build spec, section 9).
+// Prints the item's dependencies. Restyle the copy by hand to match the rest of the site.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -70,4 +70,4 @@ if (Array.isArray(item.dependencies)) {
   deps('dependencies', item.dependencies)
 }
 deps('devDependencies', item.devDependencies)
-console.log('Reminder: dependencies are not installed. Install only what the build spec allows, and report any new package.')
+console.log('Reminder: dependencies are not installed. Install only the packages the project already lists, and report any new one.')

@@ -11,7 +11,7 @@ import { CHECKPOINT_XP, HUE_BAR, HUE_TEXT, LESSON_XP, STATUS_LABEL, stepState, t
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 
-// One lesson summary per id, from the first version of the site.
+// One short summary per lesson id, shown under the lesson title.
 const SUMMARY: Record<string, string> = {
   'what-is-ai': 'A plain definition, four terms people mix up, and a sorting game.',
   'how-machines-learn': 'Data, labels and training. Teach a small model by labelling songs.',

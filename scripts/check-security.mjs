@@ -1,10 +1,10 @@
-// Scans src/ and index.html for patterns the strict CSP and the security audit forbid.
+// Scans src/ and index.html for patterns that the strict CSP forbids and the security review rejects.
 // Exits 1 with file:line for each finding. Run with: npm run check:security
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// CHECK_SECURITY_ROOT lets the rule be tested against fixture folders. Normal runs leave it unset.
+// CHECK_SECURITY_ROOT points the check at a fixture folder, so each rule can be tested. Normal runs leave it unset.
 const ROOT = process.env.CHECK_SECURITY_ROOT
   ? resolve(process.env.CHECK_SECURITY_ROOT)
   : resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -13,7 +13,7 @@ const INDEX = join(ROOT, 'index.html')
 
 const BANNED_MODULES = 'gsap|three|framer-motion|react-icons|@hugeicons|next-themes'
 
-// Each rule: id, test(line) -> boolean, message. Line-based rules are applied per line.
+// Each rule has an id, a test(line) function that returns a boolean, and a message. Line rules run on every line.
 const LINE_RULES = [
   { id: 'dangerouslySetInnerHTML', test: (l) => /dangerouslySetInnerHTML/.test(l), msg: 'dangerouslySetInnerHTML is forbidden' },
   { id: 'innerHTML', test: (l) => /\binnerHTML\b/.test(l), msg: 'innerHTML is forbidden, use DOM nodes or JSX' },
@@ -42,12 +42,12 @@ const LINE_RULES = [
     test: (l) => /http:\/\//.test(l) && !/^\s*\/\/\s*Adapted from /.test(l),
     msg: 'http:// URLs are forbidden in src',
   },
-  // Plain https:// text (citation defaults, lesson copy) and <a href="https://..."> links are allowed.
-  // What is forbidden is anything the browser would fetch or load from another origin.
+  // Plain https:// text (citation defaults, lesson copy) and ordinary links are allowed. The rule
+  // blocks anything the browser would fetch or load from another origin.
   {
     id: 'network API',
     test: (l) => /(?<![\w.$])fetch\s*\(|\bXMLHttpRequest\b|new\s+(?:WebSocket|EventSource)\b|\bsendBeacon\s*\(/.test(l),
-    msg: 'fetch, XHR, WebSocket, EventSource and sendBeacon are forbidden (the site makes no requests)',
+    msg: 'fetch, XHR, WebSocket, EventSource and sendBeacon are forbidden (the course code makes no requests)',
   },
   {
     id: 'remote import',
@@ -103,7 +103,7 @@ for (const file of walk(SRC)) {
     }
   })
 
-  // target="_blank" must have rel containing noopener on the same tag (tags can span lines).
+  // A target="_blank" link needs noopener in the same tag. The tag can span several lines.
   const source = lines.join('\n')
   const blank = /target\s*=\s*\{?\s*['"`]_blank['"`]\s*\}?/g
   let m

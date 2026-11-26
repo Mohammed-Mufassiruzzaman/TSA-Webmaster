@@ -117,7 +117,7 @@ async function until(fn, ms = 6000) {
   return last
 }
 
-// ----- activity drivers. Each one plays the activity through its hooks until it reports done.
+// ----- Activity drivers. Each one plays its activity until the page reports it done.
 
 const drivers = {
   async sorter(key, module, id) {

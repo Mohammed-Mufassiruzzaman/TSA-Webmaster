@@ -2,8 +2,7 @@ import type { ChangeEvent } from 'react'
 import { Search, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-// Search field adapted from the Kokonut action search bar: icon, live filter and a clear button.
-// It filters the list in place, so it is a plain input rather than a command palette.
+// Adapted from the Kokonut UI action search bar. A plain input that filters the list in place.
 export default function GlossarySearch({
   value,
   onChange,
@@ -31,7 +30,7 @@ export default function GlossarySearch({
           autoComplete="off"
           spellCheck={false}
           value={value}
-          placeholder="Try “prompt” or “bias”"
+          placeholder={'Try "prompt" or "bias"'}
           onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
           className="h-12 w-full rounded-[12px] border border-line-2 bg-surface-2 pr-12 pl-11 text-[17px] text-fg placeholder:text-fg-3 transition-[border-color] duration-200 focus-visible:border-accent [&::-webkit-search-cancel-button]:hidden"
         />

@@ -15,7 +15,7 @@ export default function Learn() {
       <PageHeader
         eyebrow="Course map"
         title="All lessons"
-        lede="Nine lessons and three checkpoints, about two hours in total. Each lesson has reading, one hands-on activity and a three-question check. Nothing is locked, so you can take them in any order."
+        lede="Nine lessons and three checkpoints, about two hours in total. Each lesson has reading, a hands-on activity, and a three-question check. Nothing is locked, so take them in any order."
       />
       <Section className="pt-12 md:pt-16">
         <div className="grid gap-6">

@@ -186,7 +186,7 @@ export function CiteBuilder() {
 
       <div data-cite-out aria-live="polite" className="mt-7 grid gap-4">
         <OutputRow title="MLA 9">
-          {`“${prompt.replace(/[.]$/, '')}” prompt. `}
+          {`"${prompt.replace(/[.]$/, '')}" prompt. `}
           <i>{tool}</i>
           {`, ${version ? `${version} version, ` : ''}${company}, ${mlaDate}${url ? `, ${endDot(cleanUrl(url))}` : '.'}`}
         </OutputRow>

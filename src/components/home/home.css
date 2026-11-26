@@ -1,7 +1,7 @@
 /* Home page only. Kept beside the home components so the global stylesheet stays untouched.
    Every animation here moves transform or opacity, and each one is switched off under reduced motion. */
 
-/* Watermelon marquee (pulled): the keyframes it expects. --duration and --gap come from the wrapper. */
+/* Keyframes for the topic marquee. --duration and --gap come from the wrapper. */
 @keyframes home-marquee {
   from {
     transform: translateX(0);

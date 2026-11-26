@@ -1,6 +1,5 @@
 // Sources data. Citations are split into plain text and italic parts, so no HTML
 // is ever parsed. Links are stored without a scheme and built as https in the page.
-// Content carried over from the first version of the site, updated for the rebuild.
 
 export type CitePart = string | { em: string }
 
@@ -50,7 +49,7 @@ export const DESIGN_REFERENCES: readonly Reference[] = [
   { id: "ref-wcag", cite: ["World Wide Web Consortium. (2023). ", { em: "Web content accessibility guidelines (WCAG) 2.2" }, "."], link: "www.w3.org/TR/WCAG22/", usedIn: ["color contrast, keyboard access, target sizes"] },
   { id: "ref-geist", cite: ["Vercel. (2024). ", { em: "Geist" }, " [Typeface]."], link: "vercel.com/font", usedIn: ["heading and interface typeface"] },
   { id: "ref-ofl", cite: ["SIL International. (2007). ", { em: "SIL Open Font License, version 1.1" }, "."], link: "openfontlicense.org/", usedIn: ["font licensing"] },
-  { id: "ref-emil", cite: ["Kowalski, E. (n.d.). ", { em: "Design engineering skills" }, " [Guidance for interface animation]."], link: "emilkowal.ski/", usedIn: ["motion timing and easing"] },
+  { id: "ref-emil", cite: ["Kowalski, E. (n.d.). ", { em: "Design engineering guidelines" }, " [Guidance for interface animation]."], link: "emilkowal.ski/", usedIn: ["motion timing and easing"] },
   { id: "ref-easing", cite: [{ em: "Easing.dev" }, ". (n.d.). Easing curve reference."], link: "www.easing.dev/", usedIn: ["animation curves"] },
   { id: "ref-react", cite: ["React Team. (n.d.). ",{"em":"React"}," [JavaScript library for user interfaces]. React documentation."], link: "react.dev", usedIn: ["Framework for every page"] },
   { id: "ref-vite", cite: ["Vite Team. (n.d.). ",{"em":"Vite"}," [Build tool and development server]."], link: "vite.dev", usedIn: ["Build and development server"] },
@@ -63,8 +62,9 @@ export const DESIGN_REFERENCES: readonly Reference[] = [
   { id: "ref-animejs", cite: ["Anime.js. (n.d.). ",{"em":"Anime.js"}," [JavaScript animation library]."], link: "animejs.com", usedIn: ["Line drawing and celebrations"] },
   { id: "ref-sonner", cite: ["Emil Kowalski. (n.d.). ",{"em":"Sonner"}," [Toast component for React]."], link: "sonner.emilkowal.ski", usedIn: ["Pop-up messages"] },
   { id: "ref-lucide", cite: ["Lucide. (n.d.). ",{"em":"Lucide"}," [Open source icon library]. ISC License."], link: "lucide.dev", usedIn: ["Icons"] },
-  { id: "ref-cfworkers", cite: ["Cloudflare. (n.d.). ",{"em":"Cloudflare Workers"}," [Developer documentation]."], link: "developers.cloudflare.com/workers/", usedIn: ["Hosting and the security Worker"] },
-  { id: "ref-cfaudit", cite: ["Cloudflare. (n.d.). ",{"em":"Security audit skill"}," [Guidance for AI coding tools]."], link: "github.com/cloudflare/security-audit-skill", usedIn: ["Security review"] },
+  { id: "ref-cfpages", cite: ["Cloudflare. (n.d.). ",{"em":"Cloudflare Pages Functions"}," [Developer documentation]."], link: "developers.cloudflare.com/pages/functions/", usedIn: ["Hosting and the security check"] },
+  { id: "ref-turnstile", cite: ["Cloudflare. (n.d.). ",{"em":"Cloudflare Turnstile"}," [Developer documentation]."], link: "developers.cloudflare.com/turnstile/", usedIn: ["Human check on first visit"] },
+  { id: "ref-cfaudit", cite: ["Cloudflare. (n.d.). ",{"em":"Security audit guide"}," [Guidance for AI coding tools]."], link: "github.com/cloudflare/security-audit-skill", usedIn: ["Security review"] },
   { id: "ref-owasp", cite: ["OWASP Foundation. (n.d.). ",{"em":"Secure Headers Project"},"."], link: "owasp.org/www-project-secure-headers/", usedIn: ["Security headers"] },
 ]
 
@@ -77,6 +77,6 @@ export const TECH_ROWS: readonly { part: string; uses: string }[] = [
   { part: 'Toasts', uses: 'Sonner.' },
   { part: 'Icons', uses: 'Lucide.' },
   { part: 'Fonts', uses: 'Geist and Geist Mono (SIL Open Font License, self-hosted).' },
-  { part: 'Hosting', uses: 'Cloudflare Workers with static assets and a small security Worker.' },
+  { part: 'Hosting', uses: 'Cloudflare Pages, with a small security worker that checks every request and runs the human check (Cloudflare Turnstile).' },
   { part: 'Progress storage', uses: "The browser's localStorage only." },
 ]

@@ -213,8 +213,8 @@ async function main() {
       try {
         const response = await loadAndReveal(page, route)
         if (route === '/nope') {
-          // vite preview falls back to index.html with status 200. The Worker (serve-check.mjs) sends the real 404.
-          // Here the rendered not-found page is the check.
+          // vite preview serves index.html with status 200 for unknown paths. The Worker (serve-check.mjs)
+          // sends the real 404, so here the rendered not-found page is the check.
           const shownNotFound = await page.getByRole('heading', { name: 'Nothing in this box' }).count()
           if (response?.status() !== 404 && !shownNotFound) issues.push({ tag, kind: 'not-found', detail: `expected 404, got ${response?.status()}` })
         } else if (!response || response.status() >= 400) {
