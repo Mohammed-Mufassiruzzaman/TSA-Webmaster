@@ -95,12 +95,14 @@ export const STATIC_SECURITY_HEADERS: readonly (readonly [string, string])[] = [
 
 // Headers for the human check pages and their files. Same as the site's headers except for
 // the CSP (see GATE_CONTENT_SECURITY_POLICY) and without Cross-Origin-Embedder-Policy.
+// Referrer-Policy is same-origin, not no-referrer: with no-referrer, Chrome sends "Origin: null"
+// on the form POST, and the verify endpoint would refuse the form. Other sites still get no referrer.
 export const GATE_SECURITY_HEADERS: readonly (readonly [string, string])[] = [
   ['Content-Security-Policy', GATE_CONTENT_SECURITY_POLICY],
   ['Strict-Transport-Security', HSTS],
   ['X-Content-Type-Options', 'nosniff'],
   ['X-Frame-Options', 'DENY'],
-  ['Referrer-Policy', 'no-referrer'],
+  ['Referrer-Policy', 'same-origin'],
   ['Permissions-Policy', PERMISSIONS_POLICY],
   ['Cross-Origin-Opener-Policy', 'same-origin'],
   ['Cross-Origin-Resource-Policy', 'same-origin'],
@@ -129,7 +131,7 @@ export function applySecurityHeaders(
 ): void {
   for (const [name, value] of STATIC_SECURITY_HEADERS) headers.set(name, value)
   headers.set('Cache-Control', cacheControlFor(options.pathname, options.status, options.contentType, options.gated))
-  headers.set('Vary', 'Cookie')
+  if (options.gated) headers.set('Vary', 'Cookie')
   headers.delete('Access-Control-Allow-Origin')
 }
 
