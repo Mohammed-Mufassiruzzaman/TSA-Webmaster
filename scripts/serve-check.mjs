@@ -1,10 +1,10 @@
-// Local check of the built site as the Pages Worker serves it. Nothing here touches a live URL.
+// Local check of the built site as the Worker serves it. Nothing here touches a live URL.
 //
-//   npm run build                         (builds dist/ and dist/_worker.js)
+//   npm run build                         (builds dist/)
 //   node scripts/serve-check.mjs          (Node 22.18 or newer; on 22.12 add --experimental-strip-types)
 //
 // 1. Confirms the Sonner CSS hash in worker/headers.ts matches node_modules.
-// 2. Starts `wrangler pages dev` on 127.0.0.1:8787 with Cloudflare's TEST Turnstile keys.
+// 2. Starts `wrangler dev` on 127.0.0.1:8787 with Cloudflare's TEST Turnstile keys.
 // 3. Checks the human check without a pass: the check page, its files, the open paths,
 //    the verify endpoint (origin, size, type, token rules), and the signed cookie (tampered,
 //    expired, too far ahead, wrong secret).
@@ -60,8 +60,12 @@ const emptyHash = `sha256-${createHash('sha256').update('', 'utf8').digest('base
 if (emptyHash !== EMPTY_STYLE_HASH) fail('EMPTY_STYLE_HASH is not the SHA-256 of the empty string')
 
 // ---- dist must exist ------------------------------------------------------------
-if (!existsSync(join(DIST, 'index.html')) || !existsSync(join(DIST, '_worker.js'))) {
-  console.error('dist/index.html or dist/_worker.js is missing. Run `npm run build` first.')
+if (!existsSync(join(DIST, 'index.html'))) {
+  console.error('dist/index.html is missing. Run `npm run build` first.')
+  process.exit(1)
+}
+if (existsSync(join(DIST, '_worker.js'))) {
+  console.error('dist/_worker.js should not exist. Delete dist/ and run `npm run build` again.')
   process.exit(1)
 }
 const indexHtml = readFileSync(join(DIST, 'index.html'), 'utf8')
@@ -70,12 +74,13 @@ const fontFile = readdirSync(join(DIST, 'assets')).find((f) => f.endsWith('.woff
 const fontPath = fontFile ? `/assets/${fontFile}` : null
 if (!jsPath || !fontPath) fail('dist/ has no JS asset or no font to check')
 
-// ---- 2. wrangler pages dev -------------------------------------------------------
+// ---- 2. wrangler dev -------------------------------------------------------------
+// The --var flags win over the site key in wrangler.jsonc, so the test keys are used here.
 const wrangler = spawn(
   'npx',
   [
-    'wrangler', 'pages', 'dev', './dist', '--port', String(PORT), '--ip', '127.0.0.1',
-    '-b', `TURNSTILE_SITE_KEY=${TEST_SITE_KEY}`, '-b', `TURNSTILE_SECRET_KEY=${TEST_SECRET}`,
+    'wrangler', 'dev', '--port', String(PORT), '--ip', '127.0.0.1',
+    '--var', `TURNSTILE_SITE_KEY:${TEST_SITE_KEY}`, '--var', `TURNSTILE_SECRET_KEY:${TEST_SECRET}`,
   ],
   {
     cwd: ROOT,
@@ -477,7 +482,7 @@ async function browserCheck() {
 // ---- run ----------------------------------------------------------------------------
 async function main() {
   if (!(await waitForServer())) {
-    fail(`wrangler pages dev did not start. Log tail:\n${wranglerLog.slice(-800)}`)
+    fail(`wrangler dev did not start. Log tail:\n${wranglerLog.slice(-800)}`)
     return
   }
   await gateWithoutPass()

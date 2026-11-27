@@ -38,7 +38,7 @@ Unboxed is a React application. The stack is pinned to exact versions in `packag
 - Sonner 2.0.8 for toasts, and Lucide React 1.72.0 for icons
 - React Bits, Kokonut UI and Watermelon UI component code, copied into `src/` and adapted
 - Geist and Geist Mono (`@fontsource-variable` 5.3.0), self-hosted
-- Cloudflare Pages for the static site, with a small security Worker that checks every request and runs the human check (Cloudflare Turnstile). Local checks use Wrangler 4.160.1.
+- A Cloudflare Worker with static assets for the site, with a small security Worker that checks every request and runs the human check (Cloudflare Turnstile). Local checks use Wrangler 4.160.1.
 
 **No website builder or content management system was used.** Every page is code in this repository.
 
@@ -52,7 +52,7 @@ src/                the application: pages, lessons, activities, components, sty
 worker/             the security Worker: security headers, the human check, and the 404 and 405 responses
 public/             favicon, web manifest, robots.txt, the trusted-types policy, docs/*.pdf
 docs/               SECURITY.md (security summary) and pdf/ (the two TSA PDF working copies)
-scripts/            build-pdfs.mjs, build-worker.mjs, check-security.mjs, pull-registry.mjs and the test scripts
+scripts/            build-pdfs.mjs, check-security.mjs, pull-registry.mjs and the test scripts
 wrangler.jsonc      Cloudflare configuration: the Worker, the static assets folder (dist/) and preview settings
 ```
 
@@ -63,12 +63,12 @@ Use Node.js 22.12 or newer.
 ```bash
 npm ci                          # install exact versions from package-lock.json
 npm run dev                     # local development server
-npm run build                   # type check, build the site with Vite, then bundle the Worker into dist/_worker.js
+npm run build                   # type check, then build the site with Vite into dist/
 npm run typecheck               # type check the app and the Worker
 npm run check:security          # scan src/ and index.html for unsafe code patterns
 npm run test:e2e                # browser tests of every route, activity and quiz
 npm run test:layout             # layout checks at phone and desktop widths
-npm run test:headers            # check headers and status codes through wrangler pages dev (Cloudflare test keys)
+npm run test:headers            # check headers and status codes through wrangler dev (Cloudflare test keys)
 node scripts/build-pdfs.mjs     # print docs/pdf/*.html to public/docs/*.pdf (Playwright)
 ```
 
@@ -77,13 +77,14 @@ the resources and AI reflection runs past four pages.
 
 ## Hosting and deployment
 
-The site is hosted on Cloudflare Pages as the project `unboxed-ai`, at https://unboxed-ai.pages.dev.
-Cloudflare's GitHub integration builds it with `npm run build` and publishes the `dist/` folder.
-`dist/_worker.js` is the security Worker. `scripts/build-worker.mjs` bundles `worker/index.ts` into it with esbuild, as one
-unminified ES module with no source map. `npm run build` runs it after the Vite build.
+The site is a Cloudflare Worker named `tsa-webmaster`, with static assets, at
+https://tsa-webmaster.mmufassiruzzaman.workers.dev. The Worker is `worker/index.ts`. Wrangler bundles it,
+and `run_worker_first` sends every request through it before the static files. The static files come
+from the `dist/` folder that `npm run build` makes.
 
-Pushes to `main` deploy production. Other branches get preview deployments. The `redesign`
-branch previews are at https://redesign.unboxed-ai.pages.dev.
+Cloudflare Workers Builds builds the site from GitHub. Pushes to `main` deploy production with
+`npx wrangler deploy`. Each other branch gets a preview build, run with `npx wrangler preview`. The
+`redesign` branch preview is at https://redesign-tsa-webmaster.mmufassiruzzaman.workers.dev.
 
 ## Security
 

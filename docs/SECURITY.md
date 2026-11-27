@@ -51,7 +51,7 @@ the pass expires.
   about the visitor. The signing key comes from the Turnstile secret. The Worker refuses an expiry more than
   12 hours ahead.
 - **Keys.** The site key is public. It is `TURNSTILE_SITE_KEY` in `wrangler.jsonc`. The secret is
-  `TURNSTILE_SECRET_KEY`, a Cloudflare Pages secret. It is never stored in git.
+  `TURNSTILE_SECRET_KEY`, a Worker secret. It is never stored in git.
 
 ## Headers on every response
 
@@ -104,9 +104,10 @@ Only confirmed issues carry a severity. Hardening items are not vulnerabilities.
 
 **Hardening (not vulnerabilities)**
 
-3. Branch previews are public. Cloudflare Pages gives each branch a preview URL, and anyone with the link
-   can open it. A preview shows that branch's static site, which may include work not yet released. Owner
-   decision: keep previews for review, or turn them off in the Cloudflare Pages settings.
+3. Branch previews are public. Each branch gets a preview build at `<branch>-tsa-webmaster.mmufassiruzzaman.workers.dev`
+   (`preview_urls` is on in `wrangler.jsonc`), and anyone with the link can open it. A preview runs the same
+   Worker and shows that branch's site, which may include work not yet released. Owner decision: keep previews
+   for review, or set `preview_urls` to `false`.
 4. Component code is copied, not pinned. `scripts/pull-registry.mjs` writes code from three registries
    into `src/`. It has no checksum. The copies are reviewed by hand and checked by `check:security`.
 5. Runtime style elements from Motion. `src/components/activities/Sorter.tsx`, `src/components/activities/PromptLab.tsx`
@@ -118,7 +119,7 @@ Only confirmed issues carry a severity. Hardening items are not vulnerabilities.
 **Needs validation (cannot be checked from the repository)**
 
 7. The live address: confirm the headers, HSTS, cache behavior and the human check after each deploy with
-   `curl -sI <address>`. Local checks use `wrangler pages dev`.
+   `curl -sI <address>`. Local checks use `wrangler dev`.
 8. Firefox and Safari do not enforce Trusted Types. Their CSP and header behavior was not tested.
 9. Cloudflare account settings (rate limits, bot rules, the Turnstile widget and its secret, HSTS preload
     submission) are not in the repo.
@@ -128,8 +129,8 @@ Only confirmed issues carry a severity. Hardening items are not vulnerabilities.
 ```
 npm run check:security        # forbidden patterns in src/ and index.html
 npm run typecheck             # app and Worker types
-npm run build                 # build dist/ and dist/_worker.js
-npm run test:headers          # headers, statuses, the check and the cookie, through wrangler pages dev
+npm run build                 # build dist/
+npm run test:headers          # headers, statuses, the check and the cookie, through wrangler dev
                               # (node scripts/serve-check.mjs; add Playwright for the browser check)
 npm audit --omit=dev          # production dependencies
 ```

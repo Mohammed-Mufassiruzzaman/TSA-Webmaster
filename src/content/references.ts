@@ -62,7 +62,7 @@ export const DESIGN_REFERENCES: readonly Reference[] = [
   { id: "ref-animejs", cite: ["Anime.js. (n.d.). ",{"em":"Anime.js"}," [JavaScript animation library]."], link: "animejs.com", usedIn: ["Line drawing and celebrations"] },
   { id: "ref-sonner", cite: ["Emil Kowalski. (n.d.). ",{"em":"Sonner"}," [Toast component for React]."], link: "sonner.emilkowal.ski", usedIn: ["Pop-up messages"] },
   { id: "ref-lucide", cite: ["Lucide. (n.d.). ",{"em":"Lucide"}," [Open source icon library]. ISC License."], link: "lucide.dev", usedIn: ["Icons"] },
-  { id: "ref-cfpages", cite: ["Cloudflare. (n.d.). ",{"em":"Cloudflare Pages Functions"}," [Developer documentation]."], link: "developers.cloudflare.com/pages/functions/", usedIn: ["Hosting and the security check"] },
+  { id: "ref-cfassets", cite: ["Cloudflare. (n.d.). ",{"em":"Cloudflare Workers static assets"}," [Developer documentation]."], link: "developers.cloudflare.com/workers/static-assets/", usedIn: ["Hosting and the security check"] },
   { id: "ref-turnstile", cite: ["Cloudflare. (n.d.). ",{"em":"Cloudflare Turnstile"}," [Developer documentation]."], link: "developers.cloudflare.com/turnstile/", usedIn: ["Human check on first visit"] },
   { id: "ref-cfaudit", cite: ["Cloudflare. (n.d.). ",{"em":"Security audit guide"}," [Security review checklist]."], link: "github.com/cloudflare/security-audit-skill", usedIn: ["Security review"] },
   { id: "ref-owasp", cite: ["OWASP Foundation. (n.d.). ",{"em":"Secure Headers Project"},"."], link: "owasp.org/www-project-secure-headers/", usedIn: ["Security headers"] },
@@ -77,6 +77,6 @@ export const TECH_ROWS: readonly { part: string; uses: string }[] = [
   { part: 'Toasts', uses: 'Sonner.' },
   { part: 'Icons', uses: 'Lucide.' },
   { part: 'Fonts', uses: 'Geist and Geist Mono (SIL Open Font License, self-hosted).' },
-  { part: 'Hosting', uses: 'Cloudflare Pages, with a small security worker that checks every request and runs the human check (Cloudflare Turnstile).' },
+  { part: 'Hosting', uses: 'Cloudflare Workers with static assets, and a small security Worker that checks every request and runs the human check (Cloudflare Turnstile).' },
   { part: 'Progress storage', uses: "The browser's localStorage only." },
 ]

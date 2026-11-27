@@ -123,8 +123,7 @@ export function cacheControlFor(pathname: string, status: number, contentType: s
 }
 
 // Applies the site's security headers and cache policy to a response's headers, in place.
-// Access-Control-Allow-Origin is removed because Pages adds it to every asset, and the site
-// should not be readable from other origins.
+// Access-Control-Allow-Origin is removed, so other origins cannot read the site's files.
 export function applySecurityHeaders(
   headers: Headers,
   options: { pathname: string; status: number; contentType: string | null; gated: boolean },

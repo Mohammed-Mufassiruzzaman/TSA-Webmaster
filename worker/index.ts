@@ -1,7 +1,7 @@
-// Cloudflare Pages advanced-mode Worker (bundled to dist/_worker.js by scripts/build-worker.mjs).
-// Pages runs it for every request. It answers the human check, then serves the site's files
-// through env.ASSETS, and adds the security headers from worker/headers.ts to every response,
-// including 404, 405 and 414 responses.
+// The Cloudflare Worker for the site. Wrangler bundles it (see wrangler.jsonc, main). It runs for
+// every request, because run_worker_first is on. It answers the human check, then serves the
+// site's files through env.ASSETS, and adds the security headers from worker/headers.ts to every
+// response, including 404, 405 and 414 responses.
 
 import { applySecurityHeaders } from './headers'
 import { isKnownRoute } from './routes'
@@ -39,7 +39,7 @@ export default {
     const asset = await env.ASSETS.fetch(request)
     const contentType = asset.headers.get('Content-Type')
 
-    // Pages answers unknown HTML paths with the app shell (SPA fallback, status 200).
+    // Static assets answer unknown HTML paths with the app shell (single-page fallback, status 200).
     // Those become a real 404 with the same body, so the React NotFound page shows with status 404.
     const isShellFallback = asset.status === 200 && (contentType ?? '').startsWith('text/html')
     const status = isShellFallback && !isKnownRoute(url.pathname) ? 404 : asset.status

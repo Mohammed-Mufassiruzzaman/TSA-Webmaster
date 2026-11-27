@@ -1,6 +1,6 @@
 # Copy this file to .dev.vars for local runs only. .dev.vars is ignored by git.
-# These are Cloudflare's public TEST keys. The test widget and the test secret always pass,
+# For wrangler dev. These are Cloudflare's public TEST keys. The test widget and the test secret always pass,
 # so they must never be used in production. In production the site key is in wrangler.jsonc
-# and the secret is a Pages secret named TURNSTILE_SECRET_KEY.
+# and the secret is a Worker secret named TURNSTILE_SECRET_KEY.
 TURNSTILE_SITE_KEY=1x00000000000000000000AA
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

@@ -1,11 +1,22 @@
 {
-  // Cloudflare Pages project. Built from GitHub with `npm run build`; the output is dist/,
-  // and dist/_worker.js (made by scripts/build-worker.mjs) is the security Worker.
-  // TURNSTILE_SITE_KEY is public and lives here. The secret TURNSTILE_SECRET_KEY is a Pages secret, never in the repo.
+  // The site is a Cloudflare Worker with static assets, at
+  // https://tsa-webmaster.mmufassiruzzaman.workers.dev. Workers Builds builds it from GitHub.
+  // run_worker_first sends every request through worker/index.ts first.
+  // TURNSTILE_SITE_KEY is public and lives here. The secret TURNSTILE_SECRET_KEY is a Worker secret, never in the repo.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "unboxed-ai",
-  "pages_build_output_dir": "./dist",
+  "name": "tsa-webmaster",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "previews": {},
+  "observability": { "enabled": false },
   "vars": {
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGVAnY9hiertDEOT"
   }
