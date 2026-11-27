@@ -15,7 +15,12 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": true
   },
-  "previews": {},
+  // Previews do not inherit the top-level vars, so the public site key is repeated here.
+  "previews": {
+    "vars": {
+      "TURNSTILE_SITE_KEY": "0x4AAAAAAGVAnY9hiertDEOT"
+    }
+  },
   "observability": { "enabled": false },
   "vars": {
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGVAnY9hiertDEOT"
