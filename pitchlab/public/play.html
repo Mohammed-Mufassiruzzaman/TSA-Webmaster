@@ -3,184 +3,419 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Breakaway 1v1 · pitchlab</title>
-<meta name="description" content="Real-time 1v1. One ball, one goal each, ninety seconds. First to five.">
+<meta name="theme-color" content="#1B212C">
+<title>Play · Take-On lobby · pitchlab</title>
+<meta name="description" content="Take-On lobby: play a CPU, find an online match, invite a friend with a room code, chat and check the rankings.">
 <link rel="stylesheet" href="/styles.css">
 <style>
-  [hidden] { display: none !important; }
-  .play-wrap { display: grid; gap: 20px; padding-top: 24px; padding-bottom: 32px; }
-  .play-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
-  .play-seg{display:inline-flex;gap:2px;padding:3px;background:var(--bg-deep);border:1px solid var(--border);border-radius:8px}
-  .play-seg a,.play-seg span{display:block;padding:7px 16px;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none}
-  .play-seg a:hover{color:var(--text-hi)}
-  .play-seg .on{background:var(--accent);color:#131720}
-  .play-head .title-xl span { color: var(--accent); }
-  .lobby { display: grid; gap: 16px; }
-  .lobby .full { grid-column: 1 / -1; }
-  .lobby-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .lobby-row .input { flex: 1 1 140px; min-width: 0; }
-  .input.wide { width: 100%; }
-  .field-label { display: block; margin-bottom: 6px; }
-  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn-row .btn { flex: 1 1 160px; }
-  .status-line { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-  .status-line .stat-num { color: var(--text-hi); }
-  .msg { min-height: 18px; color: var(--accent); font-size: 12px; }
-  @media (min-width: 760px) {
-    .lobby { grid-template-columns: 1fr 1fr; }
+  .lobby-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    font-size: 12px;
+    color: var(--text);
+  }
+  .lobby-stats .stat-line { display: inline-flex; align-items: center; gap: 6px; }
+  .lobby-stats .q { color: var(--muted); }
+
+  .lobby {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 320px;
+    gap: 16px;
+    align-items: start;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 16px 16px 32px;
+  }
+  .lobby > * { min-width: 0; }
+
+  /* Sidebar */
+  .side {
+    position: sticky;
+    top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 14px;
+  }
+  .side h2 { font-size: 11px; margin: 14px 0 6px; }
+  .side h2:first-child { margin-top: 0; }
+  .side-nav { display: flex; flex-direction: column; gap: 2px; }
+  .side-nav a,
+  .side-nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 7px 10px;
+    border-radius: var(--radius-btn);
+    color: var(--text);
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+  .side-nav a:hover,
+  .side-nav button:hover { background: var(--surface-2); color: var(--text-hi); }
+
+  /* Shared pieces */
+  .box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 16px;
+  }
+  .box + .box { margin-top: 16px; }
+  .box h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+  .box-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    background: var(--bg-deep);
+    border-radius: var(--radius-card);
+  }
+  .seg button {
+    font: inherit;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-btn);
+    padding: 8px 6px;
+    cursor: pointer;
+    min-width: 0;
+    text-align: center;
+  }
+  .seg button small { display: block; font-size: 11px; color: var(--muted); }
+  .seg button strong { display: block; color: var(--text-hi); font-weight: 700; font-size: 14px; }
+  .seg button[aria-pressed="true"] { background: var(--surface-2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .seg button[aria-pressed="true"] strong { color: #67D4F5; }
+
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 8px 14px;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-hi);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    max-width: 100%;
+    text-align: center;
+  }
+  .btn-line:hover { border-color: rgba(255,255,255,.2); }
+
+  .input-plain {
+    width: 100%;
+    min-width: 0;
+    background: var(--bg-deep);
+    color: var(--text-hi);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-btn);
+    padding: 9px 11px;
+    font: inherit;
+  }
+  .input-plain::placeholder { color: var(--muted); }
+
+  /* Your team */
+  .team { display: flex; gap: 14px; align-items: center; }
+  .avatar {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #FFCD57, #E89B2A);
+    color: #131720;
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .team-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .elo { font-size: 12px; color: var(--muted); }
+  .elo b { color: var(--text-hi); font-weight: 700; }
+
+  /* Invite */
+  .invite {
+    background: transparent;
+    border-style: dashed;
+    border-color: rgba(255,255,255,.18);
+  }
+  .invite p { color: var(--muted); margin-bottom: 12px; }
+  .code-big {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: .22em;
+    color: var(--text-hi);
+  }
+  .link-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .link-row .input-plain { flex: 1 1 200px; font-size: 12px; }
+  .invite-foot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .note { font-size: 12px; color: var(--muted); min-height: 1em; }
+
+  .join-row { display: flex; gap: 8px; margin-top: 12px; }
+  .join-row .input-plain {
+    flex: 1 1 0;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    font-weight: 700;
+    max-width: 100%;
+  }
+  .join-row .btn-line { flex: 0 0 auto; }
+  .err { color: #E5484D; font-size: 12px; min-height: 1em; margin-top: 6px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+  .tabs button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 8px 12px;
+    margin-bottom: -1px;
+    cursor: pointer;
+  }
+  .tabs button[aria-selected="true"] { color: var(--text-hi); border-bottom-color: #67D4F5; }
+
+  .chat-status { font-size: 12px; color: var(--muted); }
+  .chat-status[data-state="live"] { color: var(--live); }
+  .chat-log {
+    height: 340px;
+    overflow-y: auto;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-btn);
+    padding: 10px 12px;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+  }
+  .msg { margin: 0 0 6px; font-size: 13px; color: var(--text); }
+  .msg .n { font-weight: 700; color: var(--text-hi); margin-right: 6px; }
+  .msg .t { font-size: 11px; color: var(--muted); margin-right: 6px; }
+  .msg.sys { color: var(--muted); font-style: italic; }
+  .chat-form { display: flex; gap: 8px; margin-top: 10px; }
+  .chat-form .input-plain { flex: 1 1 0; }
+  .chat-form .btn-line { flex: 0 0 auto; }
+
+  .leaders { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; }
+  .leaders li {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .leaders li .rk { color: var(--muted); }
+  .leaders li .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-hi); }
+  .leaders li .el { font-weight: 700; color: var(--text-hi); }
+  .leaders li.me { background: rgba(103,212,245,.08); }
+
+  /* Setup (right panel) */
+  .setup { position: sticky; top: 16px; }
+  .sect-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+  .sect + .sect { margin-top: 14px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; min-height: 2.6em; }
+
+  .primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: var(--radius-btn);
+    background: #67D4F5;
+    color: #0B1620;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    text-decoration: none;
+    text-align: center;
+    border: 0;
+    cursor: pointer;
+  }
+  .primary:hover { background: #8BE0F8; }
+
+  .secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .secondary .btn-line { width: 100%; }
+
+  .view-row { display: flex; align-items: center; gap: 10px; }
+  .view-row .seg { flex: 1 1 auto; --cols: 2; }
+
+  @media (max-width: 1100px) {
+    .lobby { grid-template-columns: 180px minmax(0, 1fr) 280px; }
   }
 
-  #game { display: grid; gap: 10px; }
-  .scorebar {
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
-    background: var(--bg-deep); border: 1px solid var(--border); border-radius: 8px;
-    padding: 10px 14px; font-variant-numeric: tabular-nums;
+  @media (max-width: 900px) {
+    .lobby { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 28px; }
+    .side { display: none; }
+    .setup { position: static; order: -1; }
   }
-  .sb-team { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-hi); min-width: 0; }
-  .sb-team.right { justify-content: flex-end; text-align: right; }
-  .sb-team .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-  .sb-team .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sb-mid { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .sb-score { font-size: 28px; font-weight: 800; color: var(--text-hi); letter-spacing: .04em; }
-  .sb-clock { font-size: 11px; color: var(--muted); letter-spacing: .12em; }
 
-  .stage { position: relative; width: 100%; max-width: min(1000px, calc((100vh - 230px) * 1000 / 600)); min-width: min(100%, 320px); margin: 0 auto; }
-  .stage canvas {
-    display: block; width: 100%; height: auto; aspect-ratio: 1000 / 600;
-    border-radius: 8px; border: 1px solid var(--border); background: #17322f;
-    touch-action: none;
-  }
-  .overlay {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 12px; text-align: center;
-    padding: 16px; border-radius: 8px; background: rgba(19, 23, 32, .78);
-  }
-  .overlay .big { font-size: clamp(26px, 5vw, 46px); font-weight: 800; text-transform: uppercase; color: var(--text-hi); letter-spacing: .02em; margin: 0; }
-  .overlay .big em { font-style: normal; color: var(--accent); }
-  .overlay p { margin: 0; color: var(--text); max-width: 48ch; }
-  .overlay .btn-row { justify-content: center; }
-  .overlay .btn-row .btn { flex: 0 1 auto; }
-  .overlay .hint { font-size: 12px; color: var(--muted); }
-
-  .game-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .controls-hint { color: var(--muted); font-size: 12px; }
-
-  .touch { display: none; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 4px 0; touch-action: none; user-select: none; -webkit-user-select: none; }
-  .touch.on { display: flex; }
-  .joy {
-    width: 132px; height: 132px; border-radius: 50%; position: relative; touch-action: none;
-    background: var(--surface); border: 1px solid var(--border);
-  }
-  .joy-knob {
-    position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; border-radius: 50%;
-    transform: translate(-50%, -50%); background: rgba(255, 205, 87, .35); border: 2px solid var(--accent);
-    pointer-events: none;
-  }
-  .kick-btn {
-    width: 104px; height: 104px; border-radius: 50%; border: 0; touch-action: none;
-    background: linear-gradient(180deg, var(--accent), var(--accent-2));
-    color: #131720; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+  @media (max-width: 480px) {
+    .lobby { padding: 12px 16px 24px; gap: 12px; }
+    .box { padding: 14px; }
+    .chat-log { height: 280px; }
+    .team { gap: 12px; }
+    .avatar { flex-basis: 52px; width: 52px; height: 52px; font-size: 22px; }
+    .code-big { font-size: 22px; }
+    .lobby-stats { padding: 10px 12px; }
   }
 </style>
 </head>
 <body>
 <div id="site-header"></div>
 
-<main class="page play-wrap">
-  <header class="play-head">
-    <div><div class="label">FULL PITCH · 1V1</div>
-    <h1 class="title-xl">BREAKAWAY <span>1V1</span></h1></div>
-    <nav class="play-seg" aria-label="View">
-      <span class="on" aria-current="page">2D</span>
-      <a id="seg3d" href="/play3d">3D</a>
+<main class="lobby" id="lobby">
+  <aside class="side" aria-label="Lobby menu">
+    <h2 class="label">Play</h2>
+    <div class="view-row" style="margin-bottom:8px">
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-view="2d" aria-pressed="true">2D</button>
+        <button type="button" data-view="3d" aria-pressed="false">3D</button>
+      </div>
+    </div>
+    <nav class="side-nav" aria-label="Lobby">
+      <a href="#party" data-side="party">Party</a>
+      <button type="button" data-side="rankings">Rankings</button>
+      <a href="#" data-game="learn" data-path="/game?mode=learn">Learn to play</a>
+      <a href="#" data-game="practice" data-path="/game?mode=practice">Shoot around</a>
     </nav>
-  </header>
-  <script>document.getElementById('seg3d').href='/play3d'+location.search;</script>
+    <h2 class="label">Analytics</h2>
+    <nav class="side-nav" aria-label="Analytics">
+      <a href="/stats">Stats</a>
+      <a href="/pvp">Compare</a>
+      <a href="/shotmap">Shot Map</a>
+      <a href="/teams">Teams</a>
+      <a href="/glossary">Glossary</a>
+    </nav>
+  </aside>
 
-  <section id="lobby" class="card lobby">
-    <div class="full">
-      <label class="label field-label" for="name">Your name</label>
-      <input id="name" class="input wide" type="text" maxlength="16" placeholder="Player" autocomplete="nickname" spellcheck="false">
+  <section class="center" id="party" aria-label="Party">
+    <div class="lobby-stats" aria-live="polite">
+      <span class="stat-line"><span class="live-dot" aria-hidden="true"></span><span id="st-online">—</span> players online</span>
+      <span class="stat-line"><span id="st-games">—</span> games played</span>
+      <span class="stat-line q">Queue <span id="st-q">1s — · 2s — · 3s —</span></span>
     </div>
 
-    <div class="btn-row">
-      <button id="btnQuick" class="btn btn-primary" type="button">Quick match</button>
-      <button id="btnBot" class="btn btn-ghost" type="button">Play bot</button>
-    </div>
-
-    <div class="btn-row">
-      <button id="btnCreate" class="btn btn-ghost" type="button">Create room</button>
-    </div>
-
-    <div>
-      <label class="label field-label" for="joinCode">Join room</label>
-      <div class="lobby-row">
-        <input id="joinCode" class="input" type="text" maxlength="4" placeholder="CODE" autocomplete="off" spellcheck="false" style="text-transform: uppercase">
-        <button id="btnJoin" class="btn btn-ghost" type="button">Join room</button>
-      </div>
-    </div>
-
-    <div class="full">
-      <div class="status-line">
-        <span><span class="live-dot"></span> <span class="stat-num" id="online">—</span> online now</span>
-        <span><span class="stat-num" id="games">—</span> games played</span>
-      </div>
-      <div class="msg" id="lobbyMsg" role="status" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section id="game" hidden>
-    <div class="scorebar">
-      <div class="sb-team"><span class="dot" style="background: var(--home)"></span><span class="nm" id="nmHome">Home</span></div>
-      <div class="sb-mid">
-        <div class="sb-score"><span id="scHome">0</span> – <span id="scAway">0</span></div>
-        <div class="sb-clock" id="clock">1:30</div>
-      </div>
-      <div class="sb-team right"><span class="nm" id="nmAway">Away</span><span class="dot" style="background: var(--away)"></span></div>
-    </div>
-
-    <div class="stage">
-      <canvas id="pitch" width="1000" height="600" aria-label="Pitch"></canvas>
-
-      <div class="overlay" id="ovWait" hidden>
-        <p class="big" id="waitTitle">Waiting for opponent…</p>
-        <p id="waitInfo"></p>
-        <div class="btn-row">
-          <button class="btn btn-ghost" id="btnCopy" type="button" hidden>Copy link</button>
-          <button class="btn btn-ghost" id="btnCancel" type="button">Cancel</button>
-        </div>
-      </div>
-
-      <div class="overlay" id="ovGoal" hidden>
-        <p class="big">GOAL! <em id="goalBy"></em></p>
-      </div>
-
-      <div class="overlay" id="ovEnd" hidden>
-        <p class="big" id="endTitle">You win</p>
-        <p id="endSub"></p>
-        <div class="btn-row">
-          <button class="btn btn-primary" id="btnAgain" type="button">Play again</button>
-          <button class="btn btn-ghost" id="btnBack" type="button">Back to lobby</button>
+    <div class="box" style="margin-top:16px">
+      <div class="team">
+        <div class="avatar" id="avatar" aria-hidden="true">P</div>
+        <div class="team-body">
+          <div class="box-head" style="margin:0"><h2>Your team</h2></div>
+          <input class="input-plain" id="name" type="text" maxlength="16" autocomplete="off" aria-label="Your name" placeholder="Player">
+          <div class="elo" id="elo">Elo <b>1200</b></div>
         </div>
       </div>
     </div>
 
-    <div class="touch" id="touch">
-      <div class="joy" id="joy" aria-label="Move joystick"><div class="joy-knob" id="knob"></div></div>
-      <button class="kick-btn" id="kick" type="button" aria-label="Kick">Kick</button>
+    <div class="box invite" style="margin-top:16px">
+      <div class="box-head"><h2>Invite friends</h2></div>
+      <p>Make a room code and send the link. Your friends join your team or the other side.</p>
+      <div id="invite-live" hidden>
+        <div class="code-big" id="code" aria-label="Room code">----</div>
+        <div class="link-row">
+          <input class="input-plain" id="link" type="text" readonly aria-label="Room link">
+          <button type="button" class="btn-line" id="copy">Copy link</button>
+        </div>
+      </div>
+      <div class="invite-foot">
+        <button type="button" class="btn-line" id="new-code">New code</button>
+        <span class="note" id="copy-note" role="status"></span>
+      </div>
     </div>
 
-    <div class="game-foot">
-      <span class="controls-hint">WASD or arrows to move · Space or K to kick</span>
-      <button class="btn btn-ghost" id="btnLeave" type="button">Leave</button>
+    <div class="box" style="margin-top:16px">
+      <div class="box-head"><h2>Have a code?</h2></div>
+      <form class="join-row" id="join-form" autocomplete="off">
+        <input class="input-plain" id="join-code" type="text" maxlength="4" placeholder="ABCD" aria-label="Room code to join">
+        <button type="submit" class="btn-line">Join</button>
+      </form>
+      <div class="err" id="join-err" role="alert"></div>
+    </div>
+
+    <div class="box" style="margin-top:16px">
+      <div class="tabs" role="tablist" aria-label="Lobby sections">
+        <button type="button" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true">Lobby chat</button>
+        <button type="button" role="tab" id="tab-ranks" aria-controls="panel-ranks" aria-selected="false">Rankings</button>
+      </div>
+
+      <div id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+        <div class="chat-status" id="chat-status" role="status">Connecting…</div>
+        <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <input class="input-plain" id="chat-input" type="text" maxlength="140" placeholder="Message the lobby" aria-label="Message the lobby">
+          <button type="submit" class="btn-line" id="chat-send">Send</button>
+        </form>
+      </div>
+
+      <div id="panel-ranks" role="tabpanel" aria-labelledby="tab-ranks" hidden>
+        <ol class="leaders" id="leaders"></ol>
+        <p class="note" id="leaders-note" style="margin-top:8px">Top 20 by Elo.</p>
+      </div>
     </div>
   </section>
 
-  <p class="controls-hint">Live matches run on Cloudflare Workers and Durable Objects.</p>
+  <section class="box setup" aria-label="Match setup">
+    <div class="sect">
+      <p class="sect-label">Opponent</p>
+      <div class="seg" style="--cols:3" role="group" aria-label="Opponent">
+        <button type="button" data-opp="cpu" aria-pressed="false"><strong>CPU</strong><small>Co-op</small></button>
+        <button type="button" data-opp="online" aria-pressed="true"><strong>Online</strong><small>Ranked</small></button>
+        <button type="button" data-opp="room" aria-pressed="false"><strong>Each other</strong><small>Invite first</small></button>
+      </div>
+    </div>
+
+    <div class="sect">
+      <p class="sect-label">Size</p>
+      <div class="seg" style="--cols:3" role="group" aria-label="Team size">
+        <button type="button" data-size="1" aria-pressed="false"><strong>1s</strong><small>1v1</small></button>
+        <button type="button" data-size="2" aria-pressed="true"><strong>2s</strong><small>2v2</small></button>
+        <button type="button" data-size="3" aria-pressed="false"><strong>3s</strong><small>3v3</small></button>
+      </div>
+    </div>
+
+    <p class="hint" id="hint"></p>
+
+    <a class="primary" id="primary" href="/game?mode=queue&amp;size=2&amp;view=2d">Find 2s</a>
+
+    <div class="secondary">
+      <a class="btn-line" id="learn" href="/game?mode=learn&amp;view=2d" data-game="learn" data-path="/game?mode=learn">Learn to play</a>
+      <a class="btn-line" id="practice" href="/game?mode=practice&amp;view=2d" data-game="practice" data-path="/game?mode=practice">Shoot around</a>
+    </div>
+
+    <div class="sect" style="margin-top:16px">
+      <p class="sect-label">View</p>
+      <div class="view-row">
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="2d" aria-pressed="true">2D</button>
+          <button type="button" data-view="3d" aria-pressed="false">3D</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div id="site-footer"></div>
 <script src="/app.js" defer></script>
-<script src="/game.js" defer></script>
+<script src="/lobby.js" defer></script>
 </body>
 </html>
