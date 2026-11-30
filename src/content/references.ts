@@ -55,6 +55,7 @@ export const DESIGN_REFERENCES: readonly Reference[] = [
   { id: "ref-vite", cite: ["Vite Team. (n.d.). ",{"em":"Vite"}," [Build tool and development server]."], link: "vite.dev", usedIn: ["Build and development server"] },
   { id: "ref-tailwind", cite: ["Tailwind Labs. (n.d.). ",{"em":"Tailwind CSS"}," [Utility-first CSS framework]."], link: "tailwindcss.com", usedIn: ["Styling"] },
   { id: "ref-motion", cite: ["Motion. (n.d.). ",{"em":"Motion"}," [Animation library for React]."], link: "motion.dev", usedIn: ["Page and component animation"] },
+  { id: "ref-gsap", cite: ["GreenSock. (n.d.). ",{"em":"GSAP"}," [JavaScript animation library and @gsap/react]. Used under the Standard \"No Charge\" License from Webflow."], link: "gsap.com", usedIn: ["Scroll reveals"] },
   { id: "ref-reactbits", cite: ["React Bits. (n.d.). ",{"em":"React Bits"}," [Animated React components and WebGL backgrounds]. Used under its MIT and Commons Clause license."], link: "reactbits.dev", usedIn: ["Text effects and backgrounds (adapted)"] },
   { id: "ref-kokonut", cite: ["Kokonut UI. (n.d.). ",{"em":"Kokonut UI"}," [React components]. Used under the MIT License."], link: "kokonutui.com", usedIn: ["Hold-to-reset button (adapted)"] },
   { id: "ref-watermelon", cite: ["Watermelon. (n.d.). ",{"em":"Watermelon UI"}," [React components]. Used under the MIT License."], link: "ui.watermelon.sh", usedIn: ["Gauge and checklist (adapted)"] },
@@ -71,7 +72,7 @@ export const DESIGN_REFERENCES: readonly Reference[] = [
 export const TECH_ROWS: readonly { part: string; uses: string }[] = [
   { part: 'Framework', uses: 'React 19 with React Router 7, built with Vite 7 and TypeScript.' },
   { part: 'Styling', uses: 'Tailwind CSS 4.' },
-  { part: 'Animation', uses: 'Motion and Anime.js.' },
+  { part: 'Animation', uses: 'Motion, Anime.js and GSAP.' },
   { part: 'Components', uses: 'React Bits, Kokonut UI and Watermelon UI: open-source copy-paste component code, adapted and restyled by us.' },
   { part: 'Charts', uses: 'Apache ECharts.' },
   { part: 'Toasts', uses: 'Sonner.' },

@@ -208,6 +208,10 @@ export default function Sources() {
               part of a website. Each adapted file says where it came from.
             </li>
             <li>
+              <strong className="font-medium text-fg">Animation.</strong> GSAP and @gsap/react are free to use, including in
+              commercial work, under GSAP's Standard "No Charge" License from Webflow. The site uses GSAP for its scroll reveals.
+            </li>
+            <li>
               <strong className="font-medium text-fg">Product names.</strong> ChatGPT, Claude, Gemini, Copilot and the other
               tools named in the lessons are trademarks of their owners. They are named only to identify them. No logos are
               shown, and no company sponsors or endorses this site.
