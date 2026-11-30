@@ -557,9 +557,11 @@
     const ly = Math.max(16, y - R_PLAYER - 10);
     ctx.lineWidth = 4;
     ctx.strokeStyle = "rgba(19,23,32,0.85)";
-    ctx.strokeText(name, x, ly);
+    const hw = ctx.measureText(name).width / 2 + 4;
+    const lx = Math.min(Math.max(x, hw), W - hw);
+    ctx.strokeText(name, lx, ly);
     ctx.fillStyle = TEXT_HI;
-    ctx.fillText(name, x, ly);
+    ctx.fillText(name, lx, ly);
   }
 
   function drawBall(x, y) {

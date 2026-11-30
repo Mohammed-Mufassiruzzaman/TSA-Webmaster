@@ -9,7 +9,11 @@
 <style>
   [hidden] { display: none !important; }
   .play-wrap { display: grid; gap: 20px; padding-top: 24px; padding-bottom: 32px; }
-  .play-head { display: grid; gap: 8px; }
+  .play-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
+  .play-seg{display:inline-flex;gap:2px;padding:3px;background:var(--bg-deep);border:1px solid var(--border);border-radius:8px}
+  .play-seg a,.play-seg span{display:block;padding:7px 16px;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+  .play-seg a:hover{color:var(--text-hi)}
+  .play-seg .on{background:var(--accent);color:#131720}
   .play-head .title-xl span { color: var(--accent); }
   .lobby { display: grid; gap: 16px; }
   .lobby .full { grid-column: 1 / -1; }
@@ -40,7 +44,7 @@
   .sb-score { font-size: 28px; font-weight: 800; color: var(--text-hi); letter-spacing: .04em; }
   .sb-clock { font-size: 11px; color: var(--muted); letter-spacing: .12em; }
 
-  .stage { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; }
+  .stage { position: relative; width: 100%; max-width: min(1000px, calc((100vh - 230px) * 1000 / 600)); min-width: min(100%, 320px); margin: 0 auto; }
   .stage canvas {
     display: block; width: 100%; height: auto; aspect-ratio: 1000 / 600;
     border-radius: 8px; border: 1px solid var(--border); background: #17322f;
@@ -84,9 +88,14 @@
 
 <main class="page play-wrap">
   <header class="play-head">
-    <div class="label">FULL PITCH · 1V1</div>
-    <h1 class="title-xl">BREAKAWAY <span>1V1</span></h1>
+    <div><div class="label">FULL PITCH · 1V1</div>
+    <h1 class="title-xl">BREAKAWAY <span>1V1</span></h1></div>
+    <nav class="play-seg" aria-label="View">
+      <span class="on" aria-current="page">2D</span>
+      <a id="seg3d" href="/play3d">3D</a>
+    </nav>
   </header>
+  <script>document.getElementById('seg3d').href='/play3d'+location.search;</script>
 
   <section id="lobby" class="card lobby">
     <div class="full">
@@ -167,7 +176,7 @@
     </div>
   </section>
 
-  <p class="controls-hint">Demo game. Matches run on Cloudflare Workers with a Durable Object per server.</p>
+  <p class="controls-hint">Live matches run on Cloudflare Workers and Durable Objects.</p>
 </main>
 
 <div id="site-footer"></div>

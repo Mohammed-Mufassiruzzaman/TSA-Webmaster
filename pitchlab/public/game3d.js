@@ -456,8 +456,8 @@ function makeLabel(text, mine) {
   x.fillText(String(text).slice(0, 16), 128, 33);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
-  sp.scale.set(5.2, 1.3, 1);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, sizeAttenuation: false }));
+  sp.scale.set(0.16, 0.04, 1);
   return sp;
 }
 function makePlayer(i, name, mine) {

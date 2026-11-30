@@ -97,7 +97,7 @@
   var PILLS = [['/stats', 'Stats'], ['/play', 'Play'], ['/pvp', 'Compare'], ['/shotmap', 'Shot Map']];
   var TABS = [['/', 'Home'], ['/stats', 'Stats'], ['/pvp', 'Compare'], ['/shotmap', 'Shot Map'],
     ['/teams', 'Teams'], ['/glossary', 'Glossary'], ['/play', 'Play']];
-  var LEAGUES = [['All', 'All leagues'], ['EPL-style', 'Premier Circuit'], ['Liga-style', 'Liga Norte']];
+  var LEAGUES = [['All', 'All leagues'], ['Circuit', 'Premier Circuit'], ['Norte', 'Liga Norte']];
 
   function currentPath() {
     var p = window.location.pathname.replace(/\/+$/, '').replace(/\.html$/, '');

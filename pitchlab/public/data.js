@@ -127,7 +127,7 @@
         p.dribbleSucc = 0;
         p.aerialPct = r1(R(40, 60));
       }
-      p.impact = r1(clamp(-2.6 + 6.2 * q + R(-0.8, 0.8), -3, 5));
+      p.impact = r1(clamp((p.pos === 'GK' ? -1.2 + 2.6 * q : -2.6 + 6.2 * q) + R(-0.8, 0.8), -3, 5));
       players.push(p);
     });
   });
