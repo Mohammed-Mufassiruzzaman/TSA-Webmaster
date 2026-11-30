@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B212C">
+<title>Shot map · pitchlab</title>
+<meta name="description" content="xG shot map on a half pitch for six fictional forwards. Fictional demo data.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="page">
+  <div class="section-head first">
+    <h1 class="title-xl">Shot map</h1>
+  </div>
+
+  <div class="toolbar">
+    <div class="field">
+      <label class="label" for="shot-player">Player</label>
+      <select id="shot-player" class="input" style="width:280px"></select>
+    </div>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="shot-layout">
+    <div class="shot-wrap" id="shot-wrap">
+      <div id="pitch"></div>
+      <div class="shot-tip" id="shot-tip" role="status"></div>
+    </div>
+    <div class="card">
+      <span class="label">Reading the map</span>
+      <p style="margin:8px 0 14px;color:var(--text)">Attacking right. Each circle is a shot, sized by its xG. Gold filled means a goal; outlined means saved, missed or blocked. Hover a shot for its xG and result.</p>
+      <div class="legend" style="margin-bottom:16px">
+        <span><span class="dot" style="background:#FFCD57"></span>Goal</span>
+        <span><span class="dot" style="background:rgba(176,181,191,0.25);border:1px solid #B0B5BF;box-sizing:border-box"></span>Saved, missed or blocked</span>
+      </div>
+      <dl class="kv" id="kv"></dl>
+    </div>
+  </div>
+
+  <p class="demo-note">Demo dataset — fictional players and clubs. Shot positions and xG are generated for the demo.</p>
+</main>
+
+<div id="site-footer"></div>
+<script src="/data.js" defer></script>
+<script src="/app.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var D = window.PL_DATA;
+  var teams = PL.teamMap();
+  var withShots = D.players.filter(function (p) { return D.shots[p.id]; });
+  var byName = withShots.slice().sort(function (x, y) { return x.name.localeCompare(y.name); });
+  var top = withShots.slice().sort(function (x, y) { return y.xg - x.xg; })[0];
+  var cur = withShots.filter(function (p) { return String(p.id) === PL.qp('p'); })[0] || top;
+
+  var sel = document.getElementById('shot-player');
+  sel.innerHTML = byName.map(function (p) {
+    return '<option value="' + p.id + '"' + (p.id === cur.id ? ' selected' : '') + '>' +
+      PL.esc(p.name) + ' (' + p.team + ')</option>';
+  }).join('');
+  sel.addEventListener('change', function () { window.location.search = '?p=' + sel.value; });
+
+  var shots = D.shots[cur.id];
+  var goals = shots.filter(function (s) { return s.result === 'goal'; }).length;
+  var xg = shots.reduce(function (s, x) { return s + x.xg; }, 0);
+  var perShot = xg / shots.length;
+  var diff = goals - xg;
+
+  function tile(label, value) {
+    return '<div class="card tile"><div class="stat-num">' + value + '</div><div class="label">' + label + '</div></div>';
+  }
+  document.getElementById('tiles').innerHTML =
+    tile('Shots', PL.fmt(shots.length)) +
+    tile('Goals', PL.fmt(goals)) +
+    tile('xG', PL.fmt(xg, 2)) +
+    tile('Goals − xG', PL.sgn(diff, 2)) +
+    tile('xG / shot', PL.fmt(perShot, 2));
+
+  var t = teams[cur.team];
+  document.getElementById('kv').innerHTML =
+    '<dt>Player</dt><dd>' + PL.esc(cur.name) + '</dd>' +
+    '<dt>Club</dt><dd>' + PL.esc(t.name) + '</dd>' +
+    '<dt>Position</dt><dd>' + cur.pos + '</dd>' +
+    '<dt>Minutes</dt><dd>' + PL.fmt(cur.min) + '</dd>' +
+    '<dt>Shots in the map</dt><dd>' + shots.length + '</dd>';
+
+  // Half pitch (x 52.5 to 105, attacking right). viewBox includes a small margin.
+  var dots = shots.map(function (s, i) {
+    var r = (1 + 6 * Math.sqrt(s.xg)).toFixed(2);
+    return '<circle class="shot' + (s.result === 'goal' ? ' goal' : '') + '" data-i="' + i +
+      '" cx="' + s.x + '" cy="' + s.y + '" r="' + r + '"/>';
+  }).join('');
+  var svg =
+    '<svg viewBox="50 -3 58 74" role="img" aria-label="Shot map of ' + PL.esc(cur.name) + '">' +
+      '<rect x="52.5" y="0" width="52.5" height="68" fill="#1E3A32"/>' +
+      '<g fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.3">' +
+        '<rect x="52.5" y="0" width="52.5" height="68"/>' +
+        '<path d="M52.5 24.85A9.15 9.15 0 0 1 52.5 43.15"/>' +
+        '<rect x="88.5" y="13.84" width="16.5" height="40.32"/>' +
+        '<rect x="99.5" y="24.84" width="5.5" height="18.32"/>' +
+        '<path d="M88.5 26.03A9.15 9.15 0 0 0 88.5 41.97"/>' +
+      '</g>' +
+      '<circle cx="93" cy="34" r="0.45" fill="rgba(255,255,255,0.7)"/>' +
+      '<rect x="105" y="30.34" width="2" height="7.32" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="0.4"/>' +
+      '<g>' + dots + '</g>' +
+    '</svg>';
+  var pitch = document.getElementById('pitch');
+  pitch.innerHTML = svg;
+
+  var wrap = document.getElementById('shot-wrap');
+  var tip = document.getElementById('shot-tip');
+  function label(r) { return r === 'goal' ? 'Goal' : r.charAt(0).toUpperCase() + r.slice(1); }
+  wrap.addEventListener('pointerover', function (e) {
+    var c = e.target.closest && e.target.closest('circle[data-i]');
+    if (!c) return;
+    var s = shots[Number(c.getAttribute('data-i'))];
+    tip.innerHTML = '<strong>' + label(s.result) + '</strong><br>xG ' + s.xg.toFixed(2);
+    var cr = c.getBoundingClientRect();
+    var wr = wrap.getBoundingClientRect();
+    tip.style.left = (cr.left + cr.width / 2 - wr.left) + 'px';
+    tip.style.top = (cr.top - wr.top) + 'px';
+    wrap.classList.add('tip-on');
+  });
+  wrap.addEventListener('pointerleave', function () { wrap.classList.remove('tip-on'); });
+});
+</script>
+</body>
+</html>

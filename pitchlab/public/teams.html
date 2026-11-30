@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B212C">
+<title>League table · pitchlab</title>
+<meta name="description" content="Premier Circuit league table with expected goals, plus an xG vs xGA scatter. Fictional demo data.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="page">
+  <div class="section-head first">
+    <h1 class="title-xl">League table</h1>
+  </div>
+  <p class="muted" style="margin-bottom:16px">Premier Circuit · 38 matches · sorted by points, then goal difference</p>
+
+  <div class="table-wrap">
+    <table class="tbl" id="ttbl"></table>
+  </div>
+
+  <div class="section-head">
+    <h2 class="title-xl" style="font-size:24px">Expected goals</h2>
+  </div>
+  <div class="card scatter">
+    <div id="scatter"></div>
+    <div class="legend" style="margin-top:10px">
+      <span>Right = more xG created</span>
+      <span>Higher = more xG conceded (top of the chart is the best defence)</span>
+    </div>
+  </div>
+
+  <p class="demo-note">Demo dataset — fictional players and clubs.</p>
+</main>
+
+<div id="site-footer"></div>
+<script src="/data.js" defer></script>
+<script src="/app.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var D = window.PL_DATA;
+
+  function sgn(v, dp) { return (v > 0 ? '+' : '') + PL.fmt(v, dp); }
+
+  var rows = D.teams.map(function (t) {
+    return {
+      t: t,
+      pts: 3 * t.w + t.d,
+      gd: t.gf - t.ga,
+      xgd: Math.round((t.xg - t.xga) * 10) / 10
+    };
+  }).sort(function (a, b) {
+    return (b.pts - a.pts) || (b.gd - a.gd) || (b.t.gf - a.t.gf) || a.t.name.localeCompare(b.t.name);
+  });
+
+  var head = '<thead><tr>' +
+    '<th>Pos</th><th class="left">Team</th><th>P</th><th>W</th><th>D</th><th>L</th>' +
+    '<th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>xG</th><th>xGA</th><th>xGD</th>' +
+    '</tr></thead>';
+
+  var body = rows.map(function (r, i) {
+    var t = r.t;
+    return '<tr>' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td class="left"><span class="team-dot" style="background:' + t.color + '"></span>' + PL.esc(t.name) +
+        '<span class="tcode">' + t.short + '</span></td>' +
+      '<td>' + t.played + '</td><td>' + t.w + '</td><td>' + t.d + '</td><td>' + t.l + '</td>' +
+      '<td>' + t.gf + '</td><td>' + t.ga + '</td><td>' + sgn(r.gd, 0) + '</td>' +
+      '<td style="color:var(--text-hi);font-weight:700">' + r.pts + '</td>' +
+      '<td>' + PL.fmt(t.xg, 1) + '</td><td>' + PL.fmt(t.xga, 1) + '</td><td>' + sgn(r.xgd, 1) + '</td>' +
+      '</tr>';
+  }).join('');
+  document.getElementById('ttbl').innerHTML = head + '<tbody>' + body + '</tbody>';
+
+  // Scatter: x = xG for, y = xGA against (top = best defence).
+  var W = 640, H = 400, pad = { l: 56, r: 20, t: 20, b: 44 };
+  var xs = D.teams.map(function (t) { return t.xg; });
+  var ys = D.teams.map(function (t) { return t.xga; });
+  var x0 = Math.floor(Math.min.apply(null, xs)) - 3;
+  var x1 = Math.ceil(Math.max.apply(null, xs)) + 3;
+  var y0 = Math.floor(Math.min.apply(null, ys)) - 3;
+  var y1 = Math.ceil(Math.max.apply(null, ys)) + 3;
+  function X(v) { return pad.l + ((v - x0) / (x1 - x0)) * (W - pad.l - pad.r); }
+  function Y(v) { return pad.t + ((v - y0) / (y1 - y0)) * (H - pad.t - pad.b); }
+
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Scatter of expected goals for against expected goals against, by team">';
+  var v;
+  for (v = Math.ceil(x0 / 5) * 5; v <= x1; v += 5) {
+    svg += '<line x1="' + X(v) + '" y1="' + pad.t + '" x2="' + X(v) + '" y2="' + (H - pad.b) + '" stroke="rgba(255,255,255,0.06)"/>';
+    svg += '<text x="' + X(v) + '" y="' + (H - pad.b + 18) + '" text-anchor="middle" font-size="11" fill="#7A8191">' + v + '</text>';
+  }
+  for (v = Math.ceil(y0 / 5) * 5; v <= y1; v += 5) {
+    svg += '<line x1="' + pad.l + '" y1="' + Y(v) + '" x2="' + (W - pad.r) + '" y2="' + Y(v) + '" stroke="rgba(255,255,255,0.06)"/>';
+    svg += '<text x="' + (pad.l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" fill="#7A8191">' + v + '</text>';
+  }
+  svg += '<line x1="' + pad.l + '" y1="' + (H - pad.b) + '" x2="' + (W - pad.r) + '" y2="' + (H - pad.b) + '" stroke="rgba(255,255,255,0.2)"/>';
+  svg += '<line x1="' + pad.l + '" y1="' + pad.t + '" x2="' + pad.l + '" y2="' + (H - pad.b) + '" stroke="rgba(255,255,255,0.2)"/>';
+  svg += '<text x="' + ((pad.l + W - pad.r) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" fill="#B0B5BF">xG (goals created)</text>';
+  svg += '<text x="16" y="' + ((pad.t + H - pad.b) / 2) + '" transform="rotate(-90 16 ' + ((pad.t + H - pad.b) / 2) + ')" text-anchor="middle" font-size="12" fill="#B0B5BF">xGA (goals conceded, lower is up)</text>';
+  D.teams.forEach(function (t) {
+    var cx = X(t.xg);
+    var cy = Y(t.xga);
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="' + t.color + '" stroke="#131720" stroke-width="2"/>';
+    svg += '<text x="' + (cx + 9) + '" y="' + (cy + 4) + '" font-size="12" font-weight="700" fill="#FAFAFA">' + t.short + '</text>';
+  });
+  svg += '</svg>';
+  document.getElementById('scatter').innerHTML = svg;
+});
+</script>
+</body>
+</html>

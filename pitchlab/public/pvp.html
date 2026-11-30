@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B212C">
+<title>Compare players · pitchlab</title>
+<meta name="description" content="Head-to-head comparison of two players: per-90 bars and a percentile radar. Fictional demo data.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="page">
+  <div class="section-head first">
+    <h1 class="title-xl">Compare</h1>
+  </div>
+
+  <div class="toolbar">
+    <div class="field">
+      <label class="label" for="sa">Player A</label>
+      <select id="sa" class="input" style="width:260px"></select>
+    </div>
+    <div class="field">
+      <label class="label" for="sb">Player B</label>
+      <select id="sb" class="input" style="width:260px"></select>
+    </div>
+  </div>
+
+  <div class="versus">
+    <div class="card" id="ca"></div>
+    <div class="vs">VS</div>
+    <div class="card" id="cb"></div>
+  </div>
+
+  <div class="section-head">
+    <h2 class="title-xl" style="font-size:24px">Per 90 bars</h2>
+  </div>
+  <div class="card" id="bars"></div>
+
+  <div class="section-head">
+    <h2 class="title-xl" style="font-size:24px">Profile</h2>
+  </div>
+  <div class="card">
+    <div class="radar" id="radar"></div>
+    <p class="demo-note">Radar axes are percentiles across all 60 players, per 90 minutes. Bars: gold is the higher value, muted is the lower; a tie shows both muted. Pass %, dribble % and aerial % are shown as they are.</p>
+  </div>
+
+  <p class="demo-note">Demo dataset — fictional players and clubs.</p>
+</main>
+
+<div id="site-footer"></div>
+<script src="/data.js" defer></script>
+<script src="/app.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var D = window.PL_DATA;
+  var M = PL.METRICS;
+  var teams = PL.teamMap();
+  var byId = {};
+  D.players.forEach(function (p) { byId[p.id] = p; });
+  var order = D.players.slice().sort(function (x, y) { return y.impact - x.impact; });
+
+  var a = byId[PL.qp('a')] || order[0];
+  var b = byId[PL.qp('b')] || order[1];
+  if (b.id === a.id) {
+    b = order.filter(function (p) { return p.id !== a.id; })[0];
+  }
+
+  var byName = D.players.slice().sort(function (x, y) { return x.name.localeCompare(y.name); });
+  function options(sel) {
+    return byName.map(function (p) {
+      return '<option value="' + p.id + '"' + (p.id === sel.id ? ' selected' : '') + '>' +
+        PL.esc(p.name) + ' (' + p.team + ')</option>';
+    }).join('');
+  }
+  var sa = document.getElementById('sa');
+  var sb = document.getElementById('sb');
+  sa.innerHTML = options(a);
+  sb.innerHTML = options(b);
+  function go() { window.location.search = '?a=' + sa.value + '&b=' + sb.value; }
+  sa.addEventListener('change', go);
+  sb.addEventListener('change', go);
+
+  function stat(label, value) {
+    return '<div><div class="stat-num">' + value + '</div><div class="label">' + label + '</div></div>';
+  }
+  function card(p) {
+    var t = teams[p.team];
+    return '<span class="label"><span class="team-dot" style="background:' + t.color + '"></span>' + PL.esc(t.name) + '</span>' +
+      '<div class="pc-name">' + PL.esc(p.name) + '</div>' +
+      '<div class="pc-meta"><span>' + p.pos + '</span><span>Age ' + p.age + '</span><span>' + PL.fmt(p.min) + ' min</span></div>' +
+      '<div class="pc-stats">' +
+        stat('Goals', PL.fmt(p.goals)) +
+        stat('xG', PL.fmt(p.xg, 2)) +
+        stat('Assists', PL.fmt(p.assists)) +
+        stat('PIM+', PL.sgn(p.impact, 1)) +
+      '</div>';
+  }
+  document.getElementById('ca').innerHTML = card(a);
+  document.getElementById('cb').innerHTML = card(b);
+
+  // Mirrored bars, per 90 for counts and the raw % for the percentage stats.
+  var rowsHtml = M.filter(function (m) { return m.per90 || m.pct; }).map(function (m) {
+    var va = PL.val(a, m, true);
+    var vb = PL.val(b, m, true);
+    var max = m.pct ? 100 : Math.max(va, vb, 0.0001);
+    var wa = Math.max(0, (va / max) * 100);
+    var wb = Math.max(0, (vb / max) * 100);
+    var aWins = va > vb;
+    var bWins = vb > va;
+    var dp = m.pct ? 1 : 2;
+    return '<div class="bars-row">' +
+      '<div class="bar-side l"><span class="bar-val">' + PL.fmt(va, dp) + '</span>' +
+        '<div class="bar l"><i class="' + (aWins ? 'win' : 'lose') + '" style="width:' + wa + '%"></i></div></div>' +
+      '<div class="bar-label">' + m.label + (m.per90 ? ' /90' : '') + '</div>' +
+      '<div class="bar-side r"><div class="bar r"><i class="' + (bWins ? 'win' : 'lose') + '" style="width:' + wb + '%"></i></div>' +
+        '<span class="bar-val">' + PL.fmt(vb, dp) + '</span></div>' +
+    '</div>';
+  }).join('');
+  document.getElementById('bars').innerHTML =
+    '<div class="bars-row" style="font-size:12px;color:var(--text-hi);font-weight:700">' +
+      '<div style="text-align:right">' + PL.esc(a.name) + '</div><div></div><div>' + PL.esc(b.name) + '</div></div>' + rowsHtml;
+
+  // Radar of percentiles across all players, per 90.
+  var AX = [
+    ['xg', 'xG'], ['xa', 'xA'], ['shots', 'Shots'], ['keyPasses', 'Key passes'],
+    ['progPasses', 'Prog. passes'], ['progCarries', 'Prog. carries'], ['tackles', 'Tackles'], ['interceptions', 'Interceptions']
+  ];
+  function pctAll(key, p) {
+    var m = PL.metric(key);
+    var all = D.players.map(function (q) { return PL.val(q, m, true); });
+    return PL.pctRank(all, PL.val(p, m, true));
+  }
+  var pa = AX.map(function (x) { return pctAll(x[0], a); });
+  var pb = AX.map(function (x) { return pctAll(x[0], b); });
+
+  var cx = 200, cy = 200, R = 140, n = AX.length;
+  function pt(i, r) {
+    var ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    return [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r];
+  }
+  function poly(vals, color) {
+    var pts = vals.map(function (v, i) { return pt(i, (R * v) / 100).join(','); }).join(' ');
+    return '<polygon points="' + pts + '" fill="' + color + '" fill-opacity="0.18" stroke="' + color + '" stroke-width="2"/>';
+  }
+  var svg = '<svg viewBox="-60 0 520 400" role="img" aria-label="Radar of percentiles for both players">';
+  [25, 50, 75, 100].forEach(function (g) {
+    var pts = AX.map(function (x, i) { return pt(i, (R * g) / 100).join(','); }).join(' ');
+    svg += '<polygon points="' + pts + '" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>';
+  });
+  AX.forEach(function (x, i) {
+    var p1 = pt(i, R);
+    var l = pt(i, R + 24);
+    svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p1[0] + '" y2="' + p1[1] + '" stroke="rgba(255,255,255,0.08)"/>';
+    svg += '<text x="' + l[0] + '" y="' + l[1] + '" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#7A8191">' + x[1] + '</text>';
+  });
+  svg += poly(pa, '#FFCD57') + poly(pb, '#5AB0FF') + '</svg>';
+  svg += '<div class="legend" style="justify-content:center;margin-top:8px">' +
+    '<span><span class="dot" style="background:#FFCD57"></span>' + PL.esc(a.name) + '</span>' +
+    '<span><span class="dot" style="background:#5AB0FF"></span>' + PL.esc(b.name) + '</span></div>';
+  document.getElementById('radar').innerHTML = svg;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B212C">
+<title>Glossary · pitchlab</title>
+<meta name="description" content="What the stats on pitchlab mean: xG, xA, PPDA, PIM+, percentiles and more.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="page">
+  <div class="section-head first">
+    <h1 class="title-xl">Glossary</h1>
+  </div>
+
+  <div class="gloss-tools">
+    <input id="gq" class="input" type="search" placeholder="Filter terms…" aria-label="Filter glossary terms">
+    <span class="label" id="gcount"></span>
+  </div>
+
+  <div class="gloss-grid" id="gloss"></div>
+
+  <p class="demo-note">Demo dataset — fictional players and clubs. PIM+ is an invented metric for this demo.</p>
+</main>
+
+<div id="site-footer"></div>
+<script src="/data.js" defer></script>
+<script src="/app.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var terms = window.PL_DATA.glossary.slice().sort(function (a, b) { return a.term.localeCompare(b.term); });
+  var input = document.getElementById('gq');
+  var list = document.getElementById('gloss');
+  var count = document.getElementById('gcount');
+  input.value = PL.qp('q') || '';
+
+  function draw() {
+    var q = input.value.trim().toLowerCase();
+    var hits = terms.filter(function (t) {
+      return !q || (t.term + ' ' + t.def).toLowerCase().indexOf(q) !== -1;
+    });
+    list.innerHTML = hits.map(function (t) {
+      return '<article class="card gterm"><h2>' + PL.esc(t.term) + '</h2><p>' + PL.esc(t.def) + '</p></article>';
+    }).join('') || '<p class="muted">No terms match “' + PL.esc(q) + '”.</p>';
+    count.textContent = hits.length + ' of ' + terms.length + ' terms';
+  }
+
+  input.addEventListener('input', draw);
+  draw();
+});
+</script>
+</body>
+</html>

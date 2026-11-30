@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B212C">
+<title>Player stats · pitchlab</title>
+<meta name="description" content="Sortable player stats with percentile shading by position. Fictional demo data.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="page">
+  <div class="section-head first">
+    <h1 class="title-xl">Player stats</h1>
+  </div>
+
+  <div class="toolbar">
+    <div class="field">
+      <span class="label">Position</span>
+      <div class="seg" id="pos-seg" role="group" aria-label="Position"></div>
+    </div>
+    <div class="field">
+      <label class="label" for="team">Team</label>
+      <select id="team" class="input"></select>
+    </div>
+    <div class="field">
+      <label class="label" for="minmin">Min minutes</label>
+      <input id="minmin" class="input" type="number" min="0" step="90" value="0" style="width:120px">
+    </div>
+    <div class="field">
+      <label class="label" for="q">Search</label>
+      <input id="q" class="input" type="search" placeholder="Search players…" style="width:200px">
+    </div>
+    <div class="field">
+      <span class="label">Units</span>
+      <div class="seg">
+        <button type="button" class="seg-btn" id="p90" aria-pressed="false">Per 90</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="label" id="count" style="margin-bottom:8px"></div>
+
+  <div class="table-wrap">
+    <table class="tbl" id="tbl"></table>
+  </div>
+
+  <p class="demo-note">Demo dataset — fictional players and clubs. Shading compares each player with others at the same position (gold high, red low). Hover a cell for its percentile. Click a name to compare.</p>
+</main>
+
+<div id="site-footer"></div>
+<script src="/data.js" defer></script>
+<script src="/app.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var D = window.PL_DATA;
+  var M = PL.METRICS;
+  var TEAMS = PL.teamMap();
+  var POS = ['All', 'FW', 'MF', 'DF', 'GK'];
+  var COLS = [
+    { k: 'name', label: 'Player' },
+    { k: 'pos', label: 'Pos' },
+    { k: 'age', label: 'Age' },
+    { k: 'min', label: 'Min' }
+  ];
+  M.forEach(function (m) { COLS.push({ k: m.key, label: m.short, title: m.label }); });
+
+  var st = { pos: 'All', team: 'All', min: 0, q: PL.qp('q') || '', p90: false, sort: 'impact', dir: -1 };
+  var want = PL.qp('sort');
+  if (want && COLS.some(function (c) { return c.k === want; })) st.sort = want;
+  if (st.sort === 'name' || st.sort === 'pos') st.dir = 1;
+
+  var table = document.getElementById('tbl');
+  var count = document.getElementById('count');
+  var teamSel = document.getElementById('team');
+  var minIn = document.getElementById('minmin');
+  var qIn = document.getElementById('q');
+  var p90Btn = document.getElementById('p90');
+  var posSeg = document.getElementById('pos-seg');
+
+  teamSel.innerHTML = '<option value="All">All teams</option>' + D.teams.map(function (t) {
+    return '<option value="' + t.short + '">' + PL.esc(t.name) + '</option>';
+  }).join('');
+  posSeg.innerHTML = POS.map(function (p) {
+    return '<button type="button" class="seg-btn" data-pos="' + p + '" aria-pressed="false">' + p + '</button>';
+  }).join('');
+  minIn.value = st.min;
+  qIn.value = st.q;
+
+  function sortVal(p) {
+    if (st.sort === 'name') return p.name;
+    if (st.sort === 'pos') return p.pos;
+    if (st.sort === 'age' || st.sort === 'min') return p[st.sort];
+    return PL.val(p, PL.metric(st.sort), st.p90);
+  }
+
+  function render() {
+    var q = st.q.trim().toLowerCase();
+
+    // Values per position group, for percentiles (group = the player's own position).
+    var groups = {};
+    ['FW', 'MF', 'DF', 'GK'].forEach(function (pg) {
+      var members = D.players.filter(function (p) { return p.pos === pg; });
+      groups[pg] = {};
+      M.forEach(function (m) {
+        groups[pg][m.key] = members.map(function (p) { return PL.val(p, m, st.p90); });
+      });
+    });
+
+    var rows = D.players.filter(function (p) {
+      return (st.pos === 'All' || p.pos === st.pos) &&
+        (st.team === 'All' || p.team === st.team) &&
+        p.min >= st.min &&
+        (!q || p.name.toLowerCase().indexOf(q) !== -1);
+    });
+
+    rows.sort(function (a, b) {
+      var x = sortVal(a);
+      var y = sortVal(b);
+      var c = typeof x === 'string' ? x.localeCompare(y) : x - y;
+      return c * st.dir || a.id - b.id;
+    });
+
+    var head = '<thead><tr>' + COLS.map(function (c) {
+      var on = st.sort === c.k;
+      var cls = [];
+      if (c.k === 'name' || c.k === 'pos') cls.push('left');
+      if (c.k === 'name') cls.push('sticky');
+      if (on) cls.push('sorted');
+      return '<th data-k="' + c.k + '" class="' + cls.join(' ') + '"' +
+        (c.title ? ' title="' + c.title + '"' : '') + '>' + c.label +
+        (on ? (st.dir > 0 ? ' ▲' : ' ▼') : '') + '</th>';
+    }).join('') + '</tr></thead>';
+
+    var body = rows.map(function (p) {
+      var t = TEAMS[p.team];
+      var html = '<td class="left sticky"><a class="pname" href="/pvp?a=' + p.id + '">' + PL.esc(p.name) + '</a>' +
+        '<span class="tcode"><span class="team-dot" style="background:' + t.color + '"></span>' + p.team + '</span></td>' +
+        '<td class="left">' + p.pos + '</td><td>' + p.age + '</td><td>' + PL.fmt(p.min) + '</td>';
+      M.forEach(function (m) {
+        var v = PL.val(p, m, st.p90);
+        var pc = PL.pctRank(groups[p.pos][m.key], v);
+        var cls = 'cell' + (pc < 33.4 ? ' lo' : (pc > 66.6 ? ' hi' : ''));
+        var dp = m.pct ? 1 : (st.p90 && m.per90 ? 2 : m.dp);
+        var txt = m.signed ? PL.sgn(v, dp) : PL.fmt(v, dp);
+        html += '<td class="' + cls + '" title="Percentile ' + Math.round(pc) + ' among ' + p.pos + 's">' + txt + '</td>';
+      });
+      return '<tr>' + html + '</tr>';
+    }).join('');
+
+    if (!rows.length) {
+      body = '<tr><td class="left muted" colspan="' + COLS.length + '">No players match those filters.</td></tr>';
+    }
+
+    table.innerHTML = head + '<tbody>' + body + '</tbody>';
+    count.textContent = rows.length + ' of ' + D.players.length + ' players';
+
+    PL.$$('button[data-pos]', posSeg).forEach(function (b) {
+      var on = b.getAttribute('data-pos') === st.pos;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    p90Btn.classList.toggle('active', st.p90);
+    p90Btn.setAttribute('aria-pressed', st.p90 ? 'true' : 'false');
+  }
+
+  posSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-pos]');
+    if (!b) return;
+    st.pos = b.getAttribute('data-pos');
+    render();
+  });
+  teamSel.addEventListener('change', function () { st.team = teamSel.value; render(); });
+  minIn.addEventListener('input', function () { st.min = Math.max(0, Number(minIn.value) || 0); render(); });
+  qIn.addEventListener('input', function () { st.q = qIn.value; render(); });
+  p90Btn.addEventListener('click', function () { st.p90 = !st.p90; render(); });
+  table.addEventListener('click', function (e) {
+    var th = e.target.closest('th[data-k]');
+    if (!th) return;
+    var k = th.getAttribute('data-k');
+    if (st.sort === k) {
+      st.dir = -st.dir;
+    } else {
+      st.sort = k;
+      st.dir = (k === 'name' || k === 'pos') ? 1 : -1;
+    }
+    render();
+  });
+
+  render();
+});
+</script>
+</body>
+</html>
