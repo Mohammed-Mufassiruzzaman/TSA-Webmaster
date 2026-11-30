@@ -22,7 +22,11 @@ const EXPECTED = [
   "styles.css",
   "app.js",
   "data.js",
-  "game.js",
+  "game.html",
+  "game-core.js",
+  "render2d.js",
+  "render3d.js",
+  "lobby.js",
 ];
 
 async function walk(dir) {
