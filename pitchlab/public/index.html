@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1B212C">
-<title>pitchlab · Breakaway 1v1 and soccer analytics</title>
-<meta name="description" content="Breakaway 1v1, a real-time soccer game, plus player stats, shot maps and league tables. Fictional demo data.">
+<title>pitchlab · Take-On and soccer analytics</title>
+<meta name="description" content="Take-On, a real-time half-pitch soccer game, plus player stats, shot maps and league tables. Fictional demo data.">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -14,9 +14,9 @@
 <main class="page">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-left">
-      <span class="label">FULL PITCH · 1V1</span>
-      <h1 class="hero-title" id="hero-title">Breakaway <span class="gold">1V1</span></h1>
-      <p class="hero-copy">One ball, one keeper-less goal each, ninety seconds. First to 5. Score it, defend it.</p>
+      <span class="label">HALF PITCH · 1V1</span>
+      <h1 class="hero-title" id="hero-title">TAKE-ON <span class="gold">3D</span></h1>
+      <p class="hero-copy">One ball, one defender, one goal. First to 11. Score it, keep it.</p>
       <div class="hero-stats">
         <div class="hstat">
           <span class="stat-num"><span class="live-dot" aria-hidden="true"></span> <span id="online">—</span></span>
@@ -27,7 +27,7 @@
           <span class="label">Games played</span>
         </div>
       </div>
-      <a class="btn btn-primary btn-block btn-lg" href="/play">▶ Play Breakaway</a>
+      <a class="btn btn-primary btn-block btn-lg" href="/play">▶ PLAY TAKE-ON</a>
     </div>
     <div class="hero-right" aria-hidden="true">
       <canvas id="pitch"></canvas>
@@ -91,13 +91,13 @@
     <div class="tool-grid" style="margin-top:10px">
       <a class="card tool-card feature" href="/play">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>
-        <span class="card-title">Breakaway 1v1</span>
-        <p>Real-time one-on-one on a pitch. Ninety seconds, first to five. Quick match, a bot, or a room code for a friend.</p>
+        <span class="card-title">Take-On</span>
+        <p>Half-pitch soccer, one ball and one goal. Modes 1s, 2s and 3s: play a CPU, find an online match, or invite a friend with a room code.</p>
       </a>
-      <a class="card tool-card" href="/play3d">
+      <a class="card tool-card" href="/play?view=3d">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
-        <span class="card-title">Breakaway 3D</span>
-        <p>The same live match under floodlights, with a broadcast camera behind your player.</p>
+        <span class="card-title">Take-On 3D</span>
+        <p>The same live match in a bright stadium, with a broadcast camera behind your player.</p>
       </a>
       <a class="card tool-card" href="/glossary">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 5v18"/></svg>

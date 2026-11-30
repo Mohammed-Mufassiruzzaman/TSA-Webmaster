@@ -131,7 +131,7 @@
               'placeholder="Search players…" aria-label="Search players">' +
             '<kbd aria-hidden="true">⌘K</kbd>' +
           '</form>' +
-          '<a class="btn btn-primary btn-play" href="/play">Play 1v1</a>' +
+          '<a class="btn btn-primary btn-play" href="/play">Take-On</a>' +
         '</div></div>' +
         '<div class="hdr-row2"><div class="wrap">' +
           '<div class="seg league" role="group" aria-label="League">' + leagues + '</div>' +
