@@ -62,10 +62,13 @@ export function QuizOption({
     <label
       ref={ref}
       className={cn(
-        'flex items-start gap-3 rounded-[12px] border px-4 py-3.5 text-[16px] leading-snug transition-[border-color,background-color] duration-200 ease-out',
+        'flex items-start gap-3 rounded-[12px] border px-4 py-3.5 text-[16px] leading-snug transition-[border-color,background-color,color,transform] duration-150 ease-out',
         'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent',
         tone === 'idle' && 'border-line bg-surface-2 text-fg-2',
-        tone === 'idle' && !disabled && 'cursor-pointer hover-fine:border-line-2 hover-fine:bg-white/[0.04]',
+        tone === 'idle' && checked && 'border-accent bg-accent/10 text-fg',
+        tone === 'idle' && !disabled && 'cursor-pointer',
+        tone === 'idle' && !disabled && !checked && 'hover-fine:border-line-2 hover-fine:bg-white/[0.04]',
+        tone === 'idle' && !disabled && 'motion-safe:active:scale-[0.99]',
         tone === 'idle' && disabled && 'cursor-not-allowed',
         tone === 'right' && 'border-good/50 bg-good-bg text-fg',
         tone === 'wrong' && 'border-bad/50 bg-bad-bg text-fg',
@@ -82,7 +85,10 @@ export function QuizOption({
       />
       <span
         aria-hidden="true"
-        className="mt-px grid size-7 shrink-0 place-items-center rounded-[8px] border border-line-2 font-mono text-[12px] text-fg-2"
+        className={cn(
+          'mt-px grid size-7 shrink-0 place-items-center rounded-[8px] border font-mono text-[12px] transition-[border-color,background-color,color] duration-150 ease-out',
+          tone === 'idle' && checked ? 'border-accent bg-accent text-accent-ink' : 'border-line-2 text-fg-2',
+        )}
       >
         {letter.toUpperCase()}
       </span>
