@@ -642,11 +642,22 @@ export function createRenderer(container, info) {
     }
   }
 
-  // ---- fx labels ----
-  const fxs = [];
-  function makeLabel(text, color, big) {
+  // ---- fx labels: a fixed pool of sprites, redrawn per event ----
+  const FX_POOL = 8;
+  const fxPool = [];
+  for (let i = 0; i < FX_POOL; i++) {
     const c = mkCanvas(512, 128);
+    const tex = canvasTex(c);
+    const mat = own(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }));
+    const sp = new THREE.Sprite(mat);
+    sp.visible = false;
+    scene.add(sp);
+    fxPool.push({ sprite: sp, canvas: c, tex, born: 0, y0: 0, live: false });
+  }
+  function drawFx(slot, text, color, big) {
+    const c = slot.canvas;
     const g = c.getContext("2d");
+    g.clearRect(0, 0, c.width, c.height);
     g.font = `italic 900 84px ${FONT}`;
     g.textAlign = "center";
     g.textBaseline = "middle";
@@ -656,17 +667,9 @@ export function createRenderer(container, info) {
     g.strokeText(text, 256, 66);
     g.fillStyle = color;
     g.fillText(text, 256, 66);
-    const mat = own(new THREE.SpriteMaterial({ map: canvasTex(c), transparent: true, depthTest: false, depthWrite: false }));
-    const sp = new THREE.Sprite(mat);
-    const s = big ? 1.35 : 1;
-    sp.scale.set(5.2 * s, 1.3 * s, 1);
-    return sp;
-  }
-  function removeSprite(sp) {
-    scene.remove(sp);
-    const m = sp.material;
-    if (m.map) release(m.map);
-    release(m);
+    slot.tex.needsUpdate = true;
+    const s = big ? 1.3 : 1;
+    slot.sprite.scale.set(6.2 * s, 1.55 * s, 1);
   }
 
   // ---- camera ----
@@ -718,12 +721,12 @@ export function createRenderer(container, info) {
     clearGroup.visible = !!view.clr;
 
     const t0 = performance.now();
-    for (let j = fxs.length - 1; j >= 0; j--) {
-      const f = fxs[j];
-      const t = (t0 - f.born) / 900;
-      if (t >= 1) { removeSprite(f.sprite); fxs.splice(j, 1); continue; }
-      f.sprite.position.y = f.y0 + t * 1.2;
-      f.sprite.material.opacity = t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4;
+    for (const slot of fxPool) {
+      if (!slot.live) continue;
+      const t = (t0 - slot.born) / 900;
+      if (t >= 1) { slot.live = false; slot.sprite.visible = false; continue; }
+      slot.sprite.position.y = slot.y0 + t * 1.2;
+      slot.sprite.material.opacity = t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4;
     }
 
     updateCamera(ballX, dt);
@@ -732,13 +735,16 @@ export function createRenderer(container, info) {
 
   function fx(evt) {
     if (destroyed || !evt) return;
-    const color = FX_HEX[evt.k] || "#FFFFFF";
-    const big = evt.k === "GOAL" || evt.k === "+2";
-    const sp = makeLabel(String(evt.k || ""), color, big);
-    const y0 = 2.6;
-    sp.position.set(mx(evt.x || 0), y0, mz(evt.y || 0));
-    scene.add(sp);
-    fxs.push({ sprite: sp, born: performance.now(), y0 });
+    let slot = fxPool.find((f) => !f.live);
+    if (!slot) slot = fxPool.reduce((a, b) => (b.born < a.born ? b : a));
+    const k = String(evt.k || "");
+    drawFx(slot, k, FX_HEX[k] || "#FFFFFF", k === "GOAL" || k === "+2");
+    slot.y0 = 2.6;
+    slot.born = performance.now();
+    slot.live = true;
+    slot.sprite.visible = true;
+    slot.sprite.material.opacity = 1;
+    slot.sprite.position.set(mx(evt.x || 0), slot.y0, mz(evt.y || 0));
   }
 
   function destroy() {
@@ -748,8 +754,6 @@ export function createRenderer(container, info) {
     else window.removeEventListener("resize", resize);
     canvas.removeEventListener("wheel", onWheel);
     for (const i of [...athletes.keys()]) removeAthlete(i);
-    for (const f of fxs) removeSprite(f.sprite);
-    fxs.length = 0;
     scene.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
       if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
@@ -764,6 +768,5 @@ export function createRenderer(container, info) {
     canvas.remove();
   }
 
-  window.__r3dDebug = { scene, shotGroup, fxs, athletes, ballMesh, camera, renderer }; // DEBUG-TMP
   return { frame, fx, resize, destroy };
 }
