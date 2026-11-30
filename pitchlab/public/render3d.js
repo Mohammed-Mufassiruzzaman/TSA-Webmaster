@@ -673,13 +673,14 @@ export function createRenderer(container, info) {
   }
 
   // ---- camera ----
-  let camX = 0, dolly = 0.3;
-  function updateCamera(ballX, dt) {
+  // Close broadcast cam: sits behind the play (toward the halfway line) and looks past the ball at the goal.
+  let camX = 0, camZ = 8, dolly = 0.3;
+  function updateCamera(ballX, dt, ballZ) {
     const k = 1 - Math.exp(-dt * 2.2);
-    const tx = clamp(ballX * 0.55, -13, 13);
-    camX = lerp(camX, tx, k);
-    camera.position.set(camX * 0.8, 8 + 10 * dolly, 31 + 18 * dolly);
-    camera.lookAt(camX, 0.4, -6);
+    camX = lerp(camX, clamp(ballX * 0.6, -14, 14), k);
+    camZ = lerp(camZ, clamp(ballZ, -14, 22), k);
+    camera.position.set(camX * 0.85, 6.5 + 7 * dolly, Math.min(camZ + 15 + 12 * dolly, 40));
+    camera.lookAt(camX * 0.9, 0.8, camZ - 9);
   }
   const onWheel = (e) => {
     e.preventDefault();
@@ -706,7 +707,7 @@ export function createRenderer(container, info) {
 
   // ---- main ----
   let lastNow = null;
-  let ballX = 0;
+  let ballX = 0, ballZ = 8;
 
   function frame(view) {
     if (destroyed || !view) return;
@@ -715,7 +716,7 @@ export function createRenderer(container, info) {
     lastNow = now;
 
     syncPlayers(view.players, dt, now);
-    if (view.ball) { updateBall(view.ball); ballX = mx(view.ball.x); }
+    if (view.ball) { updateBall(view.ball); ballX = mx(view.ball.x); ballZ = view.ball.y / 10 - 26.25; }
     updateMeter(view.meter);
     syncShots(view.shots);
     clearGroup.visible = !!view.clr;
@@ -729,7 +730,7 @@ export function createRenderer(container, info) {
       slot.sprite.material.opacity = t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4;
     }
 
-    updateCamera(ballX, dt);
+    updateCamera(ballX, dt, ballZ);
     renderer.render(scene, camera);
   }
 

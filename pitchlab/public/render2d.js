@@ -212,7 +212,8 @@ export function createRenderer(container, info) {
   }
 
   function drawPlayer(p) {
-    const R = PLAYER_R, x = p.x, y = p.y;
+    // Drawn about twice the collision radius so figures read like the reference's big sprites.
+    const R = PLAYER_R * 1.9, x = p.x, y = p.y;
     const team = p.team ? 1 : 0;
     const st = p.st | 0;
     const stunned = st === 7;
@@ -265,8 +266,8 @@ export function createRenderer(container, info) {
     ctx.textBaseline = 'middle';
     ctx.fillText(String((p.i % 11) + 1), x - R * 0.1, y);
 
-    if (p.you) tri(x, y - R * 2.8, '#FFFFFF', 5);
-    else if (p.carrier) tri(x, y - R * 2.3, TEAM[team], 4.2);
+    if (p.you) tri(x, y - R * 1.75, '#FFFFFF', 5);
+    else if (p.carrier) tri(x, y - R * 1.55, TEAM[team], 4.2);
   }
 
   function drawBall(b) {
@@ -289,7 +290,7 @@ export function createRenderer(container, info) {
     const m = Math.max(0, Math.min(1, view.meter.m || 0));
     const g0 = view.green ? view.green[0] : 0.74, g1 = view.green ? view.green[1] : 0.84;
     const w = 6 / s, h = 40 / s;
-    const bx = p.x + PLAYER_R + 12 / s, by = p.y - h / 2;
+    const bx = p.x + PLAYER_R * 1.9 + 8 / s, by = p.y - h / 2;
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
     ctx.fillRect(bx, by, w, h);
     ctx.fillStyle = 'rgba(34,197,94,0.55)';
