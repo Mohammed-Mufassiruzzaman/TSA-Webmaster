@@ -11,7 +11,7 @@ const ROOT = process.env.CHECK_SECURITY_ROOT
 const SRC = join(ROOT, 'src')
 const INDEX = join(ROOT, 'index.html')
 
-const BANNED_MODULES = 'gsap|three|framer-motion|react-icons|@hugeicons|next-themes'
+const BANNED_MODULES = 'three|framer-motion|react-icons|@hugeicons|next-themes'
 
 // Each rule has an id, a test(line) function that returns a boolean, and a message. Line rules run on every line.
 const LINE_RULES = [

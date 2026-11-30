@@ -1,11 +1,38 @@
+import { useRef } from 'react'
+import { useGSAP } from '@gsap/react'
 import { PinBadge } from '@/lib/pins'
 import { BADGES } from '@/lib/course'
+import { EASE_OUT, MOTION_OK, PIN, gsap } from '@/lib/gsap'
 import type { ProgressState } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
 // All twelve pins. Earned ones glow; hovering lifts and tilts a pin on fine pointers.
 export default function PinWall({ state }: { state: ProgressState }) {
   const earned = BADGES.filter((b) => state.badges[b.id]).length
+  const grid = useRef<HTMLUListElement>(null)
+
+  // The pins rise in a short wave once, when the grid first scrolls into view.
+  useGSAP(
+    () => {
+      const el = grid.current
+      if (!el) return
+      const mm = gsap.matchMedia()
+      mm.add(MOTION_OK, () => {
+        gsap.from(el.children, {
+          opacity: 0,
+          y: PIN.y,
+          duration: PIN.duration,
+          stagger: PIN.stagger,
+          ease: EASE_OUT,
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        })
+      })
+      return () => mm.revert()
+    },
+    { scope: grid },
+  )
+
   return (
     <section aria-labelledby="pins-title" className="rounded-[16px] border border-line bg-surface/80 p-6 md:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -16,7 +43,7 @@ export default function PinWall({ state }: { state: ProgressState }) {
           {earned} of {BADGES.length} earned
         </p>
       </div>
-      <ul className="mt-6 grid grid-cols-3 gap-3 md:grid-cols-6 md:gap-4">
+      <ul ref={grid} className="mt-6 grid grid-cols-3 gap-3 md:grid-cols-6 md:gap-4">
         {BADGES.map((badge) => {
           const isEarned = Boolean(state.badges[badge.id])
           return (

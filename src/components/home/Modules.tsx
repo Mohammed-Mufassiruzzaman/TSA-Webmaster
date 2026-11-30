@@ -6,6 +6,7 @@ import Section from '@/components/ui/Section'
 import { MODULES, lessonKey, lessonUrl, type Module } from '@/lib/course'
 import { isDone } from '@/lib/store'
 import { useProgress } from '@/lib/useProgress'
+import GsapReveal from '@/components/ui/GsapReveal'
 import { ModuleGlyph } from './ModuleGlyph'
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
@@ -37,7 +38,7 @@ export default function Modules() {
 
   return (
     <Section id="modules" className="lg:py-32">
-      <div className="max-w-[46rem]">
+      <GsapReveal className="max-w-[46rem]">
         <p className="font-mono text-[13px] tracking-[0.06em] text-fg-3 uppercase">The course</p>
         <h2 className="mt-4 text-[clamp(2.25rem,4.5vw,4rem)] leading-[1] font-semibold tracking-[-0.035em] text-fg">
           Three modules, one course.
@@ -45,7 +46,7 @@ export default function Modules() {
         <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.65] text-fg-2 md:text-[18px]">
           Start anywhere. They build on each other, so most people go one, two, three.
         </p>
-      </div>
+      </GsapReveal>
 
       <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
         {MODULES.map((mod, index) => (

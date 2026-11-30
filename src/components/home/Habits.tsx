@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { motion } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import Section from '@/components/ui/Section'
+import GsapReveal from '@/components/ui/GsapReveal'
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 
@@ -32,10 +33,12 @@ const HABITS = [
 export default function Habits() {
   return (
     <Section className="lg:py-32">
-      <p className="font-mono text-[13px] tracking-[0.06em] text-fg-3 uppercase">Good habits</p>
-      <h2 className="mt-4 max-w-[20ch] text-[clamp(2.25rem,4.5vw,4rem)] leading-[1] font-semibold tracking-[-0.035em] text-fg">
-        Use AI to learn more
-      </h2>
+      <GsapReveal>
+        <p className="font-mono text-[13px] tracking-[0.06em] text-fg-3 uppercase">Good habits</p>
+        <h2 className="mt-4 max-w-[20ch] text-[clamp(2.25rem,4.5vw,4rem)] leading-[1] font-semibold tracking-[-0.035em] text-fg">
+          Use AI to learn more
+        </h2>
+      </GsapReveal>
 
       <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
         {HABITS.map((habit, index) => (

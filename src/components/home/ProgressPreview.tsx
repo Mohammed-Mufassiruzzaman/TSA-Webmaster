@@ -5,6 +5,7 @@ import AppleActivityCard, { type ActivityData } from '@/components/kokonutui/app
 import CountUp from '@/components/reactbits/CountUp'
 import GlareHover from '@/components/reactbits/GlareHover'
 import Button from '@/components/ui/Button'
+import GsapReveal from '@/components/ui/GsapReveal'
 import Section from '@/components/ui/Section'
 import { BADGES, MODULES, type Hue } from '@/lib/course'
 import { levelFor, moduleProgress } from '@/lib/store'
@@ -99,7 +100,7 @@ export default function ProgressPreview() {
 
   return (
     <Section className="lg:py-32">
-      <div className="max-w-[46rem]">
+      <GsapReveal className="max-w-[46rem]">
         <p className="font-mono text-[13px] tracking-[0.06em] text-fg-3 uppercase">Your progress</p>
         <h2 className="mt-4 text-[clamp(2.25rem,4.5vw,4rem)] leading-[1] font-semibold tracking-[-0.035em] text-fg">
           Progress you can see
@@ -108,7 +109,7 @@ export default function ProgressPreview() {
           Every activity and quiz pays out XP. XP raises your level, and twelve pins mark milestones. Progress
           saves in this browser. No account is needed.
         </p>
-      </div>
+      </GsapReveal>
 
       <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-start">
         <div className="rounded-[16px] border border-line bg-surface p-6 md:p-8">

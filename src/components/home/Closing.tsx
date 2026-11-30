@@ -1,6 +1,7 @@
 import { useReducedMotion } from 'motion/react'
 import Threads from '@/components/reactbits/Threads'
 import Section from '@/components/ui/Section'
+import GsapReveal from '@/components/ui/GsapReveal'
 import StartButton from './StartButton'
 
 // The last call to action. Threads run behind the copy at low amplitude, and are skipped under reduced motion.
@@ -29,12 +30,14 @@ export default function Closing() {
       </div>
 
       <div className="relative mx-auto flex max-w-[52rem] flex-col items-center text-center">
-        <h2 className="text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-fg text-balance">
-          Lesson one takes eight minutes
-        </h2>
-        <p className="mt-6 text-[18px] leading-[1.65] text-fg-2 md:text-[19px]">
-          It ends with a sorting game and your first pin.
-        </p>
+        <GsapReveal className="flex flex-col items-center">
+          <h2 className="text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-fg text-balance">
+            Lesson one takes eight minutes
+          </h2>
+          <p className="mt-6 text-[18px] leading-[1.65] text-fg-2 md:text-[19px]">
+            It ends with a sorting game and your first pin.
+          </p>
+        </GsapReveal>
         <div className="mt-10">
           <StartButton />
         </div>
