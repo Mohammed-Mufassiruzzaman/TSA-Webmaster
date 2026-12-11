@@ -85,9 +85,9 @@ export function PromptLab({ lessonKey, title, hint, data }: PromptLabProps) {
             <li key={part.name}>
               <label
                 className={cn(
-                  'flex cursor-pointer items-start gap-3 rounded-[12px] border px-4 py-3 transition-[border-color,background-color] duration-200 ease-out',
+                  'flex cursor-pointer items-start gap-3 rounded-control border px-4 py-3 transition-[border-color,background-color] duration-200 ease-out',
                   'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent',
-                  on[i] ? 'border-accent/50 bg-accent/10' : 'border-line bg-surface-2 hover-fine:border-line-2',
+                  on[i] ? 'border-accent bg-accent/10' : 'border-line-2 bg-white hover-fine:border-fg-3',
                 )}
               >
                 <input
@@ -100,7 +100,7 @@ export function PromptLab({ lessonKey, title, hint, data }: PromptLabProps) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'mt-0.5 grid size-5 shrink-0 place-items-center rounded-[6px] border',
+                    'mt-0.5 grid size-5 shrink-0 place-items-center rounded-control border',
                     on[i] ? 'border-accent bg-accent text-accent-ink' : 'border-line-2',
                   )}
                 >
@@ -116,7 +116,7 @@ export function PromptLab({ lessonKey, title, hint, data }: PromptLabProps) {
         </ul>
 
         <div className="flex flex-col gap-5">
-          <div className="rounded-[12px] border border-line bg-bg-2 p-5">
+          <div className="rounded-control border border-line bg-bg-2 p-5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-[15px] font-semibold text-fg">Your prompt</p>
               <span aria-hidden="true" className="font-mono text-[13px] text-fg-3">
@@ -165,7 +165,7 @@ export function PromptLab({ lessonKey, title, hint, data }: PromptLabProps) {
             </div>
           </div>
 
-          <div className="rounded-[12px] border border-line bg-surface p-5">
+          <div className="rounded-control border border-line-2 bg-white p-5">
             <p className="text-[15px] font-semibold text-fg">Sample reply (written in advance, not generated)</p>
             <div className="relative mt-3 min-h-[6.5rem]">
               <AnimatePresence mode="popLayout" initial={false}>

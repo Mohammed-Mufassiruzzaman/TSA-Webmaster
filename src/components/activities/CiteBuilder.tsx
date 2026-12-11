@@ -80,7 +80,7 @@ function OutputRow({ title, children }: { title: string; children: ReactNode }) 
   }
 
   return (
-    <div className="rounded-[12px] border border-line bg-surface p-5">
+    <div className="rounded-control border border-line-2 bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-[15px] font-semibold text-fg">{title}</h3>
         <Button variant="ghost" size="sm" onClick={copy} className="relative min-w-[6.5rem] after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']">
@@ -95,7 +95,7 @@ function OutputRow({ title, children }: { title: string; children: ReactNode }) 
 }
 
 const fieldClass =
-  'mt-2 h-11 w-full rounded-[12px] border border-line-2 bg-surface-2 px-3.5 text-[16px] text-fg placeholder:text-fg-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+  'mt-2 h-11 w-full rounded-control border border-line-2 bg-surface-2 px-3.5 text-[16px] text-fg placeholder:text-fg-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
 
 export function CiteBuilder() {
   const [v, setV] = useState<Values>(START)

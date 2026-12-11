@@ -191,13 +191,13 @@ export function NextWord({ lessonKey, title, hint, mode = 'lesson' }: NextWordPr
                     }}
                     className={cn(
                       'grid h-full w-full grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)_3.25rem] items-center gap-4',
-                      'rounded-[12px] border border-line bg-surface-2/60 px-4 text-left',
+                      'rounded-control border border-line-2 bg-white px-4 text-left',
                       'transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.97]',
-                      'hover-fine:border-line-2 hover-fine:bg-surface-2',
+                      'hover-fine:border-fg-3 hover-fine:bg-paper',
                     )}
                   >
                     <span className="truncate font-mono text-[15px] text-fg">{shownWord(c.word)}</span>
-                    <span aria-hidden="true" className="relative h-2 overflow-hidden rounded-full bg-white/[0.06]">
+                    <span aria-hidden="true" className="relative h-2 overflow-hidden rounded-full bg-paper-2">
                       <motion.span
                         className={cn('absolute inset-0 origin-left rounded-full', i === 0 ? 'bg-accent' : 'bg-fg/[0.18]')}
                         initial={{ scaleX: 0 }}

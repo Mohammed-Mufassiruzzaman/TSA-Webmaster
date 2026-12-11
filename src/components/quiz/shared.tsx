@@ -62,16 +62,16 @@ export function QuizOption({
     <label
       ref={ref}
       className={cn(
-        'flex items-start gap-3 rounded-[12px] border px-4 py-3.5 text-[16px] leading-snug transition-[border-color,background-color,color,transform] duration-150 ease-out',
+        'flex items-start gap-3 rounded-control border px-4 py-3.5 text-[16px] leading-snug transition-[border-color,background-color,color,transform] duration-150 ease-out',
         'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent',
-        tone === 'idle' && 'border-line bg-surface-2 text-fg-2',
+        tone === 'idle' && 'border-line-2 bg-white text-fg-2',
         tone === 'idle' && checked && 'border-accent bg-accent/10 text-fg',
         tone === 'idle' && !disabled && 'cursor-pointer',
-        tone === 'idle' && !disabled && !checked && 'hover-fine:border-line-2 hover-fine:bg-white/[0.04]',
+        tone === 'idle' && !disabled && !checked && 'hover-fine:border-fg-3 hover-fine:text-fg',
         tone === 'idle' && !disabled && 'motion-safe:active:scale-[0.99]',
         tone === 'idle' && disabled && 'cursor-not-allowed',
-        tone === 'right' && 'border-good/50 bg-good-bg text-fg',
-        tone === 'wrong' && 'border-bad/50 bg-bad-bg text-fg',
+        tone === 'right' && 'border-good bg-good-bg text-fg',
+        tone === 'wrong' && 'border-bad bg-bad-bg text-fg',
       )}
     >
       <input
@@ -86,8 +86,11 @@ export function QuizOption({
       <span
         aria-hidden="true"
         className={cn(
-          'mt-px grid size-7 shrink-0 place-items-center rounded-[8px] border font-mono text-[12px] transition-[border-color,background-color,color] duration-150 ease-out',
-          tone === 'idle' && checked ? 'border-accent bg-accent text-accent-ink' : 'border-line-2 text-fg-2',
+          'mt-px grid size-7 shrink-0 place-items-center rounded-control border font-mono text-[12px] transition-[border-color,background-color,color] duration-150 ease-out',
+          tone === 'idle' && checked && 'border-accent bg-accent text-accent-ink',
+          tone === 'idle' && !checked && 'border-line-2 text-fg-2',
+          tone === 'right' && 'border-good bg-good text-white',
+          tone === 'wrong' && 'border-bad bg-bad text-white',
         )}
       >
         {letter.toUpperCase()}
@@ -123,7 +126,7 @@ export function Explain({ children }: { children: ReactNode }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25, ease: EASE_OUT }}
     >
-      <div className="mt-3 rounded-[12px] border border-line bg-surface p-4 text-[15px] leading-relaxed text-fg-2">
+      <div className="mt-3 rounded-control border border-line-2 bg-paper p-4 text-[15px] leading-relaxed text-fg-2">
         {children}
       </div>
     </motion.div>
