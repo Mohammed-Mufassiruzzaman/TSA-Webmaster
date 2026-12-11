@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { MODULES } from '@/lib/course'
 import { useProgress } from '@/lib/useProgress'
-import Section from '@/components/ui/Section'
+import Container from '@/components/ui/Container'
 import PageHeader from '@/components/pages/PageHeader'
 import ModuleSection from '@/components/pages/ModuleSection'
 import { useDocumentTitle } from '@/components/pages/useDocumentTitle'
@@ -13,24 +13,23 @@ export default function Learn() {
   return (
     <>
       <PageHeader
-        eyebrow="Course map"
         title="All lessons"
-        lede="Nine lessons and three checkpoints, about two hours in total. Each lesson has reading, a hands-on activity, and a three-question check. Nothing is locked, so take them in any order."
+        lede="Nine lessons and three checkpoints, about two hours in total. Nothing is locked, so take them in any order."
       />
-      <Section className="pt-12 md:pt-16">
-        <div className="grid gap-6">
-          {MODULES.map((module) => (
-            <ModuleSection key={module.id} module={module} state={state} />
-          ))}
-        </div>
-        <p className="mt-12 text-[17px] text-fg-2">
+      <div>
+        {MODULES.map((module) => (
+          <ModuleSection key={module.id} module={module} state={state} />
+        ))}
+      </div>
+      <Container className="py-14 md:py-20">
+        <p className="max-w-[40rem] text-[18px] text-fg-2">
           Finished everything? Your{' '}
           <Link to="/progress" className="text-fg underline decoration-line-2 underline-offset-4 hover-fine:text-accent-2">
             progress page
           </Link>{' '}
           has a certificate waiting.
         </p>
-      </Section>
+      </Container>
     </>
   )
 }

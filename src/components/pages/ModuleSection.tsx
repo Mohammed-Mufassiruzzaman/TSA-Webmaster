@@ -1,13 +1,12 @@
 import { Link } from 'react-router'
 import { motion, useReducedMotion } from 'motion/react'
 import { ChevronRight } from 'lucide-react'
-import type { Module } from '@/lib/course'
+import type { Hue, Module } from '@/lib/course'
 import { checkpointUrl, lessonUrl, lessonKey } from '@/lib/course'
 import { moduleProgress, type ProgressState } from '@/lib/store'
 import { cn } from '@/lib/utils'
-import Pill, { type PillTone } from '@/components/ui/Pill'
-import { ModuleGlyph } from '@/components/home/ModuleGlyph'
-import { CHECKPOINT_XP, HUE_BAR, HUE_TEXT, LESSON_XP, STATUS_LABEL, stepState, type StepState } from './shared'
+import Container from '@/components/ui/Container'
+import { CHECKPOINT_XP, LESSON_XP, STATUS_LABEL, stepState, type StepState } from './shared'
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 
@@ -24,16 +23,63 @@ const SUMMARY: Record<string, string> = {
   'privacy-and-truth': 'What to keep out of a prompt, deepfakes and energy use.',
 }
 
-const STATE_TONE: Record<StepState, PillTone> = {
-  done: 'good',
-  started: 'accent',
-  todo: 'default',
-}
-
-const STATE_DOT: Record<StepState, string> = {
-  done: 'bg-good shadow-[0_0_12px_var(--color-good)]',
-  started: 'bg-accent-2',
-  todo: 'border border-line-2 bg-transparent',
+// Each module is a full-width colour field. Cobalt takes white text, lemon and mint take ink.
+// Lemon and mint are only ever fills, never text on paper, so their contrast is always ink on colour.
+const FIELD: Record<
+  Hue,
+  {
+    field: string
+    muted: string
+    rule: string
+    track: string
+    bar: string
+    hover: string
+    pill: string
+    dot: Record<StepState, string>
+  }
+> = {
+  m1: {
+    field: 'bg-cobalt text-cobalt-ink',
+    muted: 'text-white/85',
+    rule: 'bg-white/30',
+    track: 'bg-white/25',
+    bar: 'bg-lemon',
+    hover: 'hover-fine:bg-white/10',
+    pill: 'border-white/40 text-white',
+    dot: {
+      done: 'bg-white',
+      started: 'bg-lemon',
+      todo: 'border border-white/70 bg-transparent',
+    },
+  },
+  m2: {
+    field: 'bg-lemon text-lemon-ink',
+    muted: 'text-ink',
+    rule: 'bg-ink/25',
+    track: 'bg-ink/15',
+    bar: 'bg-ink',
+    hover: 'hover-fine:bg-ink/[0.06]',
+    pill: 'border-ink/35 text-ink',
+    dot: {
+      done: 'bg-ink',
+      started: 'bg-cobalt',
+      todo: 'border border-ink/60 bg-transparent',
+    },
+  },
+  m3: {
+    field: 'bg-mint text-mint-ink',
+    muted: 'text-ink',
+    rule: 'bg-ink/25',
+    track: 'bg-ink/15',
+    bar: 'bg-ink',
+    hover: 'hover-fine:bg-ink/[0.06]',
+    pill: 'border-ink/35 text-ink',
+    dot: {
+      done: 'bg-ink',
+      started: 'bg-lemon',
+      todo: 'border border-ink/60 bg-transparent',
+    },
+  },
 }
 
 interface Row {
@@ -45,10 +91,12 @@ interface Row {
   state: StepState
 }
 
+// One module as a full-width colour field: a title, progress, and its lessons as ruled rows.
 export default function ModuleSection({ module, state }: { module: Module; state: ProgressState }) {
   const reduce = useReducedMotion()
   const progress = moduleProgress(module.id, state)
   const fraction = progress.total ? progress.done / progress.total : 0
+  const tone = FIELD[module.hue]
 
   const rows: Row[] = [
     ...module.lessons.map((lesson) => {
@@ -76,39 +124,24 @@ export default function ModuleSection({ module, state }: { module: Module; state
     <section
       id={module.id}
       aria-labelledby={`${module.id}-title`}
-      className="scroll-mt-24 overflow-hidden rounded-[16px] border border-line bg-surface/80"
+      className={cn('scroll-mt-20 py-16 md:py-24', tone.field)}
     >
-      <div className="relative border-b border-line p-6 md:p-10">
-        <div
-          aria-hidden="true"
-          className={cn(
-            'pointer-events-none absolute -top-24 -right-24 size-[360px] rounded-full opacity-[0.22] blur-3xl',
-            HUE_BAR[module.hue],
-          )}
-        />
-        <div className="relative flex items-start justify-between gap-6">
-          <div className="min-w-0">
-            <p className={cn('font-mono text-[13px] tracking-[0.06em]', HUE_TEXT[module.hue])}>
-              0{module.n}
-            </p>
-            <h2
-              id={`${module.id}-title`}
-              className="mt-2 text-[clamp(2rem,4vw,3.25rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-fg"
-            >
-              <span className="sr-only">Module {module.n}: </span>
-              {module.title}
-            </h2>
-            <p className="mt-3 text-[17px] text-fg-2">{module.tagline}</p>
-          </div>
-          <ModuleGlyph id={module.id} className="hidden w-[220px] shrink-0 sm:block" />
-        </div>
+      <Container>
+        <p className="font-mono text-[14px] tabular-nums opacity-90">Module {module.n}</p>
+        <h2
+          id={`${module.id}-title`}
+          className="mt-3 text-[clamp(3rem,8vw,6.5rem)] leading-[0.92] font-medium tracking-[-0.05em]"
+        >
+          {module.title}
+        </h2>
+        <p className={cn('mt-4 text-[18px]', tone.muted)}>{module.tagline}</p>
 
-        <div className="relative mt-8">
-          <div className="flex items-center justify-between font-mono text-[13px] text-fg-2 tabular-nums">
+        <div className="mt-10 max-w-[46rem]">
+          <div className="flex items-center justify-between font-mono text-[14px] tabular-nums">
             <span>
               {progress.done} of {progress.total} done
             </span>
-            <span className="text-fg-2">{Math.round(fraction * 100)}%</span>
+            <span>{Math.round(fraction * 100)}%</span>
           </div>
           <div
             role="progressbar"
@@ -116,10 +149,10 @@ export default function ModuleSection({ module, state }: { module: Module; state
             aria-valuemin={0}
             aria-valuemax={progress.total}
             aria-valuenow={progress.done}
-            className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-2"
+            className={cn('mt-3 h-2 w-full overflow-hidden', tone.track)}
           >
             <motion.div
-              className={cn('h-full w-full rounded-full origin-left', HUE_BAR[module.hue])}
+              className={cn('h-full w-full origin-left', tone.bar)}
               initial={{ scaleX: reduce ? fraction : 0 }}
               whileInView={{ scaleX: fraction }}
               viewport={{ once: true, amount: 0.2 }}
@@ -127,43 +160,54 @@ export default function ModuleSection({ module, state }: { module: Module; state
             />
           </div>
         </div>
-      </div>
 
-      <ol>
-        {rows.map((row, index) => (
-          <motion.li
-            key={row.key}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, delay: index * 0.06, ease: EASE_OUT }}
-            className="border-b border-line last:border-b-0"
-          >
-            <Link
-              to={row.url}
-              data-step={row.key}
-              className="group grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 px-6 py-5 transition-[transform,background-color] duration-200 ease-out hover-fine:translate-x-1 hover-fine:bg-white/[0.03] md:grid-cols-[auto_1fr_auto_auto] md:gap-x-6 md:px-10"
-            >
-              <span aria-hidden="true" className={cn('size-2.5 rounded-full', STATE_DOT[row.state])} />
-              <span className="min-w-0">
-                <span className="block text-[17px] font-medium tracking-[-0.01em] text-fg">{row.title}</span>
-                <span className="mt-1 block text-[15px] text-fg-2">{row.summary}</span>
-              </span>
-              <span className="col-start-2 font-mono text-[13px] text-fg-3 tabular-nums md:col-start-auto">
-                {row.meta}
-              </span>
-              <span className="col-start-2 flex items-center gap-2 md:col-start-auto">
-                <Pill tone={STATE_TONE[row.state]}>{STATUS_LABEL[row.state]}</Pill>
+        <ol className="mt-12 border-b border-current/30">
+          {rows.map((row, index) => (
+            <li key={row.key} className="relative">
+              <motion.span
+                aria-hidden="true"
+                className={cn('absolute inset-x-0 top-0 h-px origin-left', tone.rule)}
+                initial={reduce ? false : { scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.9 }}
+                transition={{ duration: 0.7, delay: index * 0.08, ease: EASE_OUT }}
+              />
+              <Link
+                to={row.url}
+                data-step={row.key}
+                className={cn(
+                  'group grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-2 py-6 transition-[transform,background-color] duration-200 ease-out hover-fine:translate-x-1 md:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] md:gap-x-8 md:py-7',
+                  tone.hover,
+                )}
+              >
+                <span aria-hidden="true" className={cn('size-3 rounded-full', tone.dot[row.state])} />
+                <span className="min-w-0">
+                  <span className="block text-[22px] leading-tight font-medium tracking-[-0.02em] md:text-[26px]">
+                    {row.title}
+                  </span>
+                  <span className={cn('mt-1.5 block text-[16px] leading-snug', tone.muted)}>{row.summary}</span>
+                </span>
+                <span className={cn('col-start-2 font-mono text-[14px] tabular-nums md:col-start-auto', tone.muted)}>
+                  {row.meta}
+                </span>
+                <span
+                  className={cn(
+                    'col-start-2 inline-flex w-fit items-center rounded-full border px-3 py-1 font-mono text-[13px] whitespace-nowrap md:col-start-auto',
+                    tone.pill,
+                  )}
+                >
+                  {STATUS_LABEL[row.state]}
+                </span>
                 <ChevronRight
                   aria-hidden="true"
-                  className="size-4 text-fg-3 transition-transform duration-200 ease-out hover-fine:translate-x-0.5 hover-fine:text-fg"
+                  className="hidden size-5 transition-transform duration-200 ease-out hover-fine:translate-x-0.5 md:block"
                   strokeWidth={1.75}
                 />
-              </span>
-            </Link>
-          </motion.li>
-        ))}
-      </ol>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </Container>
     </section>
   )
 }

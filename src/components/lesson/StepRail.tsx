@@ -4,20 +4,20 @@ import type { Module, Step } from '@/lib/course'
 import { isDone } from '@/lib/store'
 import { useProgress } from '@/lib/useProgress'
 import { cn } from '@/lib/utils'
-import { EASE_OUT, HUE } from './shared'
+import { EASE_OUT, HUE, HUE_INK } from './shared'
 
 type Props = { mod: Module; steps: readonly Step[]; currentKey: string }
 type DotState = 'done' | 'current' | 'upcoming'
 
 // One step marker: filled with a check when done, a ring when current, hollow when still to come.
-function StepDot({ state, color }: { state: DotState; color: string }) {
+function StepDot({ state, color, ink }: { state: DotState; color: string; ink: string }) {
   const reduce = useReducedMotion()
   if (state === 'done') {
     return (
       <span
         aria-hidden="true"
-        className="relative grid size-[19px] shrink-0 place-items-center rounded-full text-accent-ink"
-        style={{ background: color }}
+        className="relative grid size-[19px] shrink-0 place-items-center rounded-full"
+        style={{ background: color, color: ink }}
       >
         <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
           <motion.path
@@ -42,14 +42,14 @@ function StepDot({ state, color }: { state: DotState; color: string }) {
             transition={{ duration: 1.1, ease: EASE_OUT, delay: 0.25 }}
           />
         )}
-        <span className="size-[11px] rounded-full" style={{ background: color, boxShadow: `0 0 0 3px var(--color-bg)` }} />
+        <span className="size-[11px] rounded-full" style={{ background: color, boxShadow: `0 0 0 3px var(--color-paper)` }} />
       </span>
     )
   }
   return (
     <span
       aria-hidden="true"
-      className="size-[19px] shrink-0 rounded-full border-[1.5px] border-line-2 bg-bg"
+      className="size-[19px] shrink-0 rounded-full border-[1.5px] border-line-2 bg-paper"
     />
   )
 }
@@ -60,6 +60,7 @@ type Item = { step: Step; state: DotState; index: number }
 export default function StepRail({ mod, steps, currentKey }: Props) {
   const progress = useProgress()
   const color = HUE[mod.hue]
+  const ink = HUE_INK[mod.hue]
   const items: Item[] = steps.map((step, index) => ({
     step,
     index,
@@ -70,7 +71,7 @@ export default function StepRail({ mod, steps, currentKey }: Props) {
   return (
     <>
       <nav aria-label={`${mod.title} steps`} className="hidden lg:block" data-rail="desktop">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-fg-3">
+        <p className="font-mono text-[14px] text-fg-3">
           Module {mod.n}: {mod.title}
         </p>
         <ol className="relative mt-5">
@@ -81,11 +82,11 @@ export default function StepRail({ mod, steps, currentKey }: Props) {
                 to={item.step.url}
                 aria-current={item.state === 'current' ? 'step' : undefined}
                 className={cn(
-                  'group flex items-center gap-3 rounded-[12px] py-2.5 pr-3 text-[15px] transition-colors duration-200',
+                  'group flex items-center gap-3 rounded-[4px] py-2.5 pr-3 text-[16px] transition-colors duration-200',
                   item.state === 'current' ? 'text-fg' : 'text-fg-2 hover-fine:text-fg',
                 )}
               >
-                <StepDot state={item.state} color={color} />
+                <StepDot state={item.state} color={color} ink={ink} />
                 <span className={item.state === 'current' ? 'font-medium' : undefined}>
                   {item.step.title}
                   <span className="sr-only">{label(item)}</span>
@@ -104,11 +105,11 @@ export default function StepRail({ mod, steps, currentKey }: Props) {
                 to={item.step.url}
                 aria-current={item.state === 'current' ? 'step' : undefined}
                 className={cn(
-                  'relative flex items-center gap-2.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-[14px] transition-colors duration-200',
-                  item.state === 'current' ? 'border-line-2 bg-surface-2 text-fg' : 'border-line text-fg-2 hover-fine:text-fg',
+                  'relative flex items-center gap-2.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-[15px] transition-colors duration-200',
+                  item.state === 'current' ? 'border-ink bg-surface text-fg' : 'border-line-2 text-fg-2 hover-fine:text-fg',
                 )}
               >
-                <StepDot state={item.state} color={color} />
+                <StepDot state={item.state} color={color} ink={ink} />
                 <span>
                   {item.step.title}
                   <span className="sr-only">{label(item)}</span>
