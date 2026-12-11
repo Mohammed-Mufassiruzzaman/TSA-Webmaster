@@ -55,7 +55,7 @@ const MOTION_ON: Partial<EChartsCoreOption> = {
   animationEasingUpdate: 'cubicInOut',
 }
 
-// One chart wrapper for the whole site. Canvas renderer, dark theme, tooltips
+// One chart wrapper for the whole site. Canvas renderer, light theme, tooltips
 // rendered as rich text (never HTML), and no animation when reduced motion is on.
 // Callers should memoize `option`: each new object is sent to setOption.
 export function EChart({ option, height, className, ariaLabel, onReady }: EChartProps) {

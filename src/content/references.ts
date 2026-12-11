@@ -77,7 +77,7 @@ export const TECH_ROWS: readonly { part: string; uses: string }[] = [
   { part: 'Charts', uses: 'Apache ECharts.' },
   { part: 'Toasts', uses: 'Sonner.' },
   { part: 'Icons', uses: 'Lucide.' },
-  { part: 'Fonts', uses: 'Geist and Geist Mono (SIL Open Font License, self-hosted).' },
+  { part: 'Fonts', uses: 'Inter Tight and Geist Mono (SIL Open Font License, self-hosted).' },
   { part: 'Hosting', uses: 'Cloudflare Workers with static assets, and a small security Worker that checks every request and runs the human check (Cloudflare Turnstile).' },
   { part: 'Progress storage', uses: "The browser's localStorage only." },
 ]

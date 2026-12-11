@@ -5,7 +5,7 @@ import { chartColors } from '@/components/charts/theme'
 import { MODULES, STEPS, type Module } from '@/lib/course'
 import { isDone, moduleProgress, type ProgressState } from '@/lib/store'
 import { cn } from '@/lib/utils'
-import { HUE_BAR, HUE_TEXT, STATUS_LABEL, stepState } from './shared'
+import { HUE_BAR, STATUS_LABEL, stepState } from './shared'
 
 const mono = '"Geist Mono Variable", ui-monospace, monospace'
 
@@ -22,7 +22,7 @@ function radarOption(values: number[]): EChartsCoreOption {
       axisName: { color: chartColors.fg2, fontFamily: mono, fontSize: 12 },
       axisLine: { lineStyle: { color: chartColors.line2 } },
       splitLine: { lineStyle: { color: chartColors.line } },
-      splitArea: { areaStyle: { color: ['rgba(255,255,255,0.012)', 'rgba(255,255,255,0.03)'] } },
+      splitArea: { areaStyle: { color: ['rgba(11, 16, 32, 0.015)', 'rgba(11, 16, 32, 0.045)'] } },
     },
     series: [
       {
@@ -43,7 +43,7 @@ function radarOption(values: number[]): EChartsCoreOption {
             name: 'Steps done',
             lineStyle: { color: chartColors.accent, width: 2 },
             itemStyle: { color: chartColors.accent2, borderColor: chartColors.accent, borderWidth: 2 },
-            areaStyle: { color: 'rgba(107, 140, 255, 0.3)' },
+            areaStyle: { color: 'rgba(31, 69, 224, 0.2)' },
           },
         ],
       },
@@ -58,7 +58,7 @@ function ModuleRow({ module, state }: { module: Module; state: ProgressState }) 
     <div>
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-[15px] font-medium text-fg">{module.title}</p>
-        <p className={cn('font-mono text-[13px] tabular-nums', HUE_TEXT[module.hue])}>
+        <p className="font-mono text-[13px] text-fg-2 tabular-nums">
           {p.done} of {p.total}
         </p>
       </div>
@@ -101,7 +101,7 @@ export default function ModuleRadar({ state }: { state: ProgressState }) {
   return (
     <section
       aria-labelledby="modules-title"
-      className="rounded-[16px] border border-line bg-surface/80 p-6 md:p-8 lg:col-span-7"
+      className="rounded-panel border border-line bg-surface p-6 md:p-8 lg:col-span-7"
     >
       <h2 id="modules-title" className="text-[20px] font-semibold tracking-[-0.02em] text-fg">
         Module completion

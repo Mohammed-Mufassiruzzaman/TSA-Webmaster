@@ -5,7 +5,7 @@ import { relativeDay } from './shared'
 export default function RecentLog({ state }: { state: ProgressState }) {
   const items = state.log.slice(0, 9)
   return (
-    <section aria-labelledby="log-title" className="rounded-[16px] border border-line bg-surface/80 p-6 md:p-8 lg:col-span-7">
+    <section aria-labelledby="log-title" className="rounded-panel border border-line bg-surface p-6 md:p-8 lg:col-span-7">
       <h2 id="log-title" className="text-[20px] font-semibold tracking-[-0.02em] text-fg">
         Recent activity
       </h2>
@@ -23,7 +23,7 @@ export default function RecentLog({ state }: { state: ProgressState }) {
                 className={
                   entry.xp > 0
                     ? 'shrink-0 font-mono text-[14px] text-accent-2 tabular-nums'
-                    : 'shrink-0 font-mono text-[12px] tracking-[0.04em] text-fg-3 uppercase'
+                    : 'shrink-0 font-mono text-[12px] tracking-[0.04em] text-fg-3'
                 }
               >
                 {entry.xp > 0 ? `+${entry.xp} XP` : 'Pin'}

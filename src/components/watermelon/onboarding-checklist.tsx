@@ -28,12 +28,12 @@ export function OnboardingChecklist({ steps, title, className }: ChecklistProps)
   const total = steps.length
 
   return (
-    <div className={cn('overflow-hidden rounded-[16px] border border-line bg-surface/80', className)}>
+    <div className={cn('overflow-hidden rounded-panel border border-line bg-surface', className)}>
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 hover-fine:bg-white/[0.03]"
+        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 hover-fine:bg-paper-2"
       >
         <span className="flex min-w-0 items-center gap-3">
           <ChevronDown
@@ -72,7 +72,7 @@ export function OnboardingChecklist({ steps, title, className }: ChecklistProps)
               <li key={step.id} className="border-b border-line last:border-b-0">
                 <Link
                   to={step.href}
-                  className="group flex items-center justify-between gap-3 px-5 py-3.5 transition-[background-color,transform] duration-150 ease-out hover-fine:bg-white/[0.03] active:scale-[0.99]"
+                  className="group flex items-center justify-between gap-3 px-5 py-3.5 transition-[background-color,transform] duration-150 ease-out hover-fine:bg-paper-2 active:scale-[0.99]"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     {step.isCompleted ? (

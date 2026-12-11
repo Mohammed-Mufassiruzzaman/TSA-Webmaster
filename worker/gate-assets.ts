@@ -31,6 +31,8 @@ body {
 .gate {
   width: 100%;
   max-width: 420px;
+  padding-top: 28px;
+  border-top: 6px solid var(--accent);
   animation: gate-rise 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 .mark {

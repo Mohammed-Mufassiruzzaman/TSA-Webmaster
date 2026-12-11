@@ -1,42 +1,71 @@
-/* Certificate card. Screen styles use the Unboxed tokens; print styles show only the card, on white. */
+/* Certificate card, drawn as a shipping label. Screen styles use the Unboxed tokens;
+   print styles show only the card, on white, with the same layout. */
 
 .cert-card {
   position: relative;
-  aspect-ratio: 1.414 / 1;
   width: 100%;
   max-width: 920px;
   margin-inline: auto;
-  padding: clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  border: 1px solid var(--color-ink);
+  border-top: 14px solid var(--color-cobalt);
+}
+
+/* Dashed inner rule, like the guide line on a printed label. */
+.cert-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed var(--color-line-2);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .cert-card {
+    aspect-ratio: 1.414 / 1;
+    justify-content: space-between;
+  }
+}
+
+.cert-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-line-2);
+}
+
+.cert-kicker,
+.cert-lot,
+.cert-date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.cert-lot {
+  color: var(--color-fg);
+}
+
+.cert-main {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  border-radius: 16px;
-  background: #0f1117;
-  color: #f5f6f8;
-  border: 1px solid rgb(255 255 255 / 0.12);
-}
-
-.cert-card::before {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgb(107 140 255 / 0.55);
-  border-radius: 10px;
-  pointer-events: none;
-}
-
-.cert-kicker {
-  font-family: "Geist Mono Variable", ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #a9bcff;
+  flex: 1;
+  padding-block: clamp(1rem, 3vw, 2rem);
 }
 
 .cert-title {
-  margin-top: 0.5rem;
   font-size: clamp(1.5rem, 3.6vw, 2.75rem);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -50,14 +79,17 @@
   letter-spacing: -0.045em;
   line-height: 1.05;
   overflow-wrap: anywhere;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--color-ink);
+  min-width: min(100%, 18rem);
 }
 
 .cert-body {
   margin-top: clamp(0.75rem, 2vw, 1.25rem);
   max-width: 40rem;
-  font-size: clamp(0.8rem, 1.6vw, 1rem);
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
   line-height: 1.55;
-  color: #b4b8c5;
+  color: var(--color-ink-2);
 }
 
 .cert-pins {
@@ -70,11 +102,38 @@
   padding: 0;
 }
 
-.cert-date {
-  margin-top: clamp(0.75rem, 2vw, 1.25rem);
-  font-family: "Geist Mono Variable", ui-monospace, monospace;
-  font-size: 12px;
-  color: #7d8292;
+/* Footer: two ruled cells, label above value. */
+.cert-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border-top: 1px solid var(--color-line-2);
+}
+
+.cert-foot > div {
+  padding: 0.75rem 0.25rem 0;
+}
+
+.cert-foot > div + div {
+  border-left: 1px solid var(--color-line-2);
+  padding-left: 1rem;
+}
+
+.cert-foot dt {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.cert-foot dd {
+  margin: 0.25rem 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-fg);
+}
+
+.cert-foot .cert-date {
+  font-size: 15px;
+  color: var(--color-fg);
 }
 
 @media print {
@@ -86,7 +145,7 @@
   html,
   body {
     background: #fff !important;
-    color: #111 !important;
+    color: #0b1020 !important;
   }
 
   body * {
@@ -107,28 +166,30 @@
 
   .cert-card {
     max-width: none;
+    aspect-ratio: 1.414 / 1;
     background: #fff;
-    color: #111;
-    border: 1px solid #3b5bdb;
+    color: #0b1020;
+    border-color: #0b1020;
+    border-top-color: #1f45e0;
     box-shadow: none;
     break-inside: avoid;
   }
 
   .cert-card::before {
-    border-color: #3b5bdb;
+    border-color: #8a8fa0;
   }
 
   .cert-kicker,
-  .cert-date {
-    color: #3b5bdb;
+  .cert-lot,
+  .cert-date,
+  .cert-body,
+  .cert-foot dt {
+    color: #3b4256;
   }
 
-  .cert-body {
-    color: #333;
-  }
-
-  .cert-pins svg {
-    color: #3b5bdb !important;
+  .cert-head,
+  .cert-foot {
+    border-color: #0b1020;
   }
 
   .no-print {

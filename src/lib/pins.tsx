@@ -6,7 +6,8 @@ import { cn } from './utils'
 import type { BadgeId } from './course'
 
 // Each pin takes one of the module hues, or the accent.
-// a = accent-2, b = m1 (Foundations), c = m2 (Toolkit), d = m3 (Ethics)
+// a = accent (cobalt), b = m1 Foundations (cobalt), c = m2 Toolkit (lemon), d = m3 Ethics (mint).
+// Lemon and mint are too light for thin strokes on white, so those pins get a solid disc and an ink icon.
 type Hue = 'a' | 'b' | 'c' | 'd'
 
 const HUES: Record<BadgeId, Hue> = {
@@ -27,8 +28,14 @@ const HUES: Record<BadgeId, Hue> = {
 const HUE_CLASS: Record<Hue, string> = {
   a: 'text-accent-2',
   b: 'text-m1',
-  c: 'text-m2',
-  d: 'text-m3',
+  c: 'text-ink',
+  d: 'text-ink',
+}
+
+// Solid disc for the light hues. Cobalt hues use a tint of their own colour instead.
+const SOLID_DISC: Partial<Record<Hue, string>> = {
+  c: 'var(--color-lemon)',
+  d: 'var(--color-mint)',
 }
 
 const ICONS: Record<BadgeId, ReactNode> = {
@@ -113,6 +120,7 @@ export interface PinBadgeProps {
 
 export function PinBadge({ id, earned = true, size = 48, className }: PinBadgeProps) {
   const hue = HUES[id] ?? 'a'
+  const solid = SOLID_DISC[hue]
   return (
     <svg
       viewBox="0 0 48 48"
@@ -128,8 +136,8 @@ export function PinBadge({ id, earned = true, size = 48, className }: PinBadgePr
         cx="24"
         cy="24"
         r="22"
-        fill={earned ? 'currentColor' : 'none'}
-        fillOpacity={earned ? 0.12 : 0}
+        fill={earned ? (solid ?? 'currentColor') : 'none'}
+        fillOpacity={earned ? (solid ? 1 : 0.14) : 0}
         stroke="currentColor"
         strokeWidth={1.5}
         strokeDasharray={earned ? undefined : '4 4'}

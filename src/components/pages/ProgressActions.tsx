@@ -10,7 +10,7 @@ export default function ProgressActions({ state }: { state: ProgressState }) {
   const all = overall(state)
 
   return (
-    <section aria-labelledby="actions-title" className="rounded-[16px] border border-line bg-surface/80 p-6 md:p-8 lg:col-span-5">
+    <section aria-labelledby="actions-title" className="rounded-panel border border-line bg-surface p-6 md:p-8 lg:col-span-5">
       <h2 id="actions-title" className="text-[20px] font-semibold tracking-[-0.02em] text-fg">
         Next steps
       </h2>
@@ -23,7 +23,7 @@ export default function ProgressActions({ state }: { state: ProgressState }) {
             Get your certificate
           </Button>
         ) : (
-          <p className="rounded-[12px] border border-line px-4 py-3 text-[15px] text-fg-2">
+          <p className="rounded-control border border-line px-4 py-3 text-[15px] text-fg-2">
             Finish all {STEPS.length} steps to open your certificate.
           </p>
         )}
