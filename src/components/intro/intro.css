@@ -6,6 +6,8 @@
   inset: 0;
   z-index: 100;
   overflow: hidden;
+  /* The box opening: centre of the box, 36% down the 40vmin box. */
+  --mouth-y: calc(50% - 5.6vmin);
 }
 
 .intro.is-revealing {
@@ -19,15 +21,23 @@
   background: var(--color-paper);
 }
 
-/* The box and everything that comes out of it. The opening sits at 36% of the height. */
+/* The box, centred on the screen. The dive scales it from the opening (36% down). */
 .intro-piece {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 32vmin;
-  height: 32vmin;
-  margin: -16vmin 0 0 -16vmin;
+  width: 40vmin;
+  height: 40vmin;
+  margin: -20vmin 0 0 -20vmin;
   transform-origin: 50% 36%;
+}
+
+/* The dark inside of the box. It grows from the opening, then the home page opens out of it. */
+.intro-dark {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  clip-path: circle(0px at 50% 50%);
 }
 
 .intro-box {
@@ -49,20 +59,12 @@
   background: radial-gradient(closest-side, color-mix(in srgb, var(--color-ink) 30%, transparent), transparent);
 }
 
-.intro-open {
-  position: absolute;
-  left: 50%;
-  top: 36%;
-  width: 0;
-  height: 0;
-}
-
 .intro-ray {
   position: absolute;
   left: 50%;
-  top: 36%;
+  top: var(--mouth-y);
   width: 1.1vmin;
-  height: 22vmin;
+  height: 34vmin;
   margin-left: -0.55vmin;
   transform-origin: 50% 0;
   border-radius: 1px;
@@ -72,10 +74,10 @@
 .intro-dot {
   position: absolute;
   left: 50%;
-  top: 36%;
-  width: 2.4vmin;
-  height: 2.4vmin;
-  margin: -1.2vmin 0 0 -1.2vmin;
+  top: var(--mouth-y);
+  width: 2.6vmin;
+  height: 2.6vmin;
+  margin: -1.3vmin 0 0 -1.3vmin;
   border-radius: 1px;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 18%, transparent);
 }
@@ -129,7 +131,7 @@
 .intro-line {
   fill: none;
   stroke: var(--color-ink);
-  stroke-width: 2;
+  stroke-width: 2.4;
   stroke-linejoin: round;
 }
 

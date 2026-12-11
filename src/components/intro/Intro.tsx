@@ -66,11 +66,8 @@ export default function Intro() {
       <div className="intro-paper" data-intro-part="paper" />
       <div className="intro-piece" data-intro-part="piece">
         <div className="intro-shadow" data-intro-part="shadow" />
-        {RAY_ANGLES.map((angle) => (
-          <span key={angle} className="intro-ray" data-angle={angle} />
-        ))}
         <svg className="intro-box" viewBox="3 0 200 200" focusable="false" data-intro-part="box">
-          {/* Inside of the box, visible once the lid is off */}
+          {/* Inside of the box: dark, seen once the lid is off */}
           <polygon className="intro-inside" points="40,80 66,65 166,65 140,80" />
           <polygon className="intro-line" points="40,80 66,65 166,65 140,80" />
           {/* Body: front face and side face */}
@@ -92,11 +89,14 @@ export default function Intro() {
             <rect className="intro-line" x="34" y="56" width="112" height="24" />
           </g>
         </svg>
-        <span className="intro-open" data-intro-part="open" />
-        {CONFETTI.map((color, i) => (
-          <span key={i} className={`intro-dot intro-dot-${color}`} data-dot />
-        ))}
       </div>
+      {RAY_ANGLES.map((angle) => (
+        <span key={angle} className="intro-ray" data-angle={angle} />
+      ))}
+      {CONFETTI.map((color, i) => (
+        <span key={i} className={`intro-dot intro-dot-${color}`} data-dot />
+      ))}
+      <div className="intro-dark" data-intro-part="dark" />
     </div>
   )
 }
