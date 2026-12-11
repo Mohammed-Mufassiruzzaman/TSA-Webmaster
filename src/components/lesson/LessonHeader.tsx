@@ -1,8 +1,9 @@
 import { Link } from 'react-router'
+import { motion, useReducedMotion } from 'motion/react'
 import { Clock, Star } from 'lucide-react'
 import Container from '@/components/ui/Container'
 import { XP, type Module } from '@/lib/course'
-import { HUE } from './shared'
+import { EASE_OUT, HUE } from './shared'
 
 type Props = {
   mod: Module
@@ -14,9 +15,11 @@ type Props = {
 }
 
 // Top of a lesson or checkpoint: breadcrumbs, the title, and the time and XP line.
-// The title is set in plain display type and does not animate.
+// The title words rise out of a blur one after the other. Reduced motion shows them at once.
 export default function LessonHeader({ mod, title, isCheckpoint, lessonIndex, lessonCount, mins }: Props) {
+  const reduce = useReducedMotion()
   const hue = HUE[mod.hue]
+  const words = title.split(' ')
   const lessonXp = XP.activity + XP.question * 3 + XP.lesson
   const checkpointXp = XP.checkpointQuestion * 6 + XP.checkpointPass
 
@@ -45,7 +48,23 @@ export default function LessonHeader({ mod, title, isCheckpoint, lessonIndex, le
         </nav>
 
         <h1 className="mt-6 max-w-[20ch] text-[clamp(2.6rem,6vw,5.25rem)] leading-[0.94] font-medium tracking-[-0.05em] text-fg">
-          {title}
+          {words.map((word, i) => (
+            <span key={`${word}-${i}`}>
+              {reduce ? (
+                <span className="inline-block">{word}</span>
+              ) : (
+                <motion.span
+                  className="inline-block"
+                  initial={{ opacity: 0, y: '0.4em', filter: 'blur(6px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.1 + i * 0.05 }}
+                >
+                  {word}
+                </motion.span>
+              )}
+              {i < words.length - 1 ? ' ' : null}
+            </span>
+          ))}
         </h1>
 
         <p className="mt-7 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[14px] text-fg-2 tabular-nums">

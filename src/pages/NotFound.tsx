@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react'
+import { useReducedMotion } from 'motion/react'
+import FuzzyText from '@/components/reactbits/FuzzyText'
 import Button from '@/components/ui/Button'
 import Section from '@/components/ui/Section'
 import { useDocumentTitle } from '@/components/pages/useDocumentTitle'
@@ -29,12 +32,34 @@ function EmptyBox() {
   )
 }
 
+// The fuzzy "404" is sized to the screen width, so it fits a 320px phone.
+function useFontSize(): number {
+  const [size, setSize] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 640 ? 120 : 220))
+  useEffect(() => {
+    const onResize = () => setSize(window.innerWidth < 640 ? 120 : 220)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return size
+}
+
 export default function NotFound() {
   useDocumentTitle('Page not found · Unboxed')
+  const reduce = useReducedMotion()
+  const size = useFontSize()
 
   return (
     <Section className="flex min-h-[calc(100dvh-4rem)] items-center py-24 md:py-32">
       <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+        <div aria-hidden={reduce ? undefined : true} className="flex max-w-full justify-center overflow-x-clip">
+          {reduce ? (
+            <p className="text-[clamp(6rem,22vw,14rem)] leading-none font-semibold tracking-[-0.06em] text-fg">404</p>
+          ) : (
+            <FuzzyText fontSize={size} fontWeight={600} baseIntensity={0.14} hoverIntensity={0.5} fps={60}>
+              404
+            </FuzzyText>
+          )}
+        </div>
         <EmptyBox />
         <h1 className="mt-12 text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-fg">
           Nothing in this box
