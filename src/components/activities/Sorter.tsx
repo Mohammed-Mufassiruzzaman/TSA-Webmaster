@@ -122,14 +122,14 @@ export function Sorter({ lessonKey, title, hint, data, badge, badgeMaxMiss = 0 }
             {total - index > 2 && (
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-full rounded-[16px] border border-line bg-surface-2"
+                className="absolute inset-x-0 top-0 h-full rounded-control border border-line-2 bg-white"
                 style={{ transform: 'translateY(12px) scale(0.94)' }}
               />
             )}
             {total - index > 1 && (
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-full rounded-[16px] border border-line bg-surface-2"
+                className="absolute inset-x-0 top-0 h-full rounded-control border border-line-2 bg-white"
                 style={{ transform: 'translateY(6px) scale(0.97)' }}
               />
             )}
@@ -142,7 +142,7 @@ export function Sorter({ lessonKey, title, hint, data, badge, badgeMaxMiss = 0 }
                 animate="center"
                 exit="exit"
                 transition={{ duration: 0.26, ease: EASE_OUT }}
-                className="relative z-10 min-h-[9rem] rounded-[16px] border border-line bg-surface p-6 md:p-8"
+                className="relative z-10 min-h-[9rem] rounded-control border border-line-2 bg-white p-6 md:p-8"
               >
                 <p className="text-[20px] leading-snug font-medium tracking-[-0.015em] text-fg md:text-[24px]">
                   {item.text}
@@ -161,7 +161,12 @@ export function Sorter({ lessonKey, title, hint, data, badge, badgeMaxMiss = 0 }
                 disabled={picked !== null}
                 aria-pressed={picked === bin.id}
                 onClick={() => choose(bin.id)}
-                className="min-w-[9rem] flex-1"
+                className={cn(
+                  'min-w-[9rem] flex-1',
+                  picked !== null && bin.id === item.bin && 'border-good text-fg',
+                  picked === bin.id && bin.id === item.bin && 'bg-good-bg',
+                  picked === bin.id && bin.id !== item.bin && 'border-bad bg-bad-bg text-fg',
+                )}
               >
                 {bin.label}
               </Button>
@@ -204,7 +209,7 @@ export function Sorter({ lessonKey, title, hint, data, badge, badgeMaxMiss = 0 }
             {results.map((r, i) => (
               <li
                 key={i}
-                className="flex flex-wrap items-center gap-3 rounded-[12px] border border-line bg-surface-2 px-4 py-3 text-[15px] text-fg-2"
+                className="flex flex-wrap items-center gap-3 rounded-control border border-line-2 bg-white px-4 py-3 text-[15px] text-fg-2"
               >
                 <span
                   aria-label={r.ok ? 'Correct' : 'Missed'}

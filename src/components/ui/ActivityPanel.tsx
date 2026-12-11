@@ -12,23 +12,22 @@ export interface ActivityPanelProps extends Omit<ComponentPropsWithoutRef<'secti
   children?: ReactNode
 }
 
-// The frame for every interactive activity and quiz. Extra data-* attributes
-// (data-activity, data-quiz) pass through to the root element.
+// The workbench frame for every interactive activity and quiz: a square-cornered
+// panel with an ink line and a packing label tab at the top-left that names the
+// activity. Extra data-* attributes (data-activity, data-quiz) pass through.
 export default function ActivityPanel({ id, title, xp, hint, done = false, className, children, ...props }: ActivityPanelProps) {
   return (
     <section
       id={id}
       data-done={done ? 'true' : undefined}
-      className={cn(
-        'relative overflow-hidden rounded-panel border border-line-2 bg-surface p-5 md:p-7',
-        done && 'border-t-4 border-t-accent',
-        className,
-      )}
+      className={cn('relative rounded-panel border border-ink bg-surface p-5 pt-7 md:p-7 md:pt-8', className)}
       {...props}
     >
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-fg md:text-[22px]">{title}</h2>
-        {xp !== undefined && <Pill tone="accent">+{xp} XP</Pill>}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h2 className="inline-flex items-center rounded-control border border-ink bg-kraft px-2.5 py-1 font-mono text-[13px] leading-tight font-medium tracking-[-0.01em] text-ink">
+          {title}
+        </h2>
+        {xp !== undefined && <Pill tone="m2">+{xp} XP</Pill>}
         {done && (
           <Pill tone="good">
             <Check size={13} strokeWidth={1.75} aria-hidden="true" />
@@ -36,8 +35,8 @@ export default function ActivityPanel({ id, title, xp, hint, done = false, class
           </Pill>
         )}
       </div>
-      {hint && <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-fg-2">{hint}</p>}
-      <div className="mt-5">{children}</div>
+      {hint && <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-fg-2">{hint}</p>}
+      <div className="mt-5 border-t border-line pt-5">{children}</div>
     </section>
   )
 }

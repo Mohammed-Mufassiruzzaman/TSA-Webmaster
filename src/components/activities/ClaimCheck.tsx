@@ -95,20 +95,24 @@ export function ClaimCheck({ lessonKey, title, hint, data }: ClaimCheckProps) {
               disabled={grade !== null}
               onClick={() => toggle(i)}
               className={cn(
-                'flex w-full items-start gap-3.5 rounded-[12px] border px-4 py-3.5 text-left text-[16px] leading-snug text-fg-2 transition-[border-color,background-color] duration-200 ease-out',
+                'flex w-full items-start gap-3.5 rounded-control border px-4 py-3.5 text-left text-[16px] leading-snug text-fg-2 transition-[border-color,background-color] duration-200 ease-out',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-                ok === null && flagged && 'border-accent/50 bg-accent/10 text-fg',
-                ok === null && !flagged && 'border-line bg-surface-2 hover-fine:border-line-2',
-                ok === true && 'border-good/50 bg-good-bg text-fg',
-                ok === false && 'border-bad/50 bg-bad-bg text-fg',
+                ok === null && flagged && 'border-accent bg-accent/10 text-fg',
+                ok === null && !flagged && 'border-line-2 bg-white hover-fine:border-fg-3 hover-fine:text-fg',
+                ok === null && 'motion-safe:active:scale-[0.99]',
+                ok === true && 'border-good bg-good-bg text-fg',
+                ok === false && 'border-bad bg-bad-bg text-fg',
                 grade && 'cursor-default',
               )}
             >
               <span
                 aria-hidden="true"
                 className={cn(
-                  'mt-0.5 grid size-7 shrink-0 place-items-center rounded-[8px] border',
-                  ok === null && flagged ? 'border-accent bg-accent text-accent-ink' : 'border-line-2 text-fg-2',
+                  'mt-0.5 grid size-7 shrink-0 place-items-center rounded-control border',
+                  ok === null && flagged && 'border-accent bg-accent text-accent-ink',
+                  ok === null && !flagged && 'border-line-2 text-fg-2',
+                  ok === true && 'border-good bg-good text-white',
+                  ok === false && 'border-bad bg-bad text-white',
                 )}
               >
                 <Icon size={15} strokeWidth={1.75} />

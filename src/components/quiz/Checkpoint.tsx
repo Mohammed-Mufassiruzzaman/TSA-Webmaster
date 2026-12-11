@@ -201,15 +201,15 @@ export function Checkpoint({ moduleId, questions }: CheckpointProps) {
           <div
             ref={resultRef}
             tabIndex={-1}
-            className="rounded-[16px] border border-line bg-surface-2 p-6 outline-none md:p-7"
+            className="rounded-control border border-ink bg-lemon p-6 text-ink outline-none md:p-7"
           >
             <p
               data-checkpoint-score
-              className="text-[clamp(3rem,7vw,5rem)] leading-none font-semibold tracking-[-0.04em] text-fg tabular-nums"
+              className="text-[clamp(3rem,7vw,5rem)] leading-none font-semibold tracking-[-0.04em] text-ink tabular-nums"
             >
               {shown} / {result.total}
             </p>
-            <p role="status" className="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-fg-2">
+            <p role="status" className="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-ink">
               {message}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">

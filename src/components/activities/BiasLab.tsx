@@ -184,13 +184,13 @@ export function BiasLab({ lessonKey, title, hint }: BiasLabProps) {
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1 rounded-[12px] border border-line bg-surface-2/60 p-4">
+        <div className="flex flex-col gap-1 rounded-control border border-line-2 bg-white p-4">
           <span className="text-[14px] text-fg-2">Group A understood</span>
           <output data-bias-a className="font-mono text-[28px] font-semibold tracking-[-0.02em] tabular-nums text-fg">
             {`${Math.round(a)}%`}
           </output>
         </div>
-        <div className="flex flex-col gap-1 rounded-[12px] border border-line bg-surface-2/60 p-4">
+        <div className="flex flex-col gap-1 rounded-control border border-line-2 bg-white p-4">
           <span className="text-[14px] text-fg-2">Group B understood</span>
           <output data-bias-b className="font-mono text-[28px] font-semibold tracking-[-0.02em] tabular-nums text-fg">
             {`${Math.round(b)}%`}

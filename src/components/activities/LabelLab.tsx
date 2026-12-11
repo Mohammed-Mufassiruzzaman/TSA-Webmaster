@@ -347,11 +347,11 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
 
           <ul className="flex flex-col gap-2 text-[14px] text-fg-2">
             <li className="flex items-center gap-3">
-              <span className="inline-block h-3 w-5 rounded-[4px] bg-accent/25" aria-hidden="true" />
+              <span className="inline-block h-3 w-5 rounded-control bg-accent/25" aria-hidden="true" />
               Like (blue area: the model guesses like)
             </li>
             <li className="flex items-center gap-3">
-              <span className="inline-block h-3 w-5 rounded-[4px] bg-fg/[0.06]" aria-hidden="true" />
+              <span className="inline-block h-3 w-5 rounded-control bg-fg/[0.06]" aria-hidden="true" />
               Skip (gray area: the model guesses skip)
             </li>
             <li className="flex items-center gap-3">
@@ -361,7 +361,7 @@ export function LabelLab({ lessonKey, title, hint }: LabelLabProps) {
           </ul>
 
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-[12px] tracking-[0.06em] text-fg-3 uppercase">Accuracy as you label</span>
+            <span className="font-mono text-[13px] text-fg-3">Accuracy as you label</span>
             <div className="h-[200px]">
               <EChart
                 option={option}
