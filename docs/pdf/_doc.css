@@ -1,12 +1,12 @@
 /* Print styles for the two TSA documents. Rendered to PDF by scripts/build-pdfs.mjs. */
-/* Fonts come from the installed Geist packages, so the PDFs use the same typefaces as the site. */
-@font-face { font-family: "Geist"; src: url("../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+/* Fonts come from the installed font packages, so the PDFs use the same typefaces as the site. */
+@font-face { font-family: "Inter Tight"; src: url("../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
 @font-face { font-family: "Geist Mono"; src: url("../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
 @page { size: Letter; margin: 0.7in 0.75in; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 10.5pt/1.45 "Geist", system-ui, sans-serif; color: #12152e; }
-h1 { font: 600 22pt/1.05 "Geist", sans-serif; letter-spacing: -0.035em; margin: 0; }
-h2 { font: 600 13pt/1.15 "Geist", sans-serif; letter-spacing: -0.02em; margin: 14pt 0 4pt; break-after: avoid; }
+body { margin: 0; font: 10.5pt/1.45 "Inter Tight", system-ui, sans-serif; color: #12152e; }
+h1 { font: 600 22pt/1.05 "Inter Tight", sans-serif; letter-spacing: -0.035em; margin: 0; }
+h2 { font: 600 13pt/1.15 "Inter Tight", sans-serif; letter-spacing: -0.02em; margin: 14pt 0 4pt; break-after: avoid; }
 p { margin: 0 0 6pt; }
 ul { margin: 0 0 6pt; padding-left: 14pt; }
 li { margin-bottom: 2.5pt; }

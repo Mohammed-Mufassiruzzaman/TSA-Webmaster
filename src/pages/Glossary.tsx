@@ -53,7 +53,6 @@ export default function Glossary() {
   return (
     <>
       <PageHeader
-        eyebrow="Reference"
         title="Glossary"
         lede={`${GLOSSARY.length} terms from the course, each in one or two plain sentences with an example and a link to the lesson that explains it. Open ten to earn the Word Nerd pin.`}
       />

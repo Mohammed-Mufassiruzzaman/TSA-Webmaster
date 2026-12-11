@@ -29,12 +29,6 @@ export function stepState(key: string, state: ProgressState): StepState {
   return state.activities[key] || answered ? 'started' : 'todo'
 }
 
-export const HUE_TEXT: Record<Hue, string> = {
-  m1: 'text-m1',
-  m2: 'text-m2',
-  m3: 'text-m3',
-}
-
 export const HUE_BAR: Record<Hue, string> = {
   m1: 'bg-m1',
   m2: 'bg-m2',

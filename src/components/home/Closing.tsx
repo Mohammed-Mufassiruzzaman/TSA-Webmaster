@@ -11,7 +11,7 @@ export default function Closing() {
           <h2 className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.045em] text-balance">
             Lesson one takes eight minutes.
           </h2>
-          <p className="mt-6 text-[18px] leading-[1.55] tracking-[-0.01em] text-white/85 md:text-[19px]">
+          <p className="mt-6 text-[18px] leading-[1.55] tracking-[-0.01em] text-white md:text-[19px]">
             It ends with a sorting game and your first pin.
           </p>
         </GsapReveal>

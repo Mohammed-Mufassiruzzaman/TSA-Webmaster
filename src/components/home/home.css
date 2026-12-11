@@ -113,7 +113,7 @@
   gap: 0.5rem;
 }
 
-.demo-window [data-activity] .grid:not(:has(> ul)) {
+.demo-window [data-activity] div.grid:not(:has(> ul)) {
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
@@ -133,15 +133,35 @@
 }
 
 .demo-window [data-activity] li.h-12 {
-  height: 2.25rem;
+  height: 2.375rem;
+}
+
+.demo-window ul[aria-labelledby] {
+  gap: 0.375rem;
 }
 
 .demo-window button[data-nw-option] {
-  grid-template-columns: 6.5rem minmax(0, 1fr) 3.25rem;
-  height: 2.25rem;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) 3.25rem;
+  height: 2.375rem;
+  padding-bottom: 0.5rem;
 }
 
 .demo-window button[data-nw-option] > span:first-child {
   overflow: visible;
   text-overflow: clip;
+  grid-column: 1;
+}
+
+/* The probability bar sits along the bottom of its own row, behind the word and the percent. */
+.demo-window button[data-nw-option] > span[aria-hidden='true'] {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.35rem;
+  height: 0.25rem;
+}
+
+.demo-window button[data-nw-option] > span:last-child {
+  grid-column: 2;
 }

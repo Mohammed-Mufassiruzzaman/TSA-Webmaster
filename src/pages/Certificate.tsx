@@ -19,7 +19,6 @@ export default function Certificate() {
     return (
       <>
         <PageHeader
-          eyebrow="Certificate"
           title="Certificate"
           lede="Finish the whole course to earn a printable certificate. It is built from your progress in this browser."
         />
@@ -46,7 +45,6 @@ export default function Certificate() {
   return (
     <>
       <PageHeader
-        eyebrow="Certificate"
         title="Certificate"
         lede="Type your name, then print the certificate or save it as a PDF. Your name is saved in this browser only."
       />

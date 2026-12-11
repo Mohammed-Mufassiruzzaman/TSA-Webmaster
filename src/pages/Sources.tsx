@@ -81,7 +81,6 @@ export default function Sources() {
   return (
     <>
       <PageHeader
-        eyebrow="Reference"
         title="Sources"
         lede="Where every fact on this site comes from, what the site is built with, who owns what, and how the team handled AI."
       />

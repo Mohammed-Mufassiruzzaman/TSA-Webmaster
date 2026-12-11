@@ -32,7 +32,6 @@ export default function Progress() {
   return (
     <>
       <PageHeader
-        eyebrow="Your dashboard"
         title="Progress"
         lede={
           <>

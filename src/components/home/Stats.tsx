@@ -2,12 +2,12 @@ import { motion, useReducedMotion } from 'motion/react'
 import CountUp from '@/components/reactbits/CountUp'
 import Section from '@/components/ui/Section'
 
-// Counts checked against the course: 9 lessons, 7 hands-on activity types, 12 pins, 51 sources in the references list.
+// Counts checked against the course: 9 lessons, 7 hands-on activity types, 12 pins, 52 sources in the references list.
 const STATS = [
   { to: 9, label: 'lessons' },
   { to: 7, label: 'hands-on activities' },
   { to: 12, label: 'pins to earn' },
-  { to: 51, label: 'sources behind the facts' },
+  { to: 52, label: 'sources behind the facts' },
 ] as const
 
 // Each figure sits on a hairline leader that draws across the row once it scrolls into view.

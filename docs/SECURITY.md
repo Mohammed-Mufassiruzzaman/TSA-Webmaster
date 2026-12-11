@@ -111,7 +111,7 @@ Only confirmed issues carry a severity. Hardening items are not vulnerabilities.
 4. Component code is copied, not pinned. `scripts/pull-registry.mjs` writes code from three registries
    into `src/`. It has no checksum. The copies are reviewed by hand and checked by `check:security`.
 5. Runtime style elements from Motion. `src/components/activities/Sorter.tsx`, `src/components/activities/PromptLab.tsx`
-   and two Kokonut button components (`hold-button.tsx`, `particle-button.tsx`) use `AnimatePresence mode="popLayout"`,
+   and the Kokonut button component (`hold-button.tsx`) use `AnimatePresence mode="popLayout"`,
    which adds a `<style>` element. It is allowed by the empty-string hash. Changing `mode` to `"wait"` where
    it is used would remove the need for that hash.
 6. Learners can edit their own saved progress in their browser. This only affects their own progress.

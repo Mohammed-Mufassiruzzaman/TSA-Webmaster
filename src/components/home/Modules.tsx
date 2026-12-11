@@ -24,7 +24,7 @@ export default function Modules() {
         >
           What&apos;s inside
         </h2>
-        <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.55] tracking-[-0.01em] text-white/90 md:text-[19px]">
+        <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.55] tracking-[-0.01em] text-white md:text-[19px]">
           Three modules and nine lessons. Start anywhere, but they build on each other, so most people go one, two,
           three.
         </p>
@@ -43,8 +43,8 @@ export default function Modules() {
                 <span className="text-[clamp(2rem,4vw,3.25rem)] leading-none font-medium tracking-[-0.04em]">
                   {mod.title}
                 </span>
-                <span className="text-[17px] leading-[1.5] tracking-[-0.01em] text-white/90">{BLURB[mod.id]}</span>
-                <span className="font-mono text-[14px] tabular-nums text-white/85 md:text-right">
+                <span className="text-[17px] leading-[1.5] tracking-[-0.01em] text-white">{BLURB[mod.id]}</span>
+                <span className="font-mono text-[14px] tabular-nums text-white md:text-right">
                   {mod.lessons.length} lessons, {minutes} min
                   {progress.done > 0 ? ` · ${progress.done} of ${progress.total} steps done` : ''}
                 </span>
@@ -53,7 +53,7 @@ export default function Modules() {
           )
         })}
       </ul>
-      <p className="mt-6 font-mono text-[14px] text-white/85">
+      <p className="mt-6 font-mono text-[14px] text-white">
         <Link
           to={lessonUrl(MODULES[0].id, MODULES[0].lessons[0].id)}
           className="inline-flex min-h-[44px] items-center underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-lemon"

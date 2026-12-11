@@ -41,7 +41,7 @@ function BadgeToast({ badge, onClose }: { badge: Badge; onClose: () => void }) {
         <PinBadge id={badge.id} size={52} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="font-mono text-[12px] tracking-[0.06em] text-accent-2 uppercase">Pin earned</p>
+        <p className="font-mono text-[12px] tracking-[0.06em] text-accent-2">Pin earned</p>
         <p className="mt-0.5 text-[16px] font-semibold tracking-[-0.02em]">{badge.name}</p>
         <p className="text-[14px] text-fg-2">{badge.how}</p>
       </div>

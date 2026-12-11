@@ -24,15 +24,15 @@ export default function Hero() {
             Free AI course for grades 9 to 12
           </motion.p>
 
-          <h1 className="mt-6 text-[clamp(2.75rem,min(6.2vw,5.6rem),5.6rem)] leading-[0.92] font-medium tracking-[-0.05em] text-fg">
+          <h1 className="mt-6 text-[clamp(2.75rem,5.2vw,5.6rem)] leading-[0.92] font-medium tracking-[-0.05em] text-fg">
             <span className="block">
-              <span className="inline-block max-w-full bg-white px-[0.14em] py-[0.02em] text-ink">AI isn&apos;t magic.</span>
+              <span className="inline-block max-w-full lg:whitespace-nowrap bg-white px-[0.14em] py-[0.02em] text-ink">AI isn&apos;t magic.</span>
             </span>
             <span className="mt-[0.04em] block pl-[0.3em]">
-              <span className="inline-block max-w-full bg-lemon px-[0.14em] py-[0.02em] text-ink">Open the box</span>
+              <span className="inline-block max-w-full lg:whitespace-nowrap bg-lemon px-[0.14em] py-[0.02em] text-ink">Open the box</span>
             </span>
             <span className="mt-[0.04em] block pl-[0.6em]">
-              <span className="inline-block max-w-full bg-ink px-[0.14em] py-[0.02em] text-white">and see inside.</span>
+              <span className="inline-block max-w-full lg:whitespace-nowrap bg-ink px-[0.14em] py-[0.02em] text-white">and see inside.</span>
             </span>
           </h1>
 

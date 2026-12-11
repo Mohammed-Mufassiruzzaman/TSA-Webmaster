@@ -36,8 +36,8 @@ Unboxed is a React application. The stack is pinned to exact versions in `packag
 - Motion 12.43.0 for component animation, Anime.js 4.5.0 for line drawing and celebrations, and GSAP 3.15.1 with @gsap/react 2.1.2 for scroll reveals (free under GSAP's Standard "No Charge" License)
 - Apache ECharts 6.1.0 for every chart, tree-shaken
 - Sonner 2.0.8 for toasts, and Lucide React 1.72.0 for icons
-- React Bits, Kokonut UI and Watermelon UI component code, copied into `src/` and adapted
-- Geist and Geist Mono (`@fontsource-variable` 5.3.0), self-hosted
+- React Bits, Kokonut UI and Watermelon UI component code, copied into `src/` and adapted (one count-up, one hold button and one checklist)
+- Inter Tight, the main typeface, and Geist Mono for small labels (`@fontsource-variable` 5.3.0), self-hosted
 - A Cloudflare Worker with static assets for the site, with a small security Worker that checks every request and runs the human check (Cloudflare Turnstile). Local checks use Wrangler 4.160.1.
 
 **No website builder or content management system was used.** Every page is code in this repository.
@@ -128,7 +128,7 @@ forms from the 2027 and 2028 Forms Appendix, and replaces the working copies.
 
 ## Credits and licenses
 
-Geist and Geist Mono are under the SIL Open Font License 1.1. Kokonut UI and Watermelon UI
+Inter Tight and Geist Mono are under the SIL Open Font License 1.1. Kokonut UI and Watermelon UI
 code is used under the MIT License. React Bits code is used under the MIT License with the
 Commons Clause, which allows use as part of a website. GSAP and @gsap/react are free to use
 under GSAP's Standard "No Charge" License from Webflow. The full list of references, the

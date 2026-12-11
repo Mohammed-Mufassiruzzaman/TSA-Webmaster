@@ -3,8 +3,6 @@ import Container from '@/components/ui/Container'
 import { cn } from '@/lib/utils'
 
 interface PageHeaderProps {
-  // Kept so existing callers still compile. It is not shown: pages have no eyebrow.
-  eyebrow?: string
   title: string
   // One sentence of fact under the title.
   lede?: ReactNode

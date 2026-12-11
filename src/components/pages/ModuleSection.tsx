@@ -40,7 +40,7 @@ const FIELD: Record<
 > = {
   m1: {
     field: 'bg-cobalt text-cobalt-ink',
-    muted: 'text-white/85',
+    muted: 'text-white',
     rule: 'bg-white/30',
     track: 'bg-white/25',
     bar: 'bg-lemon',
