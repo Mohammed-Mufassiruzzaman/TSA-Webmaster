@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import './intro.css'
 import { CONFETTI, RAY_ANGLES, playIntro } from './timeline'
+import { INTRO_DONE_EVENT } from './gate'
 
 const STORAGE_KEY = 'unboxed:intro:v1'
 
@@ -47,7 +48,10 @@ export default function Intro() {
   useEffect(() => {
     const root = rootRef.current
     if (!autoplay || !root) return
-    const finish = () => setPhase('done')
+    const finish = () => {
+      setPhase('done')
+      window.dispatchEvent(new Event(INTRO_DONE_EVENT))
+    }
     const playback = playIntro(root, finish)
     // A click, tap or key press skips the intro and shows the page.
     window.addEventListener('pointerdown', finish)

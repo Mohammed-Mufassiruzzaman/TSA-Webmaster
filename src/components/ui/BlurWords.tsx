@@ -14,11 +14,13 @@ type Props = {
   delay?: number
   // Length of one step in seconds. The full move takes two steps.
   stepDuration?: number
+  // While false the words wait at their starting state. They start when it turns true.
+  play?: boolean
   className?: string
 }
 
 // The full text stays in the accessibility tree from the first frame. The animated words are hidden from it.
-export default function BlurWords({ text, delay = 0, stepDuration = 0.7, className }: Props) {
+export default function BlurWords({ text, delay = 0, stepDuration = 0.7, play = true, className }: Props) {
   const reduce = useReducedMotion()
   const words = text.split(' ')
   const total = stepDuration * 2
@@ -40,11 +42,15 @@ export default function BlurWords({ text, delay = 0, stepDuration = 0.7, classNa
                 aria-hidden="true"
                 className="inline-block will-change-[transform,filter,opacity]"
                 initial={{ filter: `blur(${BLUR}px)`, opacity: 0, y: RISE }}
-                animate={{
-                  filter: [`blur(${BLUR}px)`, `blur(${BLUR / 2}px)`, 'blur(0px)'],
-                  opacity: [0, 0.5, 1],
-                  y: [RISE, -RISE / 10, 0],
-                }}
+                animate={
+                  play
+                    ? {
+                        filter: [`blur(${BLUR}px)`, `blur(${BLUR / 2}px)`, 'blur(0px)'],
+                        opacity: [0, 0.5, 1],
+                        y: [RISE, -RISE / 10, 0],
+                      }
+                    : { filter: `blur(${BLUR}px)`, opacity: 0, y: RISE }
+                }
                 transition={{
                   filter: { duration: total, delay: start, ease: 'linear' },
                   opacity: { duration: total, delay: start, ease: 'linear' },
