@@ -10,11 +10,11 @@ import { cn } from '@/lib/utils'
 
 type Playable = { play: () => unknown; pause: () => unknown; revert: () => unknown }
 
-const M1 = '#7aa2ff'
-const M2 = '#ffb45e'
-const M3 = '#4fe3a6'
-const INK = '#f5f6f8'
-const SOFT = '#a9bcff'
+const M1 = '#1f45e0'
+const M2 = '#0b1020'
+const M3 = '#138a5b'
+const INK = '#0b1020'
+const SOFT = '#1f45e0'
 
 const LABEL: Record<ModuleId, string> = {
   foundations: 'Fourteen dots split into two groups by a sweeping dashed line',

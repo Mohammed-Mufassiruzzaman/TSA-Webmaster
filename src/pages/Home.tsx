@@ -1,22 +1,20 @@
 import '@/components/home/home.css'
 import Hero from '@/components/home/Hero'
-import TopicMarquee from '@/components/home/TopicMarquee'
 import Modules from '@/components/home/Modules'
 import Stats from '@/components/home/Stats'
 import ProgressPreview from '@/components/home/ProgressPreview'
-import Habits from '@/components/home/Habits'
+import Path from '@/components/home/Path'
 import Closing from '@/components/home/Closing'
 
-// The home page, top to bottom: hero, topic marquee, modules, stats, progress, habits, closing.
+// The home page, top to bottom: the open box, the packing list, stats, progress, the path, and the closing panel.
 export default function Home() {
   return (
     <>
       <Hero />
-      <TopicMarquee />
       <Modules />
       <Stats />
       <ProgressPreview />
-      <Habits />
+      <Path />
       <Closing />
     </>
   )
