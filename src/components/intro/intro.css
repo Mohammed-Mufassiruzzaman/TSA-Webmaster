@@ -1,118 +1,148 @@
-/* First-visit intro. Timeline (seconds): stroke draws 0.05 to 0.85, fill 0.55 to 0.95,
-   lid lifts 0.85 to 1.45, wordmark rises 1.2 to 1.8, overlay lifts 1.95 to 2.5. */
+/* First-visit intro. The timing lives in timeline.ts; this file holds the look.
+   Only transform, opacity and clip-path are animated. */
 
 .intro {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-paper);
-  animation: intro-exit 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 1.95s both;
+  overflow: hidden;
 }
 
-.intro.is-fading {
+.intro.is-revealing {
   pointer-events: none;
 }
 
-.intro-lockup {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+/* Paper that covers the page. The reveal cuts a hole in it from the box opening. */
+.intro-paper {
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
 }
 
-.intro-mark {
-  width: 3.5rem;
-  height: 3.5rem;
+/* The box and everything that comes out of it. The opening sits at 36% of the height. */
+.intro-piece {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32vmin;
+  height: 32vmin;
+  margin: -16vmin 0 0 -16vmin;
+  transform-origin: 50% 36%;
+}
+
+.intro-box {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  flex: none;
+  transform-origin: 50% 80%;
 }
 
-@media (min-width: 768px) {
-  .intro-mark {
-    width: 5.5rem;
-    height: 5.5rem;
-  }
+.intro-shadow {
+  position: absolute;
+  left: 12%;
+  top: 78%;
+  width: 76%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-ink) 30%, transparent), transparent);
+}
+
+.intro-open {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 0;
+  height: 0;
+}
+
+.intro-ray {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 1.1vmin;
+  height: 22vmin;
+  margin-left: -0.55vmin;
+  transform-origin: 50% 0;
+  border-radius: 1px;
+  background: var(--color-lemon-deep);
+}
+
+.intro-dot {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 2.4vmin;
+  height: 2.4vmin;
+  margin: -1.2vmin 0 0 -1.2vmin;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+
+.intro-dot-lemon {
+  background: var(--color-lemon);
+}
+
+.intro-dot-cobalt {
+  background: var(--color-cobalt);
+}
+
+.intro-dot-white {
+  background: var(--color-white);
+}
+
+/* Box colours match the header mark: kraft box, cobalt lid. Side faces are the same colours in shade. */
+.intro-kraft {
+  fill: var(--color-kraft);
+}
+
+.intro-side {
+  fill: color-mix(in srgb, var(--color-kraft) 72%, var(--color-ink));
+}
+
+.intro-inside {
+  fill: color-mix(in srgb, var(--color-kraft) 50%, var(--color-ink));
+}
+
+.intro-cobalt {
+  fill: var(--color-accent);
+}
+
+.intro-lid-top {
+  fill: color-mix(in srgb, var(--color-accent) 80%, var(--color-white));
+}
+
+.intro-lid-side {
+  fill: color-mix(in srgb, var(--color-accent) 70%, var(--color-ink));
+}
+
+.intro-tape {
+  fill: var(--color-white);
+  fill-opacity: 0.35;
+}
+
+.intro-label {
+  fill: var(--color-white);
 }
 
 .intro-line {
   fill: none;
   stroke: var(--color-ink);
-  stroke-width: 1.5;
+  stroke-width: 2;
   stroke-linejoin: round;
-  /* Longer than either outline, so the dash starts fully hidden and ends fully drawn. */
-  stroke-dasharray: 62;
-  stroke-dashoffset: 62;
-  animation: intro-draw 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s forwards;
 }
 
-.intro-fill {
-  opacity: 0;
-  animation: intro-fade 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s forwards;
+.intro-line-thin {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.5;
 }
 
-.intro-fill-body {
-  fill: var(--color-kraft);
-}
-
-.intro-fill-lid {
-  fill: var(--color-accent);
-}
-
+/* The lid hinges on its own centre, in SVG user units. */
 .intro-lid {
   transform-box: view-box;
-  transform-origin: 16px 9.7px;
-  transform: translate(0, 0) rotate(-14deg);
-  animation: intro-lift 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.85s forwards;
-}
-
-.intro-word {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--color-ink);
-  opacity: 0;
-  animation: intro-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s forwards;
-}
-
-@keyframes intro-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes intro-fade {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes intro-lift {
-  to {
-    transform: translate(-2px, -9px) rotate(-52deg);
-  }
-}
-
-@keyframes intro-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.5em);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes intro-exit {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-10vh);
-  }
+  transform-origin: 103px 60px;
 }

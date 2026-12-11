@@ -329,14 +329,14 @@ async function main() {
         await first.waitForTimeout(400)
         check((await overlay.count()) === 0, 'intro showed under reduced motion')
       } else {
-        // The 3.2 s budget starts when the overlay appears: the app bundle takes a moment to mount on a cold load.
+        // The 3.6 s budget starts when the overlay appears: the app bundle takes a moment to mount on a cold load.
         const end = Date.now() + 3000
         while (Date.now() < end && (await overlay.count()) === 0) await first.waitForTimeout(50)
         check((await overlay.count()) > 0, 'intro overlay did not appear on the first visit')
         const shownAt = Date.now()
-        await overlay.waitFor({ state: 'detached', timeout: 3200 })
+        await overlay.waitFor({ state: 'detached', timeout: 3600 })
         const shown = Date.now() - shownAt
-        check(shown <= 3200, `intro still showing ${shown} ms after it appeared`)
+        check(shown <= 3600, `intro still showing ${shown} ms after it appeared`)
       }
       await first.waitForLoadState('networkidle')
       check(await first.getByRole('heading', { level: 1, name: 'How AI works.' }).isVisible(), 'home headline not visible after intro')
@@ -346,7 +346,7 @@ async function main() {
     } finally {
       await fresh.close()
     }
-    return REDUCED ? 'off under reduced motion, not shown on reload' : 'shown, gone within 3.2 s, not shown on reload'
+    return REDUCED ? 'off under reduced motion, not shown on reload' : 'shown, gone within 3.6 s, not shown on reload'
   })
 
   // 1. Home teaser
