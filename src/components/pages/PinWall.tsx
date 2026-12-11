@@ -6,7 +6,8 @@ import { EASE_OUT, MOTION_OK, PIN, gsap } from '@/lib/gsap'
 import type { ProgressState } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
-// All twelve pins. Earned ones glow; hovering lifts and tilts a pin on fine pointers.
+// All twelve pins, each on its own sticker, pinned to a kraft-tinted board.
+// Earned stickers get a hard shadow; locked ones stay flat with a dashed pin.
 export default function PinWall({ state }: { state: ProgressState }) {
   const earned = BADGES.filter((b) => state.badges[b.id]).length
   const grid = useRef<HTMLUListElement>(null)
@@ -34,12 +35,15 @@ export default function PinWall({ state }: { state: ProgressState }) {
   )
 
   return (
-    <section aria-labelledby="pins-title" className="rounded-[16px] border border-line bg-surface/80 p-6 md:p-8">
+    <section
+      aria-labelledby="pins-title"
+      className="rounded-panel border border-line bg-[color-mix(in_srgb,var(--color-kraft)_34%,var(--color-paper))] p-6 md:p-8"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id="pins-title" className="text-[20px] font-semibold tracking-[-0.02em] text-fg">
           Pins
         </h2>
-        <p className="font-mono text-[13px] text-fg-2 tabular-nums">
+        <p className="font-mono text-[13px] text-fg tabular-nums">
           {earned} of {BADGES.length} earned
         </p>
       </div>
@@ -50,25 +54,26 @@ export default function PinWall({ state }: { state: ProgressState }) {
             <li
               key={badge.id}
               className={cn(
-                'flex min-w-0 flex-col items-center gap-3 rounded-[16px] border p-4 text-center transition-[transform,border-color,background-color] duration-200 ease-out hover-fine:-translate-y-1 hover-fine:rotate-[-2deg] md:p-5',
-                isEarned ? 'border-line-2 bg-surface-2/70' : 'border-line bg-transparent',
+                'flex min-w-0 flex-col items-center gap-3 rounded-panel border p-4 text-center transition-[transform,box-shadow] duration-200 ease-out hover-fine:-translate-y-1 hover-fine:rotate-[-2deg] md:p-5',
+                isEarned
+                  ? 'border-ink bg-surface shadow-[3px_3px_0_0_var(--color-ink)]'
+                  : 'border-dashed border-line-2 bg-surface',
               )}
             >
               <span
                 className={cn(
                   'flex size-14 items-center justify-center',
-                  isEarned && '[filter:drop-shadow(0_0_14px_color-mix(in_srgb,var(--color-accent)_55%,transparent))]',
                 )}
               >
                 <PinBadge id={badge.id} earned={isEarned} size={56} />
               </span>
               <span className="min-w-0">
-                <span className={cn('block text-[13px] font-medium max-[359px]:[overflow-wrap:anywhere] sm:text-[14px]', isEarned ? 'text-fg' : 'text-fg-2')}>
+                <span className="block text-[13px] font-medium text-fg max-[359px]:[overflow-wrap:anywhere] sm:text-[14px]">
                   {badge.name}
                 </span>
                 <span className="mt-1 block text-[13px] leading-snug max-[359px]:[overflow-wrap:anywhere] text-fg-3">{badge.how}</span>
               </span>
-              <span className={cn('font-mono text-[11px] tracking-[0.06em] uppercase', isEarned ? 'text-good' : 'text-fg-3')}>
+              <span className={cn('font-mono text-[12px]', isEarned ? 'text-good' : 'text-fg-3')}>
                 {isEarned ? 'Earned' : 'Locked'}
               </span>
             </li>

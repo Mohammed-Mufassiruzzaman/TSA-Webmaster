@@ -67,12 +67,12 @@ const P = ({ children }: { children: ReactNode }) => (
 )
 
 const TableWrap = ({ children, label }: { children: ReactNode; label: string }) => (
-  <div className="mt-6 overflow-x-auto rounded-[16px] border border-line" tabIndex={0} role="region" aria-label={label}>
+  <div className="mt-6 overflow-x-auto rounded-panel border border-line" tabIndex={0} role="region" aria-label={label}>
     {children}
   </div>
 )
 
-const th = 'border-b border-line bg-surface px-4 py-3 text-left font-mono text-[12px] tracking-[0.06em] text-fg-3 uppercase'
+const th = 'border-b border-line bg-surface px-4 py-3 text-left font-mono text-[13px] text-fg-3'
 const td = 'border-b border-line px-4 py-4 align-top text-[16px] leading-[1.6] text-fg-2 last:border-b-0'
 
 export default function Sources() {
@@ -102,11 +102,11 @@ export default function Sources() {
         </nav>
 
         <Block id="forms" title="TSA forms">
-          <ul className="grid gap-4 md:grid-cols-2">
-            <li>
+          <ul className="border-t border-line">
+            <li className="border-b border-line">
               <a
                 href="/docs/student-copyright-checklist.pdf"
-                className="group flex h-full items-start gap-4 rounded-[16px] border border-line bg-surface/80 p-6 transition-[transform,border-color] duration-200 ease-out hover-fine:-translate-y-0.5 hover-fine:border-line-2 active:scale-[0.99]"
+                className="group flex items-start gap-4 py-6 transition-[background-color] duration-200 ease-out hover-fine:bg-paper-2"
               >
                 <FileText aria-hidden="true" strokeWidth={1.75} className="mt-0.5 size-6 shrink-0 text-accent-2" />
                 <span>
@@ -115,10 +115,10 @@ export default function Sources() {
                 </span>
               </a>
             </li>
-            <li>
+            <li className="border-b border-line">
               <a
                 href="/docs/resources-and-ai-reflection.pdf"
-                className="group flex h-full items-start gap-4 rounded-[16px] border border-line bg-surface/80 p-6 transition-[transform,border-color] duration-200 ease-out hover-fine:-translate-y-0.5 hover-fine:border-line-2 active:scale-[0.99]"
+                className="group flex items-start gap-4 py-6 transition-[background-color] duration-200 ease-out hover-fine:bg-paper-2"
               >
                 <FileText aria-hidden="true" strokeWidth={1.75} className="mt-0.5 size-6 shrink-0 text-accent-2" />
                 <span>
@@ -176,9 +176,9 @@ export default function Sources() {
 
         <Block id="security" title="How this site protects visitors">
           <P>The protections built into the site, in plain words.</P>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid border-t border-line sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
             {SECURITY.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="rounded-[16px] border border-line bg-surface/80 p-5">
+              <li key={title} className="border-b border-line py-6">
                 <Icon aria-hidden="true" strokeWidth={1.75} className="size-5 text-accent-2" />
                 <p className="mt-4 text-[16px] font-medium text-fg">{title}</p>
                 <p className="mt-2 text-[15px] leading-[1.55] text-fg-2">{text}</p>
@@ -199,7 +199,7 @@ export default function Sources() {
               backgrounds, charts, pins and module drawings are all drawn in code for this site.
             </li>
             <li>
-              <strong className="font-medium text-fg">Fonts.</strong> Geist and Geist Mono are licensed under the SIL Open
+              <strong className="font-medium text-fg">Fonts.</strong> Inter Tight and Geist Mono are licensed under the SIL Open
               Font License 1.1, which allows free use and self-hosting. They are bundled with the site.
             </li>
             <li>

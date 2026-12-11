@@ -16,7 +16,7 @@ export function celebrate(x: number, y: number): void {
     dot.style.marginLeft = '-3px'
     dot.style.marginTop = '-3px'
     dot.style.borderRadius = '999px'
-    dot.style.background = i % 2 ? '#a9bcff' : '#6b8cff'
+    dot.style.background = i % 2 ? 'var(--color-lemon)' : 'var(--color-cobalt)'
     dot.style.pointerEvents = 'none'
     dot.style.zIndex = '9999'
     document.body.appendChild(dot)

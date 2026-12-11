@@ -29,8 +29,9 @@ export default function GlossaryItem({
           onClick={onToggle}
           className="group flex w-full items-center justify-between gap-4 py-5 text-left text-fg transition-colors duration-200 hover-fine:text-accent-2"
         >
-          <span className="text-[18px] font-medium tracking-[-0.01em]">
-            {term.term}
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1">
+            <span className="text-[18px] font-medium tracking-[-0.01em]">{term.term}</span>
+            <span className="font-mono text-[13px] text-fg-3">{term.id}</span>
           </span>
           <ChevronDown
             aria-hidden="true"

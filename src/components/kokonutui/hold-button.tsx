@@ -37,7 +37,7 @@ const holdButtonVariants = cva(
     variants: {
       variant: {
         danger: [
-          "border-bad/35 bg-bad-bg text-bad",
+          "border-bad/35 bg-bad-bg text-fg",
           "hover-fine:border-bad/60 hover-fine:bg-bad/20",
           "data-complete:border-bad data-complete:bg-bad data-complete:text-accent-ink",
         ],
@@ -291,7 +291,7 @@ export default function HoldButton({
             right. It hides once the whole button turns solid. */}
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-current/15 transition-opacity duration-150 group-data-complete/hold:opacity-0 dark:bg-current/20"
+          className="pointer-events-none absolute inset-0 bg-current/15 transition-opacity duration-150 group-data-complete/hold:opacity-0"
           style={{ clipPath }}
         />
         <span className="relative flex items-center justify-center overflow-hidden">

@@ -38,7 +38,7 @@ function xpOption(points: [number, number][]): EChartsCoreOption {
         data: points,
         smooth: 0.3,
         showSymbol: false,
-        lineStyle: { color: chartColors.accent2, width: 2.5 },
+        lineStyle: { color: chartColors.accent, width: 2.5 },
         areaStyle: {
           color: {
             type: 'linear',
@@ -47,8 +47,8 @@ function xpOption(points: [number, number][]): EChartsCoreOption {
             x2: 0,
             y2: 1,
             colorStops: [
-              { offset: 0, color: 'rgba(107, 140, 255, 0.45)' },
-              { offset: 1, color: 'rgba(107, 140, 255, 0)' },
+              { offset: 0, color: 'rgba(31, 69, 224, 0.22)' },
+              { offset: 1, color: 'rgba(31, 69, 224, 0)' },
             ],
           },
         },
@@ -58,7 +58,7 @@ function xpOption(points: [number, number][]): EChartsCoreOption {
           data: [
             {
               coord: last,
-              itemStyle: { color: chartColors.accent2, borderColor: '#050507', borderWidth: 3 },
+              itemStyle: { color: chartColors.accent, borderColor: chartColors.surface, borderWidth: 3 },
             },
           ],
           label: { show: false },
@@ -104,7 +104,7 @@ export default function XpChart({ state }: { state: ProgressState }) {
   return (
     <section
       aria-labelledby="xp-title"
-      className="rounded-[16px] border border-line bg-surface/80 p-6 md:p-8 lg:col-span-7"
+      className="rounded-panel border border-line bg-surface p-6 md:p-8 lg:col-span-7"
     >
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="xp-title" className="text-[20px] font-semibold tracking-[-0.02em] text-fg">
@@ -123,7 +123,7 @@ export default function XpChart({ state }: { state: ProgressState }) {
           />
         </div>
       ) : (
-        <div className="mt-5 flex flex-col items-center justify-center gap-3 rounded-[12px] border border-dashed border-line-2 px-6 py-8 text-center text-fg-2">
+        <div className="mt-5 flex flex-col items-center justify-center gap-3 rounded-control border border-dashed border-line-2 px-6 py-8 text-center text-fg-2">
           <div className="w-full max-w-sm text-fg-3">
             <EmptyLine />
           </div>

@@ -47,7 +47,7 @@ export default function App() {
         </PageTransition>
       </main>
       <Footer />
-      <Toaster theme="dark" position="bottom-right" />
+      <Toaster theme="light" position="bottom-right" />
     </BrowserRouter>
     </MotionConfig>
   )

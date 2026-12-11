@@ -65,7 +65,7 @@ export default function Certificate() {
               value={state.name}
               placeholder="Type your name"
               onChange={(e) => setName(e.target.value)}
-              className="mt-2 h-12 w-full rounded-[12px] border border-line-2 bg-surface-2 px-4 text-[17px] text-fg placeholder:text-fg-3 transition-colors duration-200 focus-visible:border-accent"
+              className="mt-2 h-12 w-full rounded-control border border-line-2 bg-surface px-4 text-[17px] text-fg placeholder:text-fg-3 transition-colors duration-200 focus-visible:border-accent"
             />
           </div>
           <Button variant="accent" size="lg" onClick={() => window.print()} icon={<Printer aria-hidden="true" strokeWidth={1.75} className="size-4" />}>

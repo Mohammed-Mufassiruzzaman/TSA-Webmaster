@@ -32,14 +32,14 @@ export default function GlossarySearch({
           value={value}
           placeholder={'Try "prompt" or "bias"'}
           onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
-          className="h-12 w-full rounded-[12px] border border-line-2 bg-surface-2 pr-12 pl-11 text-[17px] text-fg placeholder:text-fg-3 transition-[border-color] duration-200 focus-visible:border-accent [&::-webkit-search-cancel-button]:hidden"
+          className="h-12 w-full rounded-control border border-line-2 bg-surface-2 pr-12 pl-11 text-[17px] text-fg placeholder:text-fg-3 transition-[border-color] duration-200 focus-visible:border-accent [&::-webkit-search-cancel-button]:hidden"
         />
         {value ? (
           <button
             type="button"
             onClick={() => onChange('')}
             aria-label="Clear the search"
-            className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-fg-2 transition-[transform,background-color] duration-150 ease-out hover-fine:bg-white/5 active:scale-[0.96]"
+            className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-fg-2 transition-[transform,background-color] duration-150 ease-out hover-fine:bg-paper-2 active:scale-[0.96]"
           >
             <X aria-hidden="true" strokeWidth={1.75} className="size-4" />
           </button>

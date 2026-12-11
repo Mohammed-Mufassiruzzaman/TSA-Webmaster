@@ -238,7 +238,7 @@ function CircleProgress({
             <feDropShadow
               dx="0"
               dy="-2.5"
-              floodColor="#000"
+              style={{ floodColor: "var(--color-ink)" }}
               floodOpacity="0.5"
               stdDeviation="2"
             />
@@ -248,7 +248,7 @@ function CircleProgress({
         {/* The track is the ring's hover target, so each ring only reacts
             over its own band. */}
         <circle
-          className="text-white/10"
+          className="text-line-2"
           cx={center}
           cy={center}
           fill="none"
@@ -436,7 +436,7 @@ export default function AppleActivityCard({
   return (
     <div
       className={cn(
-        "@container relative mx-auto w-full max-w-3xl rounded-[16px] p-8",
+        "@container relative mx-auto w-full max-w-3xl rounded-panel p-8",
         "text-fg",
         className
       )}

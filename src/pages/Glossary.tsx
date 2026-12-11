@@ -70,7 +70,7 @@ export default function Glossary() {
             ))}
           </ul>
         ) : (
-          <p className="mt-10 rounded-[16px] border border-line bg-surface/80 p-8 text-[17px] text-fg-2">
+          <p className="mt-10 rounded-panel border border-line bg-surface p-8 text-[17px] text-fg-2">
             No term matches that search. Try a shorter word.
           </p>
         )}
