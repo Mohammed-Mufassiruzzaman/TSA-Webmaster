@@ -3,19 +3,20 @@ import { registerTheme } from 'echarts/core'
 // Canvas cannot read CSS custom properties, so these hex values mirror the
 // color tokens in src/styles/globals.css. Keep them in sync.
 export const chartColors = {
-  fg: '#f5f6f8',
-  fg2: '#b4b8c5',
-  fg3: '#7d8292',
-  surface2: '#161923',
-  line: 'rgba(255, 255, 255, 0.08)',
-  line2: 'rgba(255, 255, 255, 0.16)',
-  accent: '#6b8cff',
-  accent2: '#a9bcff',
-  m1: '#7aa2ff',
-  m2: '#ffb45e',
-  m3: '#4fe3a6',
-  good: '#4fe3a6',
-  bad: '#ff7a85',
+  fg: '#0b1020',
+  fg2: '#3b4256',
+  fg3: '#5e6578',
+  surface: '#ffffff',
+  surface2: '#edebe3',
+  line: 'rgba(11, 16, 32, 0.12)',
+  line2: 'rgba(11, 16, 32, 0.24)',
+  accent: '#1f45e0',
+  accent2: '#1633b0',
+  m1: '#1f45e0',
+  m2: '#ffe24a',
+  m3: '#2fbf8a',
+  good: '#0c7450',
+  bad: '#b82c3c',
 } as const
 
 export const UNBOXED_THEME = 'unboxed'
@@ -32,7 +33,7 @@ const axis = {
 }
 
 const unboxedTheme = {
-  color: [chartColors.accent, chartColors.m1, chartColors.m2, chartColors.m3, chartColors.accent2],
+  color: [chartColors.accent, chartColors.m2, chartColors.m3, chartColors.accent2, chartColors.fg3],
   backgroundColor: 'transparent',
   textStyle: { color: chartColors.fg2, fontFamily: mono, fontSize: 12 },
   title: {
@@ -49,13 +50,13 @@ const unboxedTheme = {
     label: { color: chartColors.fg2, fontFamily: mono, fontSize: 12 },
   },
   markArea: {
-    itemStyle: { color: 'rgba(107, 140, 255, 0.12)' },
+    itemStyle: { color: 'rgba(31, 69, 224, 0.12)' },
     label: { color: chartColors.fg2, fontFamily: mono, fontSize: 12 },
   },
   tooltip: {
     // richText draws the tooltip on the canvas, so no HTML is built for it.
     renderMode: 'richText',
-    backgroundColor: chartColors.surface2,
+    backgroundColor: chartColors.surface,
     borderColor: chartColors.line2,
     borderWidth: 1,
     borderRadius: 12,
@@ -70,7 +71,7 @@ const unboxedTheme = {
 
 let registered = false
 
-// Registers the dark theme once. Safe to call many times.
+// Registers the light theme once. Safe to call many times.
 export function registerUnboxedTheme(): void {
   if (registered) return
   registerTheme(UNBOXED_THEME, unboxedTheme)

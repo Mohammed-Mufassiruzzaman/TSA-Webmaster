@@ -10,7 +10,7 @@ export default function Note({
 }: ComponentPropsWithoutRef<'aside'> & { title: string; children: ReactNode }) {
   return (
     <aside
-      className={cn('rounded-[12px] border border-line border-l-2 border-l-accent bg-surface p-5', className)}
+      className={cn('rounded-panel border border-line border-l-4 border-l-accent bg-surface p-5', className)}
       {...props}
     >
       <p className="text-[15px] font-semibold tracking-[-0.01em] text-fg">{title}</p>

@@ -10,8 +10,8 @@ export default function Panel({
   return (
     <div
       className={cn(
-        'rounded-[16px] border border-line p-6 md:p-7',
-        raised ? 'bg-surface-2' : 'bg-surface/80',
+        'rounded-panel border border-line p-6 md:p-7',
+        raised ? 'bg-paper-2' : 'bg-surface',
         className,
       )}
       {...props}

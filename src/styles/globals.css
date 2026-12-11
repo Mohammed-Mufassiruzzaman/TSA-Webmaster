@@ -1,35 +1,52 @@
 @import "tailwindcss";
 
-/* Dark only. Color tokens are defined here and mirrored in charts/theme.ts. */
+/* Light theme: a paper page with saturated cobalt, lemon and mint fields.
+   Color tokens are defined here and mirrored in charts/theme.ts. Keep them in sync. */
 @theme {
-  --color-bg: #050507;
-  --color-bg-2: #0a0b0f;
-  --color-surface: #0f1117;
-  --color-surface-2: #161923;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-2: rgb(255 255 255 / 0.16);
-  --color-fg: #f5f6f8;
-  --color-fg-2: #b4b8c5;
-  --color-fg-3: #8b90a1;
-  --color-accent: #6b8cff;
-  --color-accent-2: #a9bcff;
-  --color-accent-ink: #050507;
-  --color-m1: #7aa2ff;
-  --color-m2: #ffb45e;
-  --color-m3: #4fe3a6;
-  --color-good: #4fe3a6;
-  --color-bad: #ff7a85;
-  --color-good-bg: rgb(79 227 166 / 0.12);
-  --color-bad-bg: rgb(255 122 133 / 0.12);
+  --color-paper: #f6f5f0;
+  --color-paper-2: #edebe3;
+  --color-white: #ffffff;
+  --color-ink: #0b1020;
+  --color-ink-2: #3b4256;
+  --color-ink-3: #5e6578;
+  --color-cobalt: #1f45e0;
+  --color-cobalt-deep: #1633b0;
+  --color-cobalt-ink: #ffffff;
+  --color-lemon: #ffe24a;
+  --color-lemon-deep: #f2c900;
+  --color-lemon-ink: #0b1020;
+  --color-kraft: #c9a36a;
+  --color-mint: #2fbf8a;
+  --color-mint-ink: #0b1020;
 
-  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --color-bg: var(--color-paper);
+  --color-bg-2: var(--color-paper-2);
+  --color-surface: var(--color-white);
+  --color-surface-2: var(--color-paper-2);
+  --color-line: rgb(11 16 32 / 0.12);
+  --color-line-2: rgb(11 16 32 / 0.24);
+  --color-fg: var(--color-ink);
+  --color-fg-2: var(--color-ink-2);
+  --color-fg-3: var(--color-ink-3);
+  --color-accent: var(--color-cobalt);
+  --color-accent-2: var(--color-cobalt-deep);
+  --color-accent-ink: var(--color-cobalt-ink);
+  --color-m1: var(--color-cobalt);
+  --color-m2: var(--color-lemon);
+  --color-m3: var(--color-mint);
+  --color-good: #0c7450;
+  --color-bad: #b82c3c;
+  --color-good-bg: rgb(12 116 80 / 0.12);
+  --color-bad-bg: rgb(184 44 60 / 0.1);
+
+  --font-sans: "Inter Tight Variable", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --radius-control: 12px;
-  --radius-panel: 16px;
+  --radius-control: 4px;
+  --radius-panel: 4px;
   --radius-pill: 999px;
 }
 
@@ -46,7 +63,7 @@
   html {
     background: var(--color-bg);
     color: var(--color-fg);
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -57,18 +74,22 @@
     background: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
     min-height: 100dvh;
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-accent) 35%, transparent);
-    color: var(--color-fg);
+    background: var(--color-lemon);
+    color: var(--color-lemon-ink);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline-offset: 2px;
   }
 
   ::-webkit-scrollbar {
@@ -101,23 +122,9 @@
   }
 }
 
-/* A soft accent glow behind the top of page headers. */
+/* Kept as a hook for page headers. It no longer paints a glow. */
 .glow-top {
   position: relative;
-  isolation: isolate;
-}
-.glow-top::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 560px;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 60% 70% at 50% 0%,
-    color-mix(in srgb, var(--color-accent) 25%, transparent),
-    transparent 70%
-  );
 }
 
 /* Reading text for lessons and long-form pages. Activity and quiz panels inside the

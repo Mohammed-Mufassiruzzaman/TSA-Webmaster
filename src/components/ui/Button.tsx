@@ -5,11 +5,12 @@ import { cn } from '@/lib/utils'
 export type ButtonVariant = 'primary' | 'accent' | 'ghost' | 'subtle'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
+// Primary is the filled cobalt pill. Secondary is a quiet outline on the paper.
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: 'bg-white text-accent-ink hover-fine:bg-accent-2',
-  accent: 'bg-accent text-accent-ink hover-fine:bg-accent-2',
-  ghost: 'border border-line-2 bg-transparent text-fg hover-fine:border-fg-3 hover-fine:bg-white/5',
-  subtle: 'border border-line bg-surface-2 text-fg hover-fine:border-line-2 hover-fine:bg-surface-2/80',
+  primary: 'bg-accent text-accent-ink hover-fine:bg-accent-2 active:shadow-[3px_3px_0_0_var(--color-ink)]',
+  accent: 'bg-accent text-accent-ink hover-fine:bg-accent-2 active:shadow-[3px_3px_0_0_var(--color-ink)]',
+  ghost: 'border border-line-2 bg-transparent text-fg hover-fine:border-fg-3 hover-fine:bg-ink/5',
+  subtle: 'border border-line bg-surface text-fg hover-fine:border-line-2 hover-fine:bg-paper-2',
 }
 
 const SIZE: Record<ButtonSize, string> = {

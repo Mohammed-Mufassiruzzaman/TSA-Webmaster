@@ -20,8 +20,8 @@ export default function ActivityPanel({ id, title, xp, hint, done = false, class
       id={id}
       data-done={done ? 'true' : undefined}
       className={cn(
-        'relative overflow-hidden rounded-[16px] border border-line bg-surface/80 p-5 md:p-7',
-        done && 'border-t-2 border-t-accent',
+        'relative overflow-hidden rounded-panel border border-line-2 bg-surface p-5 md:p-7',
+        done && 'border-t-4 border-t-accent',
         className,
       )}
       {...props}

@@ -10,10 +10,10 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-white text-accent-ink hover-fine:bg-accent-2',
+        default: 'bg-accent text-accent-ink hover-fine:bg-accent-2',
         accent: 'bg-accent text-accent-ink hover-fine:bg-accent-2',
-        outline: 'border border-line-2 bg-transparent text-fg hover-fine:bg-white/5',
-        ghost: 'bg-transparent text-fg hover-fine:bg-white/5',
+        outline: 'border border-line-2 bg-transparent text-fg hover-fine:bg-ink/5',
+        ghost: 'bg-transparent text-fg hover-fine:bg-ink/5',
       },
       size: {
         default: 'h-10 px-4',

@@ -15,8 +15,8 @@
     "test:headers": "node scripts/serve-check.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "5.3.0",
     "@fontsource-variable/geist-mono": "5.3.0",
+    "@fontsource-variable/inter-tight": "5.3.0",
     "@gsap/react": "2.1.2",
     "animejs": "4.5.0",
     "class-variance-authority": "0.7.1",

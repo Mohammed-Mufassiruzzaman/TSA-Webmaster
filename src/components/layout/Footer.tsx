@@ -15,7 +15,7 @@ const SITE = [
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="mt-24 border-t border-line bg-paper-2">
       <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-[max(16px,4vw)] py-14 md:grid-cols-3">
         <div>
           <p className="text-[17px] font-semibold tracking-[-0.03em] text-fg">Unboxed</p>
@@ -24,7 +24,7 @@ export default function Footer() {
           </p>
         </div>
         <nav aria-labelledby="footer-course">
-          <p id="footer-course" className="font-mono text-[12px] tracking-[0.06em] text-fg-3 uppercase">
+          <p id="footer-course" className="font-mono text-[13px] text-fg-3">
             Course
           </p>
           <ul className="mt-4 flex flex-col gap-2.5">
@@ -38,7 +38,7 @@ export default function Footer() {
           </ul>
         </nav>
         <nav aria-labelledby="footer-site">
-          <p id="footer-site" className="font-mono text-[12px] tracking-[0.06em] text-fg-3 uppercase">
+          <p id="footer-site" className="font-mono text-[13px] text-fg-3">
             Site
           </p>
           <ul className="mt-4 flex flex-col gap-2.5">

@@ -1,16 +1,16 @@
 // The stylesheet and script for the human check page. The worker serves them at
 // /__human/gate.css and /__human/gate.js, so the check page needs no inline code.
 
-// Dark, matches the site: background #050507, text #f5f6f8, muted #b4b8c5, accent #6b8cff.
+// Light, matches the site: paper #f6f5f0, ink #0b1020, muted #3b4256, cobalt #1f45e0.
 // The one animation is a fade and a rise under 300ms, and it is switched off for reduced motion.
 export const GATE_CSS = `
 :root {
-  color-scheme: dark;
-  --bg: #050507;
-  --fg: #f5f6f8;
-  --muted: #b4b8c5;
-  --accent: #6b8cff;
-  --bad: #ff7a85;
+  color-scheme: light;
+  --bg: #f6f5f0;
+  --fg: #0b1020;
+  --muted: #3b4256;
+  --accent: #1f45e0;
+  --bad: #b82c3c;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); }
@@ -115,7 +115,7 @@ export const GATE_JS = `
     widgetId = window.turnstile.render(box, {
       sitekey: siteKey,
       action: 'gate',
-      theme: 'dark',
+      theme: 'light',
       callback: submitToken,
       'error-callback': function () {
         showError('The check could not load. Check your connection and try again.');
