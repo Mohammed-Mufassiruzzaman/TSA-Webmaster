@@ -7,6 +7,7 @@ import PageTransition from '@/components/layout/PageTransition'
 import ScrollToTop from '@/components/layout/ScrollToTop'
 import RouteAnnouncer from '@/components/layout/RouteAnnouncer'
 import Rewards from '@/components/layout/Rewards'
+import Intro from '@/components/intro/Intro'
 import Home from '@/pages/Home'
 import Learn from '@/pages/Learn'
 import Lesson from '@/pages/Lesson'
@@ -30,6 +31,7 @@ export default function App() {
       <ScrollToTop />
       <RouteAnnouncer />
       <Rewards />
+      <Intro />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <PageTransition>

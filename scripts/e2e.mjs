@@ -32,6 +32,7 @@ const REDUCED = args.includes('--reduced') || process.env.REDUCED === '1'
 const BASE = process.env.BASE ?? 'http://127.0.0.1:4174'
 const SHOTS = process.env.SHOTS ?? join(tmpdir(), 'unboxed-e2e')
 const STORAGE_KEY = 'unboxed:progress:v1'
+const INTRO_KEY = 'unboxed:intro:v1'
 const LESSONS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'content', 'lessons')
 const MODULES = {
   foundations: ['what-is-ai', 'how-machines-learn', 'language-models'],
@@ -293,6 +294,14 @@ async function main() {
     reducedMotion: REDUCED ? 'reduce' : 'no-preference',
   })
   page = await context.newPage()
+  // Skip the first-visit intro in every step except the one that tests it.
+  await page.addInitScript((key) => {
+    try {
+      localStorage.setItem(key, 'seen')
+    } catch {
+      /* storage blocked: nothing to skip */
+    }
+  }, INTRO_KEY)
   page.setDefaultTimeout(8000)
   page.on('console', (m) => {
     if (m.type() === 'error') runtimeErrors.push(`console.error @ ${page.url()}: ${m.text()}`)
@@ -304,6 +313,41 @@ async function main() {
   page.on('requestfailed', (r) => runtimeErrors.push(`request failed ${r.url()}: ${r.failure()?.errorText}`))
 
   log(`E2E against ${BASE}, motion ${REDUCED ? 'REDUCED' : 'ON'}, shots in ${SHOTS}`)
+
+  // 0. Intro: plays once on the first visit, never under reduced motion. Uses a fresh context with no saved state.
+  await step('intro plays once', async () => {
+    const fresh = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      reducedMotion: REDUCED ? 'reduce' : 'no-preference',
+    })
+    const first = await fresh.newPage()
+    first.on('pageerror', (e) => runtimeErrors.push(`pageerror @ intro: ${e.message}`))
+    try {
+      const overlay = first.locator('[data-intro]')
+      await first.goto(BASE + '/', { waitUntil: 'domcontentloaded' })
+      if (REDUCED) {
+        await first.waitForTimeout(400)
+        check((await overlay.count()) === 0, 'intro showed under reduced motion')
+      } else {
+        // The 3.2 s budget starts when the overlay appears: the app bundle takes a moment to mount on a cold load.
+        const end = Date.now() + 3000
+        while (Date.now() < end && (await overlay.count()) === 0) await first.waitForTimeout(50)
+        check((await overlay.count()) > 0, 'intro overlay did not appear on the first visit')
+        const shownAt = Date.now()
+        await overlay.waitFor({ state: 'detached', timeout: 3200 })
+        const shown = Date.now() - shownAt
+        check(shown <= 3200, `intro still showing ${shown} ms after it appeared`)
+      }
+      await first.waitForLoadState('networkidle')
+      check(await first.getByRole('heading', { level: 1, name: 'How AI works.' }).isVisible(), 'home headline not visible after intro')
+      await first.reload({ waitUntil: 'networkidle' })
+      await first.waitForTimeout(600)
+      check((await overlay.count()) === 0, 'intro showed again on a later visit')
+    } finally {
+      await fresh.close()
+    }
+    return REDUCED ? 'off under reduced motion, not shown on reload' : 'shown, gone within 3.2 s, not shown on reload'
+  })
 
   // 1. Home teaser
   await step('home teaser: four words give 10 XP', async () => {

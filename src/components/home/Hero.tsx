@@ -20,25 +20,20 @@ export default function Hero() {
     <section className="overflow-x-clip">
       <Container className="grid items-center gap-14 pt-10 pb-16 md:pt-12 md:pb-20 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10 lg:py-8">
         <div>
-          <motion.p className="font-mono text-[14px] text-fg-2" {...rise(0)}>
-            Free AI course for grades 9 to 12
-          </motion.p>
-
-          <h1 className="mt-6 text-[clamp(2.75rem,5.2vw,5.6rem)] leading-[0.92] font-medium tracking-[-0.05em] text-fg">
+          <h1 className="text-[clamp(2.75rem,5.2vw,5.6rem)] leading-[0.92] font-medium tracking-[-0.05em] text-fg">
             <span className="block">
-              <span className="inline-block max-w-full lg:whitespace-nowrap bg-white px-[0.14em] py-[0.02em] text-ink">AI isn&apos;t magic.</span>
+              <span className="inline-block max-w-full lg:whitespace-nowrap bg-white px-[0.14em] py-[0.02em] text-ink">How AI works.</span>
             </span>
             <span className="mt-[0.04em] block pl-[0.3em]">
-              <span className="inline-block max-w-full lg:whitespace-nowrap bg-lemon px-[0.14em] py-[0.02em] text-ink">Open the box</span>
+              <span className="inline-block max-w-full lg:whitespace-nowrap bg-lemon px-[0.14em] py-[0.02em] text-ink">How to use it.</span>
             </span>
             <span className="mt-[0.04em] block pl-[0.6em]">
-              <span className="inline-block max-w-full lg:whitespace-nowrap bg-ink px-[0.14em] py-[0.02em] text-white">and see inside.</span>
+              <span className="inline-block max-w-full lg:whitespace-nowrap bg-ink px-[0.14em] py-[0.02em] text-white">When not to.</span>
             </span>
           </h1>
 
           <motion.p className="mt-8 max-w-[40ch] text-[17px] leading-[1.55] tracking-[-0.01em] text-fg-2 md:text-[19px]" {...rise(0.36)}>
-            Nine short lessons on how AI works, how to use it well and how to use it fairly. You try something in every
-            one.
+            Nine lessons, about ten minutes each.
           </motion.p>
 
           <motion.div className="mt-10 flex flex-wrap items-center gap-3" {...rise(0.46)}>

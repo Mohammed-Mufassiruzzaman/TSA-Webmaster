@@ -21,8 +21,8 @@ export default function ProgressPreview() {
           Progress you can see
         </h2>
         <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.55] tracking-[-0.01em] md:text-[19px]">
-          Every activity and quiz pays out XP. XP raises your level, and twelve pins mark milestones. Progress saves in
-          this browser. No account is needed.
+          Activities and quizzes give XP, and XP raises your level. Twelve pins mark milestones. Progress saves in this
+          browser, with no account needed.
         </p>
       </GsapReveal>
 

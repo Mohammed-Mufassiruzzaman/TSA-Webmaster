@@ -7,7 +7,7 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const
 const STEPS = [
   {
     title: 'Read a short lesson',
-    line: 'Nine lessons of 8 to 10 minutes each. Plain words, one idea at a time.',
+    line: 'Nine lessons, 8 to 10 minutes each.',
   },
   {
     title: 'Try it',

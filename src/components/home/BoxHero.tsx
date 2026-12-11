@@ -108,7 +108,7 @@ function FrontLayer() {
   )
 }
 
-// The predictor card, with a kraft packing-label tab. Its bottom edge sits inside the box opening.
+// The predictor card. Its bottom edge sits inside the box opening.
 export default function BoxHero() {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
@@ -143,15 +143,12 @@ export default function BoxHero() {
       >
         <BackLayer />
         <div className="relative z-10 col-start-1 row-start-1 mx-3 mb-[54cqw] self-end rounded-[4px] border border-line-2 bg-white px-4 pt-6 pb-4 md:mx-6 md:px-5">
-          <span className="absolute -top-3 left-4 bg-kraft px-2.5 py-1 font-mono text-[13px] text-ink">
-            Try it: a tiny language model
-          </span>
-          <div className="demo-window">
+          <div className="demo-window" role="region" aria-label="Tiny language model demo">
             <NextWord
               lessonKey="home"
               mode="teaser"
-              title="Try it: a tiny language model"
-              hint="A chatbot writes by guessing the next word, again and again. Pick four words and see what this one builds."
+              title="Next word"
+              hint="A chatbot writes by guessing one word at a time. Pick four to see how."
             />
           </div>
         </div>

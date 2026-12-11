@@ -45,6 +45,15 @@ const LESSON_ROUTES = [
 ]
 const CHECKPOINT_ROUTES = ['/learn/foundations/checkpoint', '/learn/toolkit/checkpoint', '/learn/ethics/checkpoint']
 const ROUTES = ['/', '/learn', ...LESSON_ROUTES, ...CHECKPOINT_ROUTES, '/progress', '/certificate', '/glossary', '/sources', '/nope']
+// The first-visit intro would cover the page while the audit runs, so mark it as seen first.
+const INTRO_KEY = 'unboxed:intro:v1'
+function skipIntro(key) {
+  try {
+    localStorage.setItem(key, 'seen')
+  } catch {
+    /* storage blocked: nothing to skip */
+  }
+}
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
 mkdirSync(SHOTS, { recursive: true })
@@ -204,6 +213,7 @@ async function main() {
       reducedMotion: REDUCED ? 'reduce' : 'no-preference',
     })
     const page = await context.newPage()
+    await page.addInitScript(skipIntro, INTRO_KEY)
     const runtime = []
     page.on('pageerror', (e) => runtime.push(`pageerror: ${e.message}`))
     page.on('console', (m) => m.type() === 'error' && runtime.push(`console.error: ${m.text()}`))
@@ -239,6 +249,7 @@ async function main() {
   const axeSource = loadAxe()
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: REDUCED ? 'reduce' : 'no-preference' })
   const page = await context.newPage()
+  await page.addInitScript(skipIntro, INTRO_KEY)
   for (const route of ROUTES) {
     try {
       await loadAndReveal(page, route)
