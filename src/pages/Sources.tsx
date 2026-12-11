@@ -198,6 +198,11 @@ export default function Sources() {
               backgrounds, charts, pins and module drawings are all drawn in code for this site.
             </li>
             <li>
+              <strong className="font-medium text-fg">Lesson videos.</strong> Each video is drawn from HTML with our own
+              renderer and encoded with ffmpeg. The narration is an AI-generated voice, described under AI use. The videos
+              contain no photographs or AI-generated images.
+            </li>
+            <li>
               <strong className="font-medium text-fg">Fonts.</strong> Inter Tight and Geist Mono are licensed under the SIL Open
               Font License 1.1, which allows free use and self-hosting. They are bundled with the site.
             </li>
@@ -241,6 +246,14 @@ export default function Sources() {
           </P>
 
           <P>The team is responsible for everything published here.</P>
+
+          <H3>AI voice in the lesson videos</H3>
+          <P>
+            Each lesson video is narrated by an AI voice. The voice is Kokoro-82M, a text-to-speech model by hexgrad,
+            using the af_heart voice. It is released under the Apache License 2.0. The narration follows the lesson text.
+            The team is responsible for it, as for everything else on this site. The videos are not AI-generated pictures:
+            the frames are drawn in code.
+          </P>
 
           <H3>How the content was checked</H3>
           <ul className="list-disc space-y-2 pl-5 text-fg-2">

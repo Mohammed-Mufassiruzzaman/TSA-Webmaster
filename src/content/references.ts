@@ -67,6 +67,8 @@ export const DESIGN_REFERENCES: readonly Reference[] = [
   { id: "ref-cfassets", cite: ["Cloudflare. (n.d.). ",{"em":"Cloudflare Workers static assets"}," [Developer documentation]."], link: "developers.cloudflare.com/workers/static-assets/", usedIn: ["Hosting and the security check"] },
   { id: "ref-turnstile", cite: ["Cloudflare. (n.d.). ",{"em":"Cloudflare Turnstile"}," [Developer documentation]."], link: "developers.cloudflare.com/turnstile/", usedIn: ["Human check on first visit"] },
   { id: "ref-cfaudit", cite: ["Cloudflare. (n.d.). ",{"em":"Security audit guide"}," [Security review checklist]."], link: "github.com/cloudflare/security-audit-skill", usedIn: ["Security review"] },
+  { id: "ref-kokoro", cite: ["hexgrad. (n.d.). ",{"em":"Kokoro-82M"}," [Text-to-speech model, voice af_heart]. Source at github.com/hexgrad/kokoro. Apache License 2.0."], link: "huggingface.co/hexgrad/Kokoro-82M", usedIn: ["Narration voice for lesson videos (AI voice)"] },
+  { id: "ref-ffmpeg", cite: ["FFmpeg Developers. (n.d.). ",{"em":"FFmpeg"}," [Multimedia framework]. GNU Lesser General Public License (LGPL), version 2.1 or later."], link: "ffmpeg.org/legal.html", usedIn: ["Encoding lesson videos"] },
   { id: "ref-owasp", cite: ["OWASP Foundation. (n.d.). ",{"em":"Secure Headers Project"},"."], link: "owasp.org/www-project-secure-headers/", usedIn: ["Security headers"] },
 ]
 
@@ -76,6 +78,7 @@ export const TECH_ROWS: readonly { part: string; uses: string }[] = [
   { part: 'Animation', uses: 'Motion, Anime.js and GSAP.' },
   { part: 'Components', uses: 'React Bits, Kokonut UI and Watermelon UI: open-source copy-paste component code, adapted and restyled by us.' },
   { part: 'Charts', uses: 'Apache ECharts.' },
+  { part: 'Videos', uses: 'Lesson videos are drawn from HTML with our own renderer and encoded with ffmpeg. The narration is an AI voice from Kokoro-82M.' },
   { part: 'Toasts', uses: 'Sonner.' },
   { part: 'Icons', uses: 'Lucide.' },
   { part: 'Fonts', uses: 'Inter Tight and Geist Mono (SIL Open Font License, self-hosted).' },

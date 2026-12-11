@@ -57,7 +57,7 @@ the pass expires.
 
 Served by `worker/index.ts`, with the table in `worker/headers.ts`:
 
-- `Content-Security-Policy`: `default-src 'none'; script-src 'self'; style-src 'self' 'sha256-47DEQ...' 'sha256-StEa...'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; child-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types default` (full string in `worker/headers.ts`). The check page uses its own policy, described above.
+- `Content-Security-Policy`: `default-src 'none'; script-src 'self'; style-src 'self' 'sha256-47DEQ...' 'sha256-StEa...'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; child-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types default` (full string in `worker/headers.ts`). The check page uses its own policy, described above.
 - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
 - `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` (`same-origin` on the check page)
 - `Permissions-Policy`: every feature the site does not use is denied; `fullscreen=(self)`

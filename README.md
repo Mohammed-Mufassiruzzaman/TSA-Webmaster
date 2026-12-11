@@ -50,7 +50,7 @@ src/                the application: pages, lessons, activities, components, sty
   content/          lesson pages, glossary, references and the technology table
   lib/              course map (course.ts), progress store (store.ts), helpers
 worker/             the security Worker: security headers, the human check, and the 404 and 405 responses
-public/             favicon, web manifest, robots.txt, the trusted-types policy, docs/*.pdf
+public/             favicon, web manifest, robots.txt, the trusted-types policy, docs/*.pdf, video/ (lesson videos, captions, posters)
 docs/               SECURITY.md (security summary) and pdf/ (the two TSA PDF working copies)
 scripts/            build-pdfs.mjs, check-security.mjs, pull-registry.mjs and the test scripts
 wrangler.jsonc      Cloudflare configuration: the Worker, the static assets folder (dist/) and preview settings
@@ -113,6 +113,8 @@ The Sources page at `/sources#ai-disclosure` explains how the team used generati
 it checked the results. The Resources and AI Reflection, `public/docs/resources-and-ai-reflection.pdf`,
 gives the full record. No AI model runs on the published site. The next-word demo is a small
 word-pair counter in the browser, and the sample chatbot replies were written in advance.
+The lesson videos are narrated by an AI voice, Kokoro-82M (hexgrad, voice af_heart, Apache-2.0).
+The videos were rendered with our own HTML renderer and ffmpeg. The site has no AI-generated images.
 
 ## TSA PDFs
 
@@ -131,5 +133,6 @@ forms from the 2027 and 2028 Forms Appendix, and replaces the working copies.
 Inter Tight and Geist Mono are under the SIL Open Font License 1.1. Kokonut UI and Watermelon UI
 code is used under the MIT License. React Bits code is used under the MIT License with the
 Commons Clause, which allows use as part of a website. GSAP and @gsap/react are free to use
-under GSAP's Standard "No Charge" License from Webflow. The full list of references, the
+under GSAP's Standard "No Charge" License from Webflow. Kokoro-82M, the narration voice, is under the Apache License 2.0.
+FFmpeg, which encodes the lesson videos, is under the LGPL. The full list of references, the
 technology table, and the copyright statement are on the Sources page.

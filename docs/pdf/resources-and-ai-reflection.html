@@ -21,6 +21,7 @@
   <tbody>
     <tr><td>Claude by Anthropic</td><td>AI</td><td>Earlier versions were written with Claude Fable 5.2. This version was directed by Claude Opus 5.5, and Claude Haiku 5.5 agents wrote most of the code. The team reviewed all of it.</td></tr>
     <tr><td>Higgsfield with GPT Image 2.6 (OpenAI)</td><td>AI</td><td>Images for earlier versions: design boards, photographs and achievement pins. All were removed. No AI-generated image appears on the site now.</td></tr>
+    <tr><td>Kokoro-82M text-to-speech by hexgrad, voice af_heart (Apache-2.0)</td><td>AI</td><td>Reads the narration of the lesson videos. The voice is AI-generated. The narration follows the lesson text, and the team is responsible for it.</td></tr>
     <tr><td>Emil Kowalski, design engineering guidelines</td><td>Written guidance for AI</td><td>Shaped motion, timing and interaction. The AI followed these rules, and the team checked the results against them.</td></tr>
     <tr><td>Cloudflare's security-audit guide</td><td>Written guidance for AI</td><td>Used to review the code and the security headers.</td></tr>
     <tr><td>29 published sources for the lesson content</td><td>Non-AI</td><td>All facts in the lessons, including Pew Research Center, Common Sense Media, UNESCO, NIST, the IEA, NASA, peer-reviewed papers, and MLA and APA style guidance. The full list is on the Sources page.</td></tr>
@@ -29,6 +30,7 @@
     <tr><td>Inter Tight and Geist Mono fonts</td><td>Non-AI</td><td>Inter Tight sets the headings and body text. Geist Mono sets small labels and numbers. Both are licensed under the SIL Open Font License 1.1 and bundled with the site.</td></tr>
     <tr><td>Cloudflare Workers</td><td>Non-AI</td><td>Hosting for the static site, with the security Worker that adds security headers to every response and runs the human check.</td></tr>
     <tr><td>Cloudflare Turnstile</td><td>Non-AI</td><td>The human check on a visitor's first visit. It keeps bots out before the course loads.</td></tr>
+    <tr><td>FFmpeg (LGPL, version 2.1 or later) and our own HTML renderer</td><td>Non-AI</td><td>The renderer draws each frame of the lesson videos from HTML and CSS. FFmpeg encodes the frames and the narration into the video files.</td></tr>
     <tr><td>Chromium with Playwright</td><td>Non-AI</td><td>Browser testing at desktop and phone widths, and printing these two PDFs.</td></tr>
   </tbody>
 </table>
