@@ -1,12 +1,14 @@
 import { motion } from 'motion/react'
 import Container from '@/components/ui/Container'
 import Button from '@/components/ui/Button'
+import BlurWords from '@/components/ui/BlurWords'
 import BoxHero from './BoxHero'
 import StartButton from './StartButton'
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 
-// The copy rises in. The headline stays still, so the first frame already reads.
+// The copy rises in. Each headline brick starts a quarter second after the one above it,
+// and the words inside a brick come up out of a blur one after the other.
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 12 },
   animate: { opacity: 1, y: 0 },
@@ -22,13 +24,19 @@ export default function Hero() {
         <div>
           <h1 className="text-[clamp(2.75rem,5.2vw,5.6rem)] leading-[0.92] font-medium tracking-[-0.05em] text-fg">
             <span className="block">
-              <span className="inline-block max-w-full lg:whitespace-nowrap bg-white px-[0.14em] py-[0.02em] text-ink">How AI works.</span>
+              <span className="inline-block max-w-full lg:whitespace-nowrap bg-white px-[0.14em] py-[0.02em] text-ink">
+                <BlurWords text="How AI works." stepDuration={0.7} />
+              </span>
             </span>
             <span className="mt-[0.04em] block pl-[0.3em]">
-              <span className="inline-block max-w-full lg:whitespace-nowrap bg-lemon px-[0.14em] py-[0.02em] text-ink">How to use it.</span>
+              <span className="inline-block max-w-full lg:whitespace-nowrap bg-lemon px-[0.14em] py-[0.02em] text-ink">
+                <BlurWords text="How to use it." stepDuration={0.7} delay={0.25} />
+              </span>
             </span>
             <span className="mt-[0.04em] block pl-[0.6em]">
-              <span className="inline-block max-w-full lg:whitespace-nowrap bg-ink px-[0.14em] py-[0.02em] text-white">When not to.</span>
+              <span className="inline-block max-w-full lg:whitespace-nowrap bg-ink px-[0.14em] py-[0.02em] text-white">
+                <BlurWords text="When not to." stepDuration={0.7} delay={0.5} />
+              </span>
             </span>
           </h1>
 
