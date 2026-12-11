@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.086
+Amazon tested a tool for rating résumés.
+
+2
+00:00:02.266 --> 00:00:09.039
+It had learned from ten years of applications, mostly from men, and it marked down résumés that contained the word women's.
+
+3
+00:00:09.439 --> 00:00:11.225
+Bias enters in three places.
+
+4
+00:00:11.405 --> 00:00:12.987
+Some groups are rare in the data.
+
+5
+00:00:13.167 --> 00:00:15.408
+Past decisions become the right answers.
+
+6
+00:00:15.588 --> 00:00:17.916
+People choose what to measure and who tests it.
+
+7
+00:00:18.316 --> 00:00:26.469
+In a twenty eighteen study of three face-analysis systems, error rates for lighter-skinned men never rose above eight tenths of one percent.
+
+8
+00:00:26.649 --> 00:00:30.171
+For darker-skinned women they reached thirty-four point seven percent.
+
+9
+00:00:30.571 --> 00:00:40.097
+A twenty twenty study of five speech-to-text systems got about thirty-five percent of words wrong for Black speakers, against nineteen percent for white speakers.
+
+10
+00:00:40.497 --> 00:00:42.312
+One average can hide a large gap.
+
+11
+00:00:42.492 --> 00:00:45.756
+Test by group, and check who is in the data and who is missing.
+
+12
+00:00:46.156 --> 00:00:47.010
+Check the data.
+
+13
+00:00:47.190 --> 00:00:48.093
+Test by group.
+
+14
+00:00:48.273 --> 00:00:49.469
+Keep people in charge.
+
+15
+00:00:49.649 --> 00:00:51.867
+Be open about training data and weak spots.
+
+16
+00:00:52.267 --> 00:00:55.541
+Treat AI output as one opinion, not a neutral fact.
+
+17
+00:00:55.721 --> 00:00:57.812
+If a tool works worse for you, report it.
+
+18
+00:00:57.992 --> 00:00:59.988
+Those reports are how gaps get found.

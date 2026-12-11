@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.396
+Explain photosynthesis.
+
+2
+00:00:01.576 --> 00:00:03.496
+A prompt that short gets a vague answer.
+
+3
+00:00:03.676 --> 00:00:08.366
+The fix is to describe what a good answer looks like before the tool starts writing.
+
+4
+00:00:08.766 --> 00:00:11.262
+Here is the same topic, prompted two ways.
+
+5
+00:00:11.442 --> 00:00:17.102
+The stronger one names the grade, sets a length, and asks for three questions to check understanding.
+
+6
+00:00:17.502 --> 00:00:22.398
+Six ingredients help: role, context, task, format, limits and example.
+
+7
+00:00:22.578 --> 00:00:24.041
+You will rarely need all six.
+
+8
+00:00:24.221 --> 00:00:26.387
+Context and task do most of the work.
+
+9
+00:00:26.787 --> 00:00:28.406
+The first answer is a draft.
+
+10
+00:00:28.586 --> 00:00:32.810
+Reply to it: say what missed, ask for the steps, or ask where it is unsure.
+
+11
+00:00:33.210 --> 00:00:39.626
+Follow-ups that work: say what missed, ask for the steps, turn it around into a quiz, or ask where it is unsure.
+
+12
+00:00:40.026 --> 00:00:45.521
+Keep your full name, address, passwords and other people's private details out of every prompt.
+
+13
+00:00:45.701 --> 00:00:47.036
+A prompt never needs them.
+
+14
+00:00:47.436 --> 00:00:50.564
+So give context, a clear task, a format and a limit.
+
+15
+00:00:50.744 --> 00:00:53.084
+Then reply until the answer is useful.

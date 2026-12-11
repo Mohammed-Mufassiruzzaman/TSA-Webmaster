@@ -1,41 +1,61 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.846
-A chatbot does not look up its answer in a database.
+00:00:00.000 --> 00:00:02.692
+A chatbot writes one small piece of text at a time.
 
 2
-00:00:03.026 --> 00:00:04.585
-It writes one piece at a time.
+00:00:02.872 --> 00:00:06.049
+Before each piece, it works out what is likely to come next.
 
 3
-00:00:04.765 --> 00:00:07.894
-Each piece is a guess, picked from a list of likely options.
+00:00:06.449 --> 00:00:10.107
+Text is cut into tokens, which are words or pieces of words.
 
 4
-00:00:08.294 --> 00:00:10.309
-This bar chart uses made-up numbers.
+00:00:10.287 --> 00:00:13.203
+In English, a token is about three quarters of a word.
 
 5
-00:00:10.489 --> 00:00:13.546
-It shows how much a model could weigh three kinds of sources.
+00:00:13.383 --> 00:00:17.423
+So a seven hundred fifty-word essay is roughly one thousand tokens.
 
 6
-00:00:13.726 --> 00:00:15.547
-The longest bar gets the most weight.
+00:00:17.823 --> 00:00:23.930
+A large language model is a neural network trained on huge amounts of text to predict the next token.
 
 7
-00:00:15.947 --> 00:00:18.463
-Look at the start of a sentence: The cat sat on the.
+00:00:24.330 --> 00:00:28.938
+For each step, the model gives every token it knows a probability, then picks one.
 
 8
-00:00:18.643 --> 00:00:20.583
-The model scores every word it knows.
+00:00:29.118 --> 00:00:32.742
+A setting called temperature controls how adventurous that pick is.
 
 9
-00:00:20.763 --> 00:00:23.687
-Mat gets the top score, so it is the most likely pick.
+00:00:33.142 --> 00:00:35.712
+The goal is a likely next word, not a true one.
 
 10
-00:00:23.867 --> 00:00:26.307
-Then the model adds that word and starts again.
+00:00:35.892 --> 00:00:39.706
+So a model can state falsehoods in smooth, confident sentences.
+
+11
+00:00:39.886 --> 00:00:45.084
+In twenty twenty-three, a New York judge fined two lawyers for filing six invented cases.
+
+12
+00:00:45.484 --> 00:00:49.281
+Context window: a model reads only so much text at once.
+
+13
+00:00:49.461 --> 00:00:53.549
+Knowledge cutoff: without web search, it knows nothing after its training date.
+
+14
+00:00:53.949 --> 00:00:55.676
+Fluent wording is not evidence.
+
+15
+00:00:55.856 --> 00:00:58.601
+Check the facts that matter against a source you can open.

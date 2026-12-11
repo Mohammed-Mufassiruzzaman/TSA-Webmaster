@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.618
+Nobody told a spam filter what spam looks like.
+
+2
+00:00:02.798 --> 00:00:06.662
+It studied millions of emails that people had marked junk or not junk.
+
+3
+00:00:06.842 --> 00:00:08.403
+That process is called training.
+
+4
+00:00:08.803 --> 00:00:10.421
+Training needs three ingredients.
+
+5
+00:00:10.601 --> 00:00:12.496
+Training data is the examples.
+
+6
+00:00:12.676 --> 00:00:14.254
+Labels are the right answers.
+
+7
+00:00:14.434 --> 00:00:19.086
+A model is a large set of adjustable numbers that turns an input into a guess.
+
+8
+00:00:19.486 --> 00:00:20.789
+Training has four steps.
+
+9
+00:00:20.969 --> 00:00:21.983
+Show one example.
+
+10
+00:00:22.163 --> 00:00:23.279
+Let the model guess.
+
+11
+00:00:23.459 --> 00:00:24.760
+Measure how wrong it was.
+
+12
+00:00:24.940 --> 00:00:26.037
+Nudge its numbers.
+
+13
+00:00:26.217 --> 00:00:28.163
+Repeat, often billions of times.
+
+14
+00:00:28.563 --> 00:00:32.562
+A model can memorize its training examples and still fail on new ones.
+
+15
+00:00:32.742 --> 00:00:34.476
+Engineers hold back a test set.
+
+16
+00:00:34.656 --> 00:00:38.564
+The score on examples the model has never seen is the one that counts.
+
+17
+00:00:38.964 --> 00:00:44.055
+Supervised learning uses examples with answers, like photos labeled cat or dog.
+
+18
+00:00:44.235 --> 00:00:47.729
+Unsupervised learning finds groups in data with no labels.
+
+19
+00:00:47.909 --> 00:00:51.632
+Reinforcement learning learns by trial and error, with rewards.
+
+20
+00:00:52.032 --> 00:00:54.117
+Bad data gets learned as if it were true.
+
+21
+00:00:54.297 --> 00:00:56.926
+A model cannot tell that an example is wrong.
+
+22
+00:00:57.326 --> 00:00:58.531
+The idea scales up.
+
+23
+00:00:58.711 --> 00:01:01.196
+Examples go in, and a pattern comes out.
