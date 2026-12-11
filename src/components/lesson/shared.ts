@@ -9,3 +9,10 @@ export const HUE: Record<Hue, string> = {
   m2: 'var(--color-m2)',
   m3: 'var(--color-m3)',
 }
+
+// Text and check marks drawn on a module colour. Cobalt takes white; lemon and mint take ink.
+export const HUE_INK: Record<Hue, string> = {
+  m1: 'var(--color-cobalt-ink)',
+  m2: 'var(--color-lemon-ink)',
+  m3: 'var(--color-mint-ink)',
+}

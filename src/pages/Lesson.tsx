@@ -6,6 +6,7 @@ import ReadingProgress from '@/components/lesson/ReadingProgress'
 import StepRail from '@/components/lesson/StepRail'
 import Pager from '@/components/lesson/Pager'
 import { HUE } from '@/components/lesson/shared'
+import { cn } from '@/lib/utils'
 import { lessons } from '@/content/lessons'
 import { STEPS, lessonKey, findStep } from '@/lib/course'
 import NotFound from '@/pages/NotFound'
@@ -55,14 +56,19 @@ export default function Lesson() {
       />
       <ReadingProgress color={HUE[mod.hue]} />
 
-      <Container className="py-12 md:py-16 lg:py-24">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 lg:grid-cols-[240px_minmax(0,1fr)]">
+      <Container className="py-12 md:py-16 lg:py-20">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 lg:grid-cols-[200px_minmax(0,68ch)]">
           <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
             <StepRail mod={mod} steps={moduleSteps} currentKey={key} />
           </aside>
 
           <div className="min-w-0">
-            <article className="prose-unboxed [&_.lead]:text-[clamp(1.2rem,1rem+0.6vw,1.5rem)] [&_.lead]:leading-[1.45] [&_.lead]:tracking-[-0.01em] [&_.lead]:text-fg">
+            <article
+              className={cn(
+                'prose-unboxed [&_.lead]:text-[clamp(1.2rem,1rem+0.6vw,1.5rem)] [&_.lead]:leading-[1.45] [&_.lead]:tracking-[-0.01em] [&_.lead]:text-fg',
+                isCheckpoint && 'rounded-[4px] border border-ink bg-surface p-6 md:p-10',
+              )}
+            >
               <Body />
               {def.sources.length > 0 ? (
                 <>
