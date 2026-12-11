@@ -24,10 +24,6 @@ export default function Modules() {
         >
           What&apos;s inside
         </h2>
-        <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.55] tracking-[-0.01em] text-white md:text-[19px]">
-          Three modules and nine lessons. Start anywhere, but they build on each other, so most people go one, two,
-          three.
-        </p>
       </GsapReveal>
 
       <ul className="mt-14 border-b border-white/25">

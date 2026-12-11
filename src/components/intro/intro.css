@@ -1,0 +1,118 @@
+/* First-visit intro. Timeline (seconds): stroke draws 0.05 to 0.85, fill 0.55 to 0.95,
+   lid lifts 0.85 to 1.45, wordmark rises 1.2 to 1.8, overlay lifts 1.95 to 2.5. */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-paper);
+  animation: intro-exit 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 1.95s both;
+}
+
+.intro.is-fading {
+  pointer-events: none;
+}
+
+.intro-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.intro-mark {
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: visible;
+  flex: none;
+}
+
+@media (min-width: 768px) {
+  .intro-mark {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+}
+
+.intro-line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  /* Longer than either outline, so the dash starts fully hidden and ends fully drawn. */
+  stroke-dasharray: 62;
+  stroke-dashoffset: 62;
+  animation: intro-draw 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s forwards;
+}
+
+.intro-fill {
+  opacity: 0;
+  animation: intro-fade 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s forwards;
+}
+
+.intro-fill-body {
+  fill: var(--color-kraft);
+}
+
+.intro-fill-lid {
+  fill: var(--color-accent);
+}
+
+.intro-lid {
+  transform-box: view-box;
+  transform-origin: 16px 9.7px;
+  transform: translate(0, 0) rotate(-14deg);
+  animation: intro-lift 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.85s forwards;
+}
+
+.intro-word {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--color-ink);
+  opacity: 0;
+  animation: intro-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s forwards;
+}
+
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-lift {
+  to {
+    transform: translate(-2px, -9px) rotate(-52deg);
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10vh);
+  }
+}

@@ -7,7 +7,7 @@ const STATS = [
   { to: 9, label: 'lessons' },
   { to: 7, label: 'hands-on activities' },
   { to: 12, label: 'pins to earn' },
-  { to: 52, label: 'sources behind the facts' },
+  { to: 52, label: 'sources cited' },
 ] as const
 
 // Each figure sits on a hairline leader that draws across the row once it scrolls into view.
