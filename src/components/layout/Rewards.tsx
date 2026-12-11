@@ -4,22 +4,19 @@ import { PinBadge } from '@/lib/pins'
 import { celebrate } from '@/lib/celebrate'
 import { useStoreEvent } from '@/lib/useProgress'
 import type { Badge } from '@/lib/course'
+import LevelUp from '@/components/layout/LevelUp'
 
-// Listens to store events and shows toasts. Renders nothing itself.
+// Listens to store events and shows toasts and the level moment. Renders no page content.
 export default function Rewards() {
   useStoreEvent('xp', ({ amount, label }) => {
     toast(`+${amount} XP · ${label}`)
-  })
-
-  useStoreEvent('level', ({ level, name }) => {
-    toast(`Level ${level} · ${name}`)
   })
 
   useStoreEvent('badge', (badge) => {
     toast.custom((id) => <BadgeToast badge={badge} onClose={() => toast.dismiss(id)} />, { duration: 6000 })
   })
 
-  return null
+  return <LevelUp />
 }
 
 function BadgeToast({ badge, onClose }: { badge: Badge; onClose: () => void }) {
