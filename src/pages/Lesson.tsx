@@ -2,12 +2,14 @@ import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import Container from '@/components/ui/Container'
 import LessonHeader from '@/components/lesson/LessonHeader'
+import LessonVideo from '@/components/lesson/LessonVideo'
 import ReadingProgress from '@/components/lesson/ReadingProgress'
 import StepRail from '@/components/lesson/StepRail'
 import Pager from '@/components/lesson/Pager'
 import { HUE } from '@/components/lesson/shared'
 import { cn } from '@/lib/utils'
 import { lessons } from '@/content/lessons'
+import { VIDEOS } from '@/content/videos'
 import { STEPS, lessonKey, findStep } from '@/lib/course'
 import NotFound from '@/pages/NotFound'
 
@@ -42,6 +44,7 @@ export default function Lesson() {
   const next = STEPS[stepIndex + 1]
   const lessonIndex = mod.lessons.findIndex((l) => lessonKey(mod.id, l.id) === key)
   const lesson = isCheckpoint ? undefined : mod.lessons[lessonIndex]
+  const video = VIDEOS[key]
   const moduleSteps = STEPS.filter((s) => s.module.id === mod.id)
 
   return (
@@ -63,6 +66,7 @@ export default function Lesson() {
           </aside>
 
           <div className="min-w-0">
+            {video ? <LessonVideo video={video} /> : null}
             <article
               className={cn(
                 'prose-unboxed [&_.lead]:text-[clamp(1.2rem,1rem+0.6vw,1.5rem)] [&_.lead]:leading-[1.45] [&_.lead]:tracking-[-0.01em] [&_.lead]:text-fg',

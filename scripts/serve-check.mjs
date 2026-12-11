@@ -202,6 +202,10 @@ async function gateWithoutPass() {
     if (r.headers.get('vary')) fail(`${path}: open paths must not vary on the cookie`)
   }
 
+  const video = await send('/video/foundations-language-models.mp4', { headers: { Range: 'bytes=0-1023' } })
+  if (video.status !== 403) fail(`GET /video/...mp4 (no pass) returned ${video.status}, expected 403`)
+  else log('ok   GET /video/...mp4 (no pass) is refused')
+
   const nope = await send('/__human/nope', { headers: { Accept: 'text/html' } })
   if (nope.status !== 403) fail(`GET /__human/nope (no pass) returned ${nope.status}, expected 403`)
   else log('ok   GET /__human/nope (no pass) is refused')
@@ -328,6 +332,23 @@ async function siteWithPass() {
   expectStatus('GET /docs/student-copyright-checklist.pdf (with pass)', pdf.status, 200)
   if (pdf.headers.get('cache-control') !== 'private, max-age=3600') fail(`PDF cache header is ${pdf.headers.get('cache-control')}`)
 
+  // Lesson video files: content types, and a Range request answered with 206 that keeps the security headers.
+  for (const [path, type] of [['/video/foundations-language-models.vtt', 'text/vtt'], ['/video/foundations-language-models-poster.jpg', 'image/jpeg']]) {
+    const r = await send(path, { headers: withCookie })
+    expectStatus(`GET ${path} (with pass)`, r.status, 200)
+    if (!(r.headers.get('content-type') ?? '').startsWith(type)) fail(`${path}: content type is ${r.headers.get('content-type')}, expected ${type}`)
+  }
+  const ranged = await fetch(BASE + '/video/foundations-language-models.mp4', { redirect: 'manual', headers: { ...withCookie, Range: 'bytes=0-1023' } })
+  const rangedBody = await ranged.arrayBuffer().catch(() => new ArrayBuffer(0))
+  expectStatus('GET /video/...mp4 with Range (with pass)', ranged.status, 206)
+  if (rangedBody.byteLength !== 1024) fail(`Range bytes=0-1023 returned ${rangedBody.byteLength} bytes, expected 1024`)
+  if (ranged.headers.get('content-type') !== 'video/mp4') fail(`lesson video content type is ${ranged.headers.get('content-type')}, expected video/mp4`)
+  if (!/^bytes 0-1023\//.test(ranged.headers.get('content-range') ?? '')) fail(`lesson video Content-Range is ${ranged.headers.get('content-range')}`)
+  expectTable('GET /video/...mp4 with Range (with pass)', ranged, STATIC_SECURITY_HEADERS, {
+    'Cache-Control': 'private, max-age=3600',
+    Vary: 'Cookie',
+  })
+
   const nope = await send('/nope', { headers: { Accept: 'text/html', ...withCookie } })
   expectStatus('GET /nope (with pass)', nope.status, 404)
   expectTable('GET /nope (with pass)', nope.res, STATIC_SECURITY_HEADERS, { 'Cache-Control': 'private, no-cache' })
@@ -419,8 +440,19 @@ async function browserCheck() {
   const seen = await verified
   let passedInBrowser = false
   if (seen) {
-    await gate.waitForFunction(() => !document.getElementById('human-check'), null, { timeout: 30_000 }).catch(() => {})
-    passedInBrowser = seen.status() === 303 && (await gate.locator('h1').count()) > 0
+    // The check page has its own h1. Wait for a different heading, the app's, after the redirect.
+    const leftCheck = await gate
+      .waitForFunction(
+        () => {
+          const h = document.querySelector('h1')
+          return h !== null && h.textContent.trim() !== 'Quick check before you start'
+        },
+        null,
+        { timeout: 30_000 },
+      )
+      .then(() => true, () => false)
+    passedInBrowser = seen.status() === 303 && leftCheck
+    if (!passedInBrowser) log(`note browser: after the form post the page is ${gate.url()}, heading "${await gate.locator('h1').first().innerText().catch(() => '')}"`)
   }
   log(`${challengeFrameLoaded ? 'ok  ' : 'note'} browser: Turnstile challenge frame ${challengeFrameLoaded ? 'loaded' : 'did not load'}; form posted: ${seen ? 'yes' : 'no'}; redirected to the app: ${passedInBrowser}`)
   if (!passedInBrowser) fail('browser: the Turnstile widget did not pass, post the form, and reach the app')

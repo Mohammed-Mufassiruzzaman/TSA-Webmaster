@@ -18,6 +18,7 @@ export const CONTENT_SECURITY_POLICY = [
   "script-src 'self'",
   `style-src 'self' '${EMPTY_STYLE_HASH}' '${SONNER_STYLE_HASH}'`,
   "img-src 'self' data:",
+  "media-src 'self'",
   "font-src 'self'",
   "connect-src 'self'",
   "manifest-src 'self'",

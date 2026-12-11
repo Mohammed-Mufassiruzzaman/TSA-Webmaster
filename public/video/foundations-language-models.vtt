@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.846
+A chatbot does not look up its answer in a database.
+
+2
+00:00:03.026 --> 00:00:04.585
+It writes one piece at a time.
+
+3
+00:00:04.765 --> 00:00:07.894
+Each piece is a guess, picked from a list of likely options.
+
+4
+00:00:08.294 --> 00:00:10.309
+This bar chart uses made-up numbers.
+
+5
+00:00:10.489 --> 00:00:13.546
+It shows how much a model could weigh three kinds of sources.
+
+6
+00:00:13.726 --> 00:00:15.547
+The longest bar gets the most weight.
+
+7
+00:00:15.947 --> 00:00:18.463
+Look at the start of a sentence: The cat sat on the.
+
+8
+00:00:18.643 --> 00:00:20.583
+The model scores every word it knows.
+
+9
+00:00:20.763 --> 00:00:23.687
+Mat gets the top score, so it is the most likely pick.
+
+10
+00:00:23.867 --> 00:00:26.307
+Then the model adds that word and starts again.
